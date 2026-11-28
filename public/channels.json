@@ -19,7 +19,7 @@
         "userAgent": "",
         "key": ""
       },
-	  {
+      {
         "url": "https://908485dfcfcc6d43ee34661e0249105e.s25-cloudfront-net.lat/stream/fa89fbb07d899d942dde1ed08b5fed99/error.txt",
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
@@ -68,6 +68,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/GLOBO%20RJ%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/GLOBO_RIO/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/GLOBO_RIO/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -97,6 +118,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/GLOBO%20SP%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/GLOBO_SP/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event4/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/GLOBO_SP/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -118,6 +167,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/874cd876022b86111eba63ab7960b089/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/746311464907e86acd67908a5ade2fc1/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -155,6 +218,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/5fcf0e752e63a67e2f0084357a472fae/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/8ed860f2d27cc7eb7d2fc1513b4bb524/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -214,6 +291,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/GLOBO_ES/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -235,6 +319,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/e0361dd9369b849bbfc4b577c465679b/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/8454c1277bab91d436dd9298cb5f5d48/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -287,6 +385,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/83fdac54a12a68ee58b65e5ebeac66af/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/72cc07a55f01f2c9119fb23e0382ed9f/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -308,6 +420,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/c5c42038546e80577f459e53dbd6a013/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/25624de68bfccab4b541e074266944ad/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -338,6 +464,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/GLOBO%20RS%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -367,6 +500,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Record%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event96/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -381,6 +528,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/RECORD_DF/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -418,6 +572,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/4b9bf879a12255e0d35d635fb54cbf94/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/1d13702bfe4ad6fca80af0693c59eeb3/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -477,6 +645,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/RECORD_RIO/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://gvtelecom.satlabscloud.com.br/RECORD_RIO/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -505,6 +687,34 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/Record%20TV%20SP%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/RECORD_SP/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event96/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/RECORD_SP/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -535,6 +745,20 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/SBT%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event2/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -556,6 +780,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/SBT%20RJ%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -586,6 +817,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event2/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -615,6 +853,20 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event3/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video41.mais.uol.com.br/live/3361.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "3b43a1fbcf57cfe04109fbc1b381ac79:a23de064124dfddeaf3c23490d96328b"
       }
     ]
   },
@@ -636,6 +888,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/BAND%20RJ%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/BAND_RIO/tracks-v1a1/mono.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -665,6 +931,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/BAND_SP/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event3/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -759,6 +1039,27 @@
         "referer": "https://meufut.top/rede-tv",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/Rede%20TV%21%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event13/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/chunklist.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -777,6 +1078,20 @@
       },
       {
         "url": "https://canaleducacao-stream.ebc.com.br/index.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Canal%20Educacao%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event8/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -806,6 +1121,13 @@
       },
       {
         "url": "http://186.219.52.187/futura/index.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event102/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -851,6 +1173,27 @@
       {
         "url": "https://5c65286fc6ace.streamlock.net/cancaonova/CancaoNova.stream_720p/playlist.m3u8",
         "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Cancao%20Nova%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/CANCAO_NOVA_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event81/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -928,6 +1271,27 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Rede%20Brasil%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/REDE_BRASIL_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event15/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -977,6 +1341,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/Rede%20Vida%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -1051,6 +1422,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/TV%20Aparecida%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event77/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1070,6 +1455,13 @@
       {
         "url": "http://45.162.64.114/TV_BRASIL/index.m3u8",
         "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event116/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -1145,6 +1537,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/TV%20Cultura%20Mob/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/TV_CULTURA_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event1/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1174,6 +1587,27 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/Gazeta%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/GAZETA_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://painel.redegazetabrasil.com.br/hls/canal1/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1192,6 +1626,27 @@
       },
       {
         "url": "http://170.83.16.50/TV_JUSTICA/index.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/TV%20Justica%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/TV_JUSTICA/index.m3u8?token=TLGacFXd0gIXIuo2u8Zj7f4FE5J2vtgf",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event7/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -1218,6 +1673,20 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/TV%20Senado%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event11/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1230,6 +1699,20 @@
       {
         "url": "http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8",
         "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/TVE%20Bahia%20Mob/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event116/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -1269,6 +1752,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/BAND%20NEWS%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/BAND_NEWS_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event31/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1281,6 +1785,13 @@
       {
         "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
         "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video20.mais.uol.com.br/live/4917.m3u8",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -1334,6 +1845,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/CNN%20Brasil%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event110/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1385,6 +1910,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/dsfrp5mjrb/out/v1/9fa07e663bc94e9f93c53726a558478a/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "57ecd6a2086b99cc1d0452b102a7043b:11386090a315fc1e88427aeed4a60900"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/GLOBO%20News%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1418,6 +1957,20 @@
       {
         "url": "http://186.219.52.187/jp_news/index.m3u8",
         "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/Jovem%20Pan%20News%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event119/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -1492,6 +2045,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Record%20News%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event108/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1521,6 +2088,48 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/SBT%20NEWS%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/159233f9-62d9-43b3-b0dd-480a97b0911e:CHS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/543288b2-39de-4dc5-b427-44ac7b834905:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/69a6b0e7-9325-43ce-b174-f88524afda5b:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/c121a444-ca56-4d33-9a2f-daaaaf920e1a:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/e66e4bbf-be3a-40ed-9f11-30148f86b0df:DLS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1540,6 +2149,13 @@
       {
         "url": "https://video01.logicahost.com.br/tvideonews/tvideonews/chunklist_w1659802033.m3u8",
         "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event100/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -1564,6 +2180,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Amazon%20Prime%20Video%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -1593,6 +2216,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Amazon%20Prime%20Video%202%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -1734,6 +2364,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/BAND%20Sports%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event29/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video41.mais.uol.com.br/live/290.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "74481194bf32774e0cb44a1d71d6cc19:4bfd25bc9419f1c71e3ee8e6bf5ccf2a"
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/BAND_SPORTS_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1748,6 +2406,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/Canal%20GOAT%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -1821,6 +2486,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event55/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://amg01391-amg01391c10-tcl-br-9630.playouts.now.amagi.tv/240p-cc/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1850,6 +2529,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/CazeTV%202%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -1864,6 +2550,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/CazeTV%203%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -1908,6 +2601,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/COMBATE%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2094,6 +2794,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/VIVO%205%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event24/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ESPN1/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2129,6 +2850,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/VIVO%206%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ESPN2/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event25/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2172,6 +2914,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/VIVO%207%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ESPN3/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event26/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2230,6 +2993,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/VIVO%208%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ESPN4/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event27/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2266,6 +3050,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event28/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2301,6 +3092,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ESPN6/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event23/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2342,6 +3147,27 @@
       },
       {
         "url": "http://170.83.16.50/FISH_TV/index.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/FISH%20TV%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/FISH_TV_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event71/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -2409,6 +3235,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/ge%20tv%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2484,6 +3317,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event190/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2580,6 +3420,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/nelfyucw9a/out/v1/6ffb2c365ad14f88b154591beb43d1f6/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "56b79c1782b30e6b6fc973b0e8fd4104:fa38aaa865a57eda7c77444697ba8ed3"
       }
     ]
   },
@@ -2608,6 +3455,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/oy6rp0jwmf/out/v1/580ecf12bad24979baf8dd993dce053e/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "9dc40460c93087aea84d6315f08ecb64:f69c8d4624fddff4ca89bd0b31bdc4a7"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/PREMIERE%202%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2638,6 +3499,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/6onrfniyry/out/v1/f23069c61dbf4e00890a40b705a84079/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "d23f7433798a652a7d4f6791d9e1036c:4942eebd598b5727c5cc484cc62b52e8"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/PREMIERE%203%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2666,6 +3541,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/tirjor64kh/out/v1/fd2ed9916d994f09a3bd62b64141b9cb/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "e23365c2ad97870c871712b73f0d6195:58709c714320bb862dbd07270df81c94"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/PREMIERE%204%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2696,6 +3585,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/1obktrybht/out/v1/08265453c8f64d9fbeb3cf43764403a8/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "332f62eb3cae824e98a4124da29a7d31:d1698cda3d040f9051125a61745b596b"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/PREMIERE%205%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2717,6 +3620,20 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/0bmtb2fxcj/out/v1/b5f50c3632264d32bf857652f631b0fb/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "8bf16a4ba05bcc97e6259297e50be63d:8dd97d486cbdd15cc47ea8c41b264ebb"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/PREMIERE%206%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2740,6 +3657,20 @@
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/joij38hkop/out/v1/c920c9b42af24588a253530ed2cbd6eb/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "238f5cf32228c1877f8b939f5f9d7bd8:47571c93e4335b3d1590a5ae3f5c48ef"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/PREMIERE%207%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2761,6 +3692,20 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/2s8gkqz2id/out/v1/41da2546a9a34238b8615d3beb4ee600/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "19aec31e45751958c1d963435d725f33:fb24357e80520fd600dd43c1d8ce8a7a"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/PREMIERE%208%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2784,6 +3729,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/a357fe9079b467201a0d296703e02fa5/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/13d0422911c2a2cc9cb3b613f4a1119f/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2805,6 +3764,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/78c424d022bce0a447080a8eac28f9fd/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/80bcd2ba22075304c8e342b6661cb996/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2828,6 +3801,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/fbd069908631b365a75f370d7f96fe1d/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/77beb3e2bc3836d790d9ac40c1b50111/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2849,6 +3836,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/ff253a23a78fb7c29c081a9923bb2569/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/0ce22fb01643460791a00e9e36223be8/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2872,6 +3873,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/2417ec0c8032ef8cc489997eb4f343dc/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/14d96aa1f2ab9cd011f6d0a7d0540a31/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2893,6 +3908,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/f405f9eb1a0959dcc31daddfe4757147/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/2d2467d3e66f512e34b43748b2b67a9d/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2916,6 +3945,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/7844813db4a34cf808639d8c37f58cd3/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/c2ed1ab4a81a746fba55a5b243a4ea65/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2937,6 +3980,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/83e789c0a197bc2e8fad73b6c3b487ef/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/f76fa598fe0ae9537b5b753be4e4e2f1/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -2960,6 +4017,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/99a4bd858fe097f117f288efee86c224/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/e54cde5b7311920c73b41a563ebc94f1/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -2981,6 +4052,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/162b7a73a588d5f0b2cc0afd580a51a3/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/45327e006fe49704be199b163a8c9134/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3004,6 +4089,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/2619a42faf7f4b1b7fcea5adea3d395b/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/9fad7a7832f8d8f7b3c4808a5ddd8637/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3026,6 +4125,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/adb945b1f8f611262808b99f7a59510d/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/32d39f823e3891c42f37c8c6fae6c652/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3047,6 +4160,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/98f124d9f209bc054a3e7c384c70ebe4/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/894d5982a418d1f142508e5c98593857/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3076,6 +4203,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/SporTV%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3113,6 +4247,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/dsa3hwuhd1/out/v1/631b48c8d9ea437e8309d1a4b55acef5/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "3de028eafb3b2caffec03be1c1c818b3:8fbdd8a9ae6748696bb13e547bb093fc"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/SporTV2%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3149,6 +4297,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/6otiglnptp/out/v1/add7499679b0422cb6791f7701f95ecc/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "902e5ec0e3d05e665daa32fc23f4f59e:7b2322a273843921a43e2c61dac7cae3"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/SporTV3%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3177,6 +4339,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/Sportynet%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3287,6 +4456,20 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/Woohoo%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event22/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3315,6 +4498,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/VIVO%209%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3345,6 +4535,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/A%26E%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event60/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video39.mais.uol.com.br/live/267.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "74481194bf32774e0cb44a1d71d6cc19:4bfd25bc9419f1c71e3ee8e6bf5ccf2a"
       }
     ]
   },
@@ -3374,6 +4585,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/Animal%20Planet%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ANIMAL_PLANET_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event34/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3395,6 +4627,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/Curta%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3432,6 +4671,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event33/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3467,6 +4720,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event18/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3511,6 +4771,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event61/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3546,6 +4813,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/DISCOVERY%20SCIENCE%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_SCIENCE_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event37/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3589,6 +4877,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/DISCOVERY%20THEATER%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event40/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_THEATER_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3640,6 +4949,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/DISCOVERY%20TURBO%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_TURBO_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event36/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3682,6 +5012,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/DISCOVERY%20WORLD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_WORLD_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event41/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3733,6 +5084,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/History%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event35/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video46.mais.uol.com.br/live/281.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "f7cb42541fbc6043627e4ee025c18300:24843d82b079bbefb73100b887493400"
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HISTORY_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3761,6 +5140,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event39/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3797,6 +5183,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/AMC%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event144/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3863,6 +5263,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/AXN%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/AXN_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event59/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -3905,6 +5326,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/CineMax%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event95/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/CINEMAX/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -3972,6 +5414,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ds9ertnhrl/out/v1/cb791b7362754ba1b87d9474ccd95fa3/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "eab4523b0358f3c59f1da92b3f478232:253ef14355d987d4076b4544e4741977"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Globoplay%20Novelas%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4007,6 +5463,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event87/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4044,6 +5507,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/HBO%20FAMILY%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HBO_FAMILY/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event90/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/HBO_FAMILY/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4080,6 +5571,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/HBO%20MUNDI%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event93/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://cdn-rs1.satlabscloud.com.br/HBO_MUNDI_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4115,6 +5627,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/HBO%20PLUS%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event89/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HBO_PLUS/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4159,6 +5692,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/HBO%20POP%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event92/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://gvtelecom.satlabscloud.com.br/HBO_POP_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4180,6 +5734,34 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/HBO%20SIGNATURE%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HBO_SIGNATURE/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event91/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/HBO_SIGNATURE/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4216,6 +5798,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g0/HBO%20XTREME%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event94/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4260,6 +5856,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/HBO%202%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event88/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://gigalinks.sattvgo.com.br/HBO2/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4281,6 +5898,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/263f57cbbf091455faffae645ace5e0e/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/cf87f1fad12c5f60080b7e2d2967f5ff/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4311,6 +5942,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/5a0bf58d703f90fdb35c24fc82d93bf6/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/e4a9f915e02495fb9b58c5326f0c1cd4/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4339,6 +5984,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/7b2b91bb4b8a2a77aed30c390ce4e787/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/8dbe29a176a608b0957b8afd96749ab8/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4375,6 +6034,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/21ilsertww/out/v1/124c84cbafc745b6b2c47fc9be606727/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "cf8a2c054a3148309bce1039a9a5d603:9417daf3a25dff3f78d76c1ebb550654"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/MEGAPIX%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4494,6 +6167,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event57/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video37.mais.uol.com.br/live/279.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "5e8567bf0707bf910f611e5cf2ef352f:8b30ddee60bb9fe6653f1eb8c9b85d5d"
       }
     ]
   },
@@ -4505,6 +6192,20 @@
     "sources": [
       {
         "url": "http://45.162.64.114/SONY_MOVIES/index.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/SONY_MOVIES/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event147/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -4567,6 +6268,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/SPACE%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/SPACE_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event65/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4596,6 +6318,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/STUDIO%20UNIVERSAL%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4617,6 +6346,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/TCM%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event73/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4654,6 +6397,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/Telecine%20Action%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4689,6 +6439,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/Telecine%20Cult%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4726,6 +6483,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/Telecine%20FUN%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4762,6 +6526,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Telecine%20Pipoca%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4791,6 +6562,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Telecine%20Premium%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4819,6 +6597,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Telecine%20Touch%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4863,6 +6648,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/TNT%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/TNT/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event64/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/TNT/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4892,6 +6705,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/TNT%20Novelas%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event157/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -4920,6 +6747,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/TNT%20SERIES%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event63/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -4987,6 +6828,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/Universal%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5001,6 +6849,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/USA%20Network%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5031,6 +6886,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Warner%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event56/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://net11.sattvgo.com.br/WARNER_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video45.mais.uol.com.br/live/277.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "ff12e06c66327cd35b99013b38dd4f84:08320e9a44185e55074ac435d8c9a856"
       }
     ]
   },
@@ -5082,6 +6965,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/CARTOON_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event44/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5117,6 +7014,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/Cartoonito%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event46/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5161,6 +7072,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/DISCOVERY%20KIDS%20UHD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/DISCOVERY_KIDS_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event42/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5187,6 +7119,13 @@
       {
         "url": "http://186.219.52.187/zoomoo/index.m3u8",
         "quality": "SD · 720x576",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Dum%20dum%20TV/index.m3u8",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -5234,6 +7173,13 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/GLOOB%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5248,6 +7194,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/GLOOBINHO%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5291,6 +7244,41 @@
       {
         "url": "https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8",
         "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kkids/smil:kkids.smil/chunklist_w310812943_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kkids/smil:kkids.smil/chunklist_w1169954996_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kkids/smil:kkids.smil/chunklist_w394773875_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kkids/smil:kkids.smil/chunklist_w2080097502_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kkids/smil:kkids.smil/chunklist_w1138060414_b3048000_sleng.m3u8",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -5391,6 +7379,13 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event178/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5458,6 +7453,20 @@
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Tooncast%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event49/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5472,6 +7481,20 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/Ra%20Tim%20Bum%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event47/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5508,6 +7531,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/Adult%20Swim%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event48/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5553,6 +7590,34 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Arte%201%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/ARTE_1/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event20/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video37.mais.uol.com.br/live/292.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5581,6 +7646,13 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/BIS%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5641,6 +7713,27 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Canal%20do%20Boi%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event70/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event160/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5660,6 +7753,13 @@
       {
         "url": "http://186.219.52.187/canal_rural/index.m3u8",
         "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g3/Canal%20Rural%20TV/index.m3u8",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -5721,6 +7821,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Food%20Network%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event53/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5757,6 +7871,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/h9c8z9m1dq/out/v1/9b1b1aa15b4f471ea19674290554499e/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "4c4d19c8cda9e78bae924e07ce49cb04:4a3a155e480a67b81c5492befe07fa61"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/GNT%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5779,6 +7907,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/HGTV%20HD%2B%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HGTV_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event38/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5791,6 +7940,13 @@
       {
         "url": "https://igrejamundial.nuvemplay.live/hls/stream.m3u8",
         "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g4/IMPD%20TV%20TV/index.m3u8",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -5852,6 +8008,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/x7aaupxajb/out/v1/49d602c6294147a18d798ce6abbb6957/cenc.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "5a93ff790eca6f86ad6adb53929fe1c4:6664fa23d82cbfeaf5cdb2d662bec3b3"
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/MULTISHOW%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5866,6 +8036,13 @@
         "quality": "FHD",
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g1/Paramount%2B%204%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -5886,6 +8063,20 @@
       {
         "url": "https://redegospel-aovivo.nuvemplay.live/hls/stream.m3u8",
         "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g7/TV%20Rede%20Gospel%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event79/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -5911,6 +8102,20 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/RIT%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event139/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5929,6 +8134,20 @@
       },
       {
         "url": "https://9ada494d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfVXBseW5rLU5ld2NvX0hMUw/playlist.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/Terra%20Viva%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event72/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
         "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
@@ -5955,6 +8174,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/TLC%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/TLC_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event19/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -5974,6 +8214,13 @@
       {
         "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8",
         "quality": "Qualidade não informada",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event124/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -6006,6 +8253,20 @@
         "referer": "https://playerembedcanais.site/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g6/TV%20EVANGELIZAR%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event180/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6032,6 +8293,27 @@
       {
         "url": "https://streamtv.novotempo.com/CDN-TV-PT/smil:tvnovotempo.smil/playlist.m3u8",
         "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g8/Novo%20Tempo%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event79/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event74/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD",
         "referer": "",
         "userAgent": "",
         "key": ""
@@ -6085,6 +8367,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g5/TV%20Pai%20Eterno%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event142/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6130,6 +8426,13 @@
         "referer": "",
         "userAgent": "",
         "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event21/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "FHD · 1920x1080",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6167,6 +8470,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/78796f14a2ae529c86e7ce4d45370ac7/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/80b3fc11be94d15c4c5d8a34b5d2773d/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6189,6 +8506,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/1afdaf481267fc667cbad5304002edad/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/1d9317399e0e92d10501871e9ebf13f5/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6210,6 +8541,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/ebddf224070ee440179c241228dce210/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/eec83d1ecd07c7aa137574b9cf90debd/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -6262,6 +8607,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/856c6caebf9a044bb8868910f9a40168/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/6c4436471247ec77692a0db714486569/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6299,6 +8658,20 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/1e42e957550a1af794f0eba23e8b981b/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/349327da35e65f25d2a3d2323bc3f0a0/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6320,6 +8693,20 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/a6dcfb3f086e9df461c4be9345a2359b/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/03e428e2c78d090cd6b0db13dcf3fc5d/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -6358,6 +8745,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/838a324f6e5bda3e6b9089f1db2b16a9/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/c3b61e2df063012e6694454bcf13e8a7/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/84688a045563406fdb65a36fd16f4907/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6379,6 +8787,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/d9609b1fb271e4032d0dbb184e286b29/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/f36e6b68d4f91be8e6123765c883192e/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/ac1e1b81b84bb33b8d563992f7b97091/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -6402,6 +8831,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/64eb7143a81e17d4771041f22defb641/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/8872cf731b4daa4b8c67ca62f28643a6/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/9fcda34635f9c69a0ca840a7f6abe3f3/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6424,6 +8874,27 @@
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
         "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/73d6b36523048a72b5fe627f84cd0da2/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/872ac9d3379491fc5ed96183399ad962/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/4044c963c161e02e4315d0068c9e97b8/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
       }
     ]
   },
@@ -6445,6 +8916,27 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/9a6001942d469ebade6caf6a8704b40c/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/d3ed0f5b361be32602b3714c615c6ff8/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://a49fc0a50af4962dc188a3a82d8fd7ce.sv-nl-03-cloudfront-net.lat/stream/fb5bc9f446b22184c9eb16c2f93af3d1/error.txt",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
@@ -6475,6 +8967,602 @@
         "quality": "HD · 1280x720",
         "referer": "https://ww0.embedtv.cc/",
         "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "key": ""
+      },
+      {
+        "url": "https://live.lixe.net/hls/g2/UFC%20Fight%20Pass%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "amazon-prime-video-03",
+    "name": "Amazon Prime Video 03",
+    "category": "Esportes",
+    "logo": "https://pub.itheone.org/epg-logos/2026-10-20-v2/amazon-prime-video-3.png",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g8/Amazon%20Prime%20Video%203%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "amazon-prime-video-04",
+    "name": "Amazon Prime Video 04",
+    "category": "Esportes",
+    "logo": "https://pub.itheone.org/epg-logos/2026-10-20-v2/amazon-prime-video-4.png",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g7/Amazon%20Prime%20Video%204%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "e",
+    "name": "E!",
+    "category": "Variedades",
+    "logo": "https://mondrian.claro.com.br/channels/inverse/e!.png",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g5/E%21%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video49.mais.uol.com.br/live/4503.mpd",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": "d021c9ff8ab94c1a583a0f5f2cc82725:7de3fcc29e3194b9c65282a42cb7bec6"
+      }
+    ]
+  },
+  {
+    "id": "sabor-arte",
+    "name": "Sabor & Arte",
+    "category": "Variedades",
+    "logo": "https://mondrian.claro.com.br/channels/inverse/sabor-e-arte.png",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g5/Sabor%20%26%20Arte%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event118/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://video37.mais.uol.com.br/live/3066.m3u8",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/SABOR_E_ARTE/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "agro-canal",
+    "name": "Agro Canal",
+    "category": "TV Aberta",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvLNHpFs7a5h4xaYyjbk7Kp3EIHYRIdrKMMFyiTkVeeg&s=10",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event159/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "chef-tv",
+    "name": "Chef TV",
+    "category": "TV Aberta",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LOGOCHEFTV.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event123/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "cnbc",
+    "name": "CNBC",
+    "category": "Notícias",
+    "logo": "https://www.portaldosjornalistas.com.br/wp-content/uploads/2024/09/CNBC-logo.webp",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event45/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "euronews",
+    "name": "EuroNews",
+    "category": "Notícias",
+    "logo": "https://yt3.googleusercontent.com/mzF9dxkU1hpd_zUYk626Cz_GzyzMUjFjhbVauEiKazpyuOtOx8gRhiiLWpsdeVaD2TTFOBE=s900-c-k-c0x00ffffff-no-rj",
+    "sources": [
+      {
+        "url": "https://grupoa.satlabscloud.com.br/EURONEWS_HD/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event141/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "fashion-tv",
+    "name": "Fashion TV",
+    "category": "Variedades",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYNcM2WEol3BCV29O2ecQ4rbPC6pgSDwmIT7Q3ySajjHDA3oHRfh0ikOez&s=10",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g6/Fashion%20TV%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event52/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "film-arts",
+    "name": "Film&Arts",
+    "category": "Filmes e Séries",
+    "logo": "https://static.guiadetv.com/channel/fiUIa3E6ZmxBMqxMjafkkZKkqzoZX83NOgeEZ9BR.png",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g7/Film%20%26%20Arts%20HD%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event143/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hallo-anime",
+    "name": "Hallo Anime",
+    "category": "Infantil",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE7ADMIKcoWq4aOfpDE2I_NGVWNksEjU8Vwx8eRJKtrg&s=10",
+    "sources": [
+      {
+        "url": "https://grupoa.satlabscloud.com.br/HALLO_ANIME/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event120/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hallo-classic",
+    "name": "Hallo Classic",
+    "category": "Filmes e Séries",
+    "logo": "https://www.rlnetpoa.com.br/images/canais/Hallo!%20Classic.png",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event161/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hallo-doc",
+    "name": "Hallo Doc",
+    "category": "Documentários",
+    "logo": "https://www.rlnetpoa.com.br/images/canais/Hallo!%20Doc.png",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event162/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hallo-movies",
+    "name": "Hallo Movies",
+    "category": "Filmes e Séries",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1UPbYPBw3D5eCwMYU_vWopUFh2WpngPheKCiUFnTqqg&s",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event156/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hallo-series",
+    "name": "Hallo Series",
+    "category": "Filmes e Séries",
+    "logo": "https://www.rlnetpoa.com.br/images/canais/Hallo!%20S%C3%A9ries.png",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event164/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "leo-lully-tv",
+    "name": "Leo & Lully TV",
+    "category": "Infantil",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mNFNHKsUigLPQnS8S2soUnUSTBLCMpm0WD89iDmER7=s900-c-k-c0x00ffffff-no-rj",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event50/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://grupoa.satlabscloud.com.br/LEO_E_LULLY/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "lifetime",
+    "name": "Lifetime",
+    "category": "Filmes e Séries",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgSpdXfXMnvjc83HGXzceyxQxaH7P3ZSaJXZBQdhW8GcsEjkS7MEPDdGU&s=10",
+    "sources": [
+      {
+        "url": "https://live.lixe.net/hls/g1/LIFE%20TIME%20TV/index.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://eitvplay.appmembers.com.br/event62/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD · 1280x720",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "rede-super",
+    "name": "Rede Super",
+    "category": "Filmes e Séries",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMuP4saMnSox4R498b7Xi6sMtDB85VF_5LI45Qu44dCw&s=10",
+    "sources": [
+      {
+        "url": "https://grupoa.satlabscloud.com.br/REDE_SUPER/tracks-v1a1/mono.ts.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "agro",
+    "name": "Agro+",
+    "category": "TV Aberta",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/f/f8/AgroMaisLogo.svg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
+    "sources": [
+      {
+        "url": "https://eitvplay.appmembers.com.br/event97/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "sbt-tv-aratu-bahia",
+    "name": "SBT TV Aratu Bahia",
+    "category": "TV Aberta",
+    "logo": "https://mir-s3-cdn-cf.behance.net/projects/404/69087893659951.Y3JvcCw5ODEsNzY4LDE5Niww.jpg",
+    "sources": [
+      {
+        "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/chunklist.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "kuriakos-tv",
+    "name": "Kuriakos TV",
+    "category": "TV Aberta",
+    "logo": "https://i.ytimg.com/vi/faYHxPA11R0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBGTWirpODAQcqc5AmbOlEzdY9PeQ",
+    "sources": [
+      {
+        "url": "https://w1.manasat.com/ktv/smil:ktv.smil/chunklist_w1321241241_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w1.manasat.com/ktv/smil:ktv.smil/chunklist_w19335882_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w1.manasat.com/ktv/smil:ktv.smil/chunklist_w1156723298_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w1.manasat.com/ktv/smil:ktv.smil/chunklist_w1784422312_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w1.manasat.com/ktv/smil:ktv.smil/chunklist_w124742046_b3048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "redetv-parana",
+    "name": "RedeTV Paraná",
+    "category": "TV Aberta",
+    "logo": "https://yt3.googleusercontent.com/CTFU2P7tW43punwV3olirWyw_I5tKS1YzMe6JfeBmWw09ipCy_6GW2uE9EjX8T63pgLIsiJdBpA=s900-c-k-c0x00ffffff-no-rj",
+    "sources": [
+      {
+        "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1134207413.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w2086934409.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w1867635177.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w2051322477.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/chunklist_w534666631.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hto-filmes",
+    "name": "HTO Filmes",
+    "category": "Filmes e Séries",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoXfowZl0BZdJ_NX8DB2teKYv7qj2596G1pLKFOoAYqA&s=10",
+    "sources": [
+      {
+        "url": "https://cdn-5.nxplay.com.br/HTO_FILMES/tracks-v1a1/mono.m3u8",
+        "quality": "Full HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hto-nitro",
+    "name": "HTO Nitro",
+    "category": "Variedades",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu4e_H-hP6gY3105aLjFnUINb9DmKqOv2P5buensfy4g&s=10",
+    "sources": [
+      {
+        "url": "https://cdn-5.nxplay.com.br/HTO_NITRO/tracks-v1a1/mono.m3u8",
+        "quality": "Full HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "hto-kids",
+    "name": "HTO Kids",
+    "category": "Infantil",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQePfGzDJECvO-VuqtuMBeRvafW9lZRLeh3-Mj4BaMhKw&s=10",
+    "sources": [
+      {
+        "url": "https://cdn-5.nxplay.com.br/HTO_KIDS/tracks-v1a1/mono.m3u8",
+        "quality": "Full HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "awtv",
+    "name": "AWTV",
+    "category": "TV Aberta",
+    "logo": "https://moobitv.com.br/uploads/91110179e89709245e975c7adb92646a.webp",
+    "sources": [
+      {
+        "url": "https://awtv.nuvemplay.live/hls/stream.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "cbtv-play",
+    "name": "CBTV Play",
+    "category": "TV Aberta",
+    "logo": "https://moobitv.com.br/uploads/f788c5e79fc25b9c4f39620035fb839a.webp",
+    "sources": [
+      {
+        "url": "https://stmv2.samcast.com.br/carla7379/carla7379/playlist.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "tv-carioca",
+    "name": "TV Carioca",
+    "category": "TV Aberta",
+    "logo": "https://moobitv.com.br/uploads/12b581d73b7c96f4e77ca714f542f17e.webp",
+    "sources": [
+      {
+        "url": "https://cdn-tiva-video03-logicahost-com-br.smartplay.pe/cariocainternacional1/cariocainternacional1/playlist.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      }
+    ]
+  },
+  {
+    "id": "kuriakos-cine",
+    "name": "Kuriakos Cine",
+    "category": "Filmes e Séries",
+    "logo": "https://televisao.tv/images/kuriakos-cine.jpg",
+    "sources": [
+      {
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/chunklist_w50023390_b30048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/chunklist_w1170808152_b30048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/chunklist_w2114851543_b30048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/chunklist_w41922480_b30048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
+        "key": ""
+      },
+      {
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/chunklist_w2047509851_b30048000_sleng.m3u8",
+        "quality": "HD",
+        "referer": "",
+        "userAgent": "",
         "key": ""
       }
     ]
