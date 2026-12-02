@@ -1,8 +1,8 @@
+import { fetchFotmobGuide, guideGroups } from './fotmob-source.js';
 import { SOFASCORE_CHANNELS } from './sofascore-channels.js';
 
 // API de eventos: snapshots no D1, canais FotMob e placares Futbol24.
 const TZ = 'America/Sao_Paulo';
-const FOTMOB = 'https://www.fotmob.com/api/data/tvguide?country=br&timezone=America%2FSao_Paulo';
 const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const today = (date = new Date()) => new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit'}).format(date);
 const localDate = iso => today(new Date(iso));
@@ -278,25 +278,17 @@ async function enrichMany(env,events) {
 }
 function flatten(data,date) {
   const result=[];
-  for (const leagues of Object.values(data || {})) for (const league of leagues || []) for (const m of league.matches || []) {
-    if (!m.utcTime || localDate(m.utcTime)!==date) continue;
+  for (const league of guideGroups(data)) for (const m of league.matches || []) {
+    if (!m?.home || !m?.away || m.id == null) continue;
+    const utcTime=m.utcTime||m.status?.utcTime;
+    if (!utcTime || !Number.isFinite(Date.parse(utcTime)) || localDate(utcTime)!==date) continue;
     const names=[...new Set((m.channels||[]).map(c=>channelName(typeof c==='string'?c:(c.name||c.channelName||c.title||c.tvChannel?.name))).filter(Boolean))];
     if (!names.length) continue;
-    result.push({id:String(m.id),home:m.home?.name||'',away:m.away?.name||'',homeTeamId:m.home?.id??null,awayTeamId:m.away?.id??null,homeLogo:teamLogo(m.home?.id),awayLogo:teamLogo(m.away?.id),league:m.leagueName||league.leagueName||'',utcTime:m.utcTime,channels:names,status:'scheduled',score:null});
+    result.push({id:String(m.id),home:m.home?.name||'',away:m.away?.name||'',homeTeamId:m.home?.id??null,awayTeamId:m.away?.id??null,homeLogo:teamLogo(m.home?.id),awayLogo:teamLogo(m.away?.id),league:m.leagueName||league.leagueName||'',utcTime,channels:names,status:'scheduled',score:null});
   }
-  return result;
+  return [...new Map(result.map(e=>[e.id,e])).values()];
 }
-async function fetchFotmob(env) {
-  try {return await getJson(FOTMOB);}
-  catch (directError) {
-    if (!env.SCRAPERAPI_KEY) throw new Error(`FotMob direto falhou (${directError.message}); configure SCRAPERAPI_KEY na Cloudflare.`);
-    const api=new URL('https://api.scraperapi.com/');
-    api.searchParams.set('api_key',env.SCRAPERAPI_KEY);
-    api.searchParams.set('url',FOTMOB);
-    try {return await getJson(api.toString());}
-    catch (proxyError) {throw new Error(`FotMob direto: ${directError.message}; ScraperAPI: ${proxyError.message.replace(/api_key=[^&]+/,'api_key=[redacted]')}`);}
-  }
-}
+async function fetchFotmob(env) { return fetchFotmobGuide(env); }
 async function snapshot(env,date) {
   const data=await fetchFotmob(env);
   const events=flatten(data,date);
@@ -310,7 +302,7 @@ export async function ensureDailySnapshot(env) {
   if (!env.DB) throw new Error('DB (D1) não configurado');
   const day=today();
   const existing=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();
-  if (existing) return {day,created:false,count:JSON.parse(existing.events).length};
+  if (existing && JSON.parse(existing.events).length) return {day,created:false,count:JSON.parse(existing.events).length};
   const events=await snapshot(env,day);
   console.log('[EVENTS DAILY SNAPSHOT]',JSON.stringify({day,created:true,count:events.length}));
   return {day,created:true,count:events.length};
@@ -429,7 +421,7 @@ export async function onRequestGet({env}) {
   try {
     const day=today();
     let row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();
-    if(!row){await ensureDailySnapshot(env);row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();}
+    if(!row || !JSON.parse(row.events).length){await ensureDailySnapshot(env);row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();}
     const saved=JSON.parse(row.events);
     // Corrige os nomes de canais já gravados no D1, sem perder status ou placares.
     for(const e of saved){e.channels=[...new Set((e.channels||[]).map(c=>channelName(c)||c))];}
