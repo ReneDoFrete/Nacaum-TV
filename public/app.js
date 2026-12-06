@@ -33,7 +33,7 @@ function buildStreamUrl(source) {
 
 async function loadChannels() {
   try {
-    const response = await fetch("/api/channels");
+    const response = await fetch("/api/channels", {cache:"no-store"});
     if (!response.ok) throw new Error("Falha ao carregar canais");
     state.channels = await response.json();
     fetch('/api/guide').then(r=>r.ok?r.json():{}).then(g=>{state.guide=g;renderChannels();if(state.selected){const c=state.channels.find(x=>x.id===state.selected);if(c)updateProgramGuide(c)}document.dispatchEvent(new Event('nacaum-guide-updated'))}).catch(()=>{});

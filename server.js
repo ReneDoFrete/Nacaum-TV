@@ -1,3 +1,4 @@
+import { loadCatalog } from './lib/channel-catalog.js';
 import { getGuide } from './epg.js';
 import { onRequestGet as ondemandHandler } from './functions/api/ondemand.js';
 import express from 'express';
@@ -110,7 +111,7 @@ app.get(['/', '/index.html', '/live.html', '/eventos.html', '/movies.html', '/fa
 });
 
 app.use(express.static('public',{maxAge:'1h'}));
-app.get('/api/guide',async(req,res)=>{try{const channels=JSON.parse(fs.readFileSync(path.resolve('public/channels.json'),'utf8'));res.json(await getGuide(channels))}catch(e){res.status(503).json({error:'Guia temporariamente indisponível'})}});
+app.get('/api/guide',async(req,res)=>{try{const channels=JSON.parse(fs.readFileSync(path.resolve('public/channels.json'),'utf8'));res.json(await getGuide(await loadCatalog(channels)))}catch(e){res.status(503).json({error:'Guia temporariamente indisponível'})}});
 
 
 // Fontes MPEG-TS locais do UFC Fight Pass: conversão para HLS no Windows.
@@ -195,15 +196,15 @@ app.use('/local-hls',express.static(localHlsDir,{
   }
 }));
 
-app.get('/api/channels',(_req,res)=>{
-  const channels=JSON.parse(fs.readFileSync(path.resolve('data/channels.json'),'utf8'));
+app.get('/api/channels',async (_req,res)=>{
+  const channels=await loadCatalog(JSON.parse(fs.readFileSync(path.resolve('data/channels.json'),'utf8')));
   const ufc=channels.find(c=>c.id==='ufc-fight-pass-249'||c.name==='UFC Fight Pass');
   if(ufc){
     for(const {id} of configuredLocalStreams){
       ufc.sources.push({url:`/local-hls/${id}/live.m3u8`,quality:id==='ufc-2'?'Servidor 2 · TS local':'Servidor 3 · TS local'});
     }
   }
-  res.type('json').send(JSON.stringify(channels));
+  res.set('Cache-Control','no-store, no-cache, must-revalidate').type('json').send(JSON.stringify(channels));
 });
 
 // Proxy HLS para injetar Referer/User-Agent e evitar erro de CORS/HTTP

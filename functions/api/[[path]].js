@@ -1,9 +1,12 @@
+import { loadCatalog } from '../../lib/channel-catalog.js';
 export async function onRequest(context) {
   const urlObj = new URL(context.request.url);
   
   // Rota: /api/channels
   if (urlObj.pathname.endsWith('/channels')) {
-    return context.env.ASSETS.fetch(new URL('/channels.json', urlObj.origin));
+    const response = await context.env.ASSETS.fetch(new URL('/channels.json', urlObj.origin));
+    if (!response.ok) return response;
+    return Response.json(await loadCatalog(await response.json()), {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
   }
 
   // Rota: /api/proxy
