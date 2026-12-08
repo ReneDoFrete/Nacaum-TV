@@ -26,3 +26,24 @@ body:has(#ao-vivo-page) #sourceButtons .source-btn.active {background:#2dd4bf24;
 body:has(#ao-vivo-page) #sourceButtons .source-btn:hover {background:#2dd4bf30}
 @media(min-width:801px){body:has(#ao-vivo-page) #sourceSelectorBar {left:50%!important;right:auto!important;transform:translateX(-50%);bottom:94px!important;width:max-content}body:has(#ao-vivo-page) #playerMessage {bottom:154px!important}}
 @media(max-width:800px){body:has(#ao-vivo-page) #liveControls .live-icon {min-width:40px!important;min-height:40px!important;padding:8px!important}body:has(#ao-vivo-page) #sourceSelectorBar {max-width:calc(100vw - 20px);margin:6px 10px!important}body:has(#ao-vivo-page) #sourceButtons .source-btn {padding:8px 10px}}
+
+/* V3: vidro leve e camadas independentes da reprodução */
+body:has(#ao-vivo-page) #liveControls,
+body:has(#ao-vivo-page) #sourceSelectorBar {
+  background:rgba(8,15,23,.30)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 5px 22px #0003!important;
+  backdrop-filter:blur(12px) saturate(125%);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+}
+body:has(#ao-vivo-page) #liveControls #togglePlayback {background:rgba(45,212,191,.24);color:#e0fffa;border-color:#5eead455}
+body:has(#ao-vivo-page) #sourceButtons .source-btn {background:#0002;border-color:#ffffff18;color:white}
+body:has(#ao-vivo-page) #sourceButtons .source-btn.active {background:#2dd4bf35;border-color:#5eead4;color:#e0fffa}
+body:has(#ao-vivo-page) .channel-panel {z-index:80!important;background:rgba(8,15,23,.48)!important;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);isolation:isolate}
+body:has(#ao-vivo-page):not(.channels-closed) .channel-panel {pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+body:has(#ao-vivo-page) .channel-panel #closeChannels {position:relative;z-index:2;pointer-events:auto!important;cursor:pointer;background:#ffffff15;border:1px solid #ffffff25;border-radius:12px}
+body:has(#ao-vivo-page) #liveTopActions > * {background:rgba(8,15,23,.35)!important;backdrop-filter:blur(10px)}
+body:has(#ao-vivo-page):not(.live-ui-visible) #liveTopActions {opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:has(#ao-vivo-page).live-ui-visible #liveTopActions {opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body:has(#ao-vivo-page):not(.channels-closed) #liveControls {z-index:30!important}
+body:has(#ao-vivo-page) #fullGuide:not([hidden]) {z-index:95!important}

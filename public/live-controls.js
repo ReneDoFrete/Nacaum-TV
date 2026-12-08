@@ -39,7 +39,7 @@
 
   const crm = () => appState().crmPlayer || null;
   const activeVideo = () => document.querySelector('#crmPlayerHost video') || video;
-  const isPaused = () => crm() ? !['playing', 'buffering'].includes(crm().getState()) : video.paused || video.ended;
+  const isPaused = () => { try { const player = crm(); if (player) return !['playing', 'buffering'].includes(player.getState()); } catch (_) {} return video.paused || video.ended; };
 
   const getChannels = () => {
     return appState().channels || [];
@@ -316,6 +316,7 @@
     clearTimeout(hideTimer);
 
     hideTimer = setTimeout(() => {
+      if (!page.classList.contains('channels-closed') || page.classList.contains('guide-open') || !fullGuide.hidden) return;
       page.classList.remove('live-ui-visible');
     }, 2000);
   };
@@ -1086,28 +1087,29 @@
      EVENTOS DA INTERFACE
      ========================================== */
 
-  $('ao-vivo').addEventListener(
+  document.addEventListener(
     'pointermove',
     showUI,
-    { passive: true }
+    { passive: true, capture: true }
   );
 
-  $('ao-vivo').addEventListener(
+  document.addEventListener(
     'pointerdown',
     showUI,
-    { passive: true }
+    { passive: true, capture: true }
   );
 
-  $('ao-vivo').addEventListener(
+  document.addEventListener(
     'touchstart',
     showUI,
-    { passive: true }
+    { passive: true, capture: true }
   );
 
   document.addEventListener(
     'keydown',
     event => {
       if (event.key === 'Escape') {
+        setPanel(false);
         currentSchedule(false);
 
         closeFullGuide();
@@ -1126,7 +1128,7 @@
      ========================================== */
 
   document.addEventListener("fullscreenchange", showUI);
-  setPanel(true);
+  setPanel(false);
 
   showUI();
 

@@ -194,7 +194,9 @@ function isCrmLive(source) {
 function stopCrmPlayer() {
   state.crmCleanup?.();
   state.crmCleanup = null;
-  if (state.crmPlayer) { try { state.crmPlayer.remove(); } catch {} state.crmPlayer = null; }
+  const previousPlayer = state.crmPlayer;
+  state.crmPlayer = null;
+  if (previousPlayer) { try { previousPlayer.remove(); } catch {} }
   document.getElementById('crmPlayerHost')?.remove();
   document.body.classList.remove('crm-player-active');
   $('#video').style.removeProperty('display');
@@ -273,9 +275,11 @@ function playCurrentSource(channel) {
     video.parentElement.append(host);
     video.style.display = 'none';
     document.body.classList.add('crm-player-active');
-    const player = window.jwplayer(host.id);
-    state.crmPlayer = player;
+    let player;
     try {
+      player = window.jwplayer(host.id);
+      state.crmPlayer = player;
+      player.on('setupError', (error) => { console.error('[CRM JW] setupError', error); if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
       player.setup({
         file: proxiedUrl, type: 'hls', width: '100%', height: '100%',
         autostart: true, controls: false, mute: video.muted, volume: Math.round(video.volume * 100),
@@ -367,8 +371,7 @@ function playCurrentSource(channel) {
           reconnect('Reprodução sem avanço');
         }
       }, 1000);
-      player.on('setupError', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
-    } catch { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
+    } catch (error) { console.error('[CRM JW] Falha na inicialização', error); stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
     return;
   }
 
