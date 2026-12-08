@@ -192,6 +192,8 @@ function isCrmLive(source) {
 }
 
 function stopCrmPlayer() {
+  state.crmCleanup?.();
+  state.crmCleanup = null;
   if (state.crmPlayer) { try { state.crmPlayer.remove(); } catch {} state.crmPlayer = null; }
   document.getElementById('crmPlayerHost')?.remove();
   document.body.classList.remove('crm-player-active');
@@ -222,7 +224,7 @@ function playCurrentSource(channel) {
 
   const source = sources[state.sourceIndex];
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
-  const proxiedUrl = buildStreamUrl(source);
+  const proxiedUrl = isCrmLive(source) ? `/api/proxy2?${new URLSearchParams({url: source.url})}` : buildStreamUrl(source);
 
   placeholder.style.display = "none";
   document.getElementById("externalFallback")?.remove();
@@ -277,10 +279,91 @@ function playCurrentSource(channel) {
         file: proxiedUrl, type: 'hls', width: '100%', height: '100%',
         autostart: true, mute: video.muted, volume: Math.round(video.volume * 100),
         primary: 'html5', stretching: 'uniform', preload: 'auto',
-        hlsjsdefault: true, hlsjsConfig: { progressive: true, liveSyncDurationCount: 3, backBufferLength: 30 }
+        hlsjsdefault: true, hlsjsConfig: { progressive: true, liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 6, maxLiveSyncPlaybackRate: 1.05, backBufferLength: 30 }
       });
-      player.on('play', () => { if (state.crmPlayer === player) message.textContent = `Ao vivo • ${label}`; });
-      player.on('error', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Erro no JW Player.'); } });
+      let timer, pending, disposed = false, recovering = false;
+      let lastPosition = null, lastMovement = performance.now();
+      let lastReload = -Infinity, attempts = 0, stableSince = null;
+      let pausedByUser = false, lastCatchup = -Infinity;
+      const active = () => !disposed && state.crmPlayer === player;
+      state.crmCleanup = () => {
+        disposed = true;
+        clearInterval(timer);
+        clearTimeout(pending);
+      };
+      function reconnect(reason) {
+        const now = performance.now();
+        if (!active() || recovering || pausedByUser || now - lastReload < 12000) return;
+        if (attempts >= 5) {
+          stopCrmPlayer();
+          tryNextSource('Falhas repetidas no JW Player.');
+          return;
+        }
+        recovering = true;
+        lastReload = now;
+        attempts++;
+        stableSince = null;
+        message.textContent = 'Reconectando transmissão…';
+        console.warn('[CRM JW] Reconexão:', reason, attempts);
+        try { player.stop(); } catch {}
+        pending = setTimeout(() => {
+          if (!active()) return;
+          try {
+            player.load([{file: proxiedUrl, type: 'hls'}]);
+            player.play();
+          } catch (e) { console.warn('[CRM JW] Falha ao recarregar', e); }
+          finally {
+            recovering = false;
+            lastPosition = null;
+            lastMovement = performance.now();
+          }
+        }, 500);
+      }
+      player.on('play', () => {
+        if (!active()) return;
+        pausedByUser = false;
+        lastMovement = performance.now();
+        message.textContent = `Ao vivo • ${label}`;
+      });
+      player.on('pause', () => { if (active() && !recovering) pausedByUser = true; });
+      player.on('error', () => reconnect('Erro de reprodução'));
+      timer = setInterval(() => {
+        if (!active() || recovering || pausedByUser) return;
+        const now = performance.now();
+        const media = document.querySelector('#crmPlayerHost video');
+        const status = player.getState();
+        if (media && Number.isFinite(media.currentTime)) {
+          const pos = media.currentTime;
+          if (lastPosition === null || Math.abs(pos - lastPosition) > 0.1) {
+            lastPosition = pos;
+            lastMovement = now;
+            if (status === 'playing') {
+              stableSince ??= now;
+              if (now - stableSince >= 30000) attempts = 0;
+            }
+          }
+          // Only catch up inside a valid live seekable window with buffered media.
+          if (status === 'playing' && !media.seeking && media.readyState >= 2 &&
+              media.seekable.length && media.buffered.length && now - lastCatchup > 30000) {
+            const i = media.seekable.length - 1;
+            const edge = media.seekable.end(i);
+            const target = edge - 15;
+            if (Number.isFinite(edge) && edge - pos > 35 && target >= media.seekable.start(i)) {
+              for (let j = 0; j < media.buffered.length; j++) {
+                if (target >= media.buffered.start(j) && target + 2 <= media.buffered.end(j)) {
+                  lastCatchup = now;
+                  try { media.currentTime = target; } catch {}
+                  break;
+                }
+              }
+            }
+          }
+        }
+        if (status !== 'playing') stableSince = null;
+        if (['buffering', 'playing', 'idle', 'error'].includes(status) && now - lastMovement >= 10000) {
+          reconnect('Reprodução sem avanço');
+        }
+      }, 1000);
       player.on('setupError', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
     } catch { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
     return;
