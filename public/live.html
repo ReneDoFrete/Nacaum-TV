@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/enhancements.css"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script><script src="/enhancements.js" defer></script><link rel="stylesheet" href="/live-redesign.css"><link rel="stylesheet" href="/site-polish.css"><link rel="stylesheet" href="/global-search.css"><link rel="stylesheet" href="/mobile-fix.css"><link rel="stylesheet" href="/fullscreen-guide.css">
 <link rel="stylesheet" href="/mobile-fullscreen-buttons.css">
 <script src="/mobile-fullscreen-buttons.js" defer></script>
-<link rel="stylesheet" href="/online-counter.css"><link rel="stylesheet" href="/mobile-live-header.css"><link rel="stylesheet" href="/channel-category-scrollbar.css"></head>
+<link rel="stylesheet" href="/online-counter.css"><link rel="stylesheet" href="/mobile-live-header.css"><link rel="stylesheet" href="/channel-category-scrollbar.css"><link rel="stylesheet" href="/live-controls-polish.css"></head>
 <body>
   <header class="topbar">
     <a class="brand" href="/"><img src="/assets/logo.png" alt="Naçaum TV"><span>Naçaum<span class="accent">TV</span></span></a>
@@ -69,27 +69,27 @@
           </div>
           <div id="playerMessage" class="player-message">Selecione um canal da lista.</div>
           <!-- Seletor manual de servidores/fontes -->
-          <div id="sourceSelectorBar" class="source-selector-bar" style="display:none; margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div id="sourceSelectorBar" class="source-selector-bar" style="display:none">
             <span style="font-size: 13px; color: var(--muted, #94a3b8);">Servidores:</span>
-            <div id="sourceButtons" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+            <div id="sourceButtons" ></div>
           </div>
           <div class="guide-panel" id="liveGuide"><div class="current-guide-heading"><h3>Programação do canal</h3><button class="live-icon" id="closeCurrentSchedule" aria-label="Fechar programação">✕</button></div><div id="programGuide">Selecione um canal para consultar a programação.</div></div>
         </section>
       </div>
-      <div class="live-top-actions live-overlay" id="liveTopActions"><button class="live-icon" id="openChannels" title="Abrir canais">☰ <span>Canais</span></button><div id="liveCurrentName">Ao vivo</div></div>
+      <div class="live-top-actions live-overlay" id="liveTopActions"><button class="live-icon" id="openChannels" title="Abrir canais"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> <span>Canais</span></button><div id="liveCurrentName">Ao vivo</div></div>
       <div class="live-controls live-overlay" id="liveControls" role="toolbar" aria-label="Controles de TV">
-        <button class="live-icon" id="toggleChannels" title="Abrir ou fechar canais">☰</button>
-        <button class="live-icon" id="previousChannel" title="Canal anterior">⏮</button>
-        <button class="live-icon" id="nextChannel" title="Próximo canal">⏭</button>
+        <button class="live-icon" id="toggleChannels" title="Abrir ou fechar canais"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="live-icon" id="previousChannel" title="Canal anterior"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+        <button class="live-icon" id="nextChannel" title="Próximo canal"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
         <button class="live-icon" id="togglePlayback" title="Pausar" aria-label="Pausar"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
         <span class="live-divider"></span>
         <button class="live-icon" id="toggleMute" title="Silenciar">🔊</button>
         <input id="liveVolume" type="range" min="0" max="100" value="100" aria-label="Volume">
         <span class="live-spacer"></span>
-        <button class="live-icon" id="toggleCurrentSchedule" title="Mostrar programação do canal" aria-label="Mostrar programação do canal" aria-expanded="false"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="live-icon" id="toggleGuide" title="Grade completa de todos os canais">▦ <span>Guia</span></button>
+        <button class="live-icon" id="toggleCurrentSchedule" title="Mostrar programação do canal" aria-label="Mostrar programação do canal" aria-expanded="false"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="live-icon" id="toggleGuide" title="Grade completa de todos os canais"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg> <span>Guia</span></button>
         <button class="live-icon" id="toggleMulti" title="Multitelas" aria-label="Ativar multitelas"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
         <button class="live-icon" id="togglePip" title="Picture in Picture" aria-label="Ativar Picture in Picture"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1"/></svg></button>
-        <button class="live-icon" id="toggleFullscreen" title="Tela cheia">⛶</button>
+        <button class="live-icon" id="toggleFullscreen" title="Tela cheia"><svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
       </div>
       <div id="fullGuide" class="full-guide" hidden role="dialog" aria-modal="true" aria-label="Guia de programação"><div class="full-guide-box"><header class="full-guide-header"><div><strong>▦ Guia de programação</strong><small id="guideDate">Programação dos canais</small></div><input id="fullGuideSearch" type="search" placeholder="Buscar canal…" aria-label="Buscar canal no guia"><button class="live-icon" id="guideNow" title="Voltar para agora">◷ Agora</button><button class="live-icon" id="closeFullGuide" aria-label="Fechar guia">✕</button></header><div class="full-guide-scroll"><div id="fullGuideGrid" class="full-guide-grid"></div></div></div></div>
       <div id="multiView" class="live-multiview" hidden><div class="multi-cell"><span class="multi-label">Tela 1</span></div><div class="multi-cell secondary"><div class="multi-head"><span>Tela 2</span><button id="closeSecond" class="live-icon" title="Fechar segunda tela">✕</button></div><video id="secondVideo" playsinline controls></video><div id="secondEmpty"><strong>Escolha um canal para a Tela 2</strong><p>Selecione um canal na lista à esquerda.</p><button id="chooseSecond" class="live-action">Abrir canais</button></div></div></div>
@@ -111,6 +111,6 @@
   <a href="/movies.html"><i data-lucide="clapperboard"></i><small>On Demand</small></a>
   <a href="/favorites.html"><i data-lucide="heart"></i><small>Favoritos</small></a>
 </nav>
-  <style>body.crm-player-active #liveControls{display:none!important}</style><script src="/jw8/jwplayer.js"></script><script src="/jw8/jwplayer-key.min.1796724225.js"></script><script src="/app.js"></script><script src="/live-controls.js" defer></script><script src="/mobile-tv.js" defer></script>
+  <script src="/jw8/jwplayer.js"></script><script src="/jw8/jwplayer-key.min.1796724225.js"></script><script src="/app.js"></script><script src="/live-controls.js" defer></script><script src="/mobile-tv.js" defer></script>
 <script src="/discover.js" defer></script><script src="/site-polish.js" defer></script><script src="/global-search.js" defer></script><script src="/online-counter.js" defer></script></body>
 </html>

@@ -27,7 +27,7 @@
       video.controls = false;
       controls.setAttribute('tabindex', '0');
       controls.setAttribute('aria-label', 'Controles do player; deslize para ver mais opções');
-      document.body.classList.add('live-ui-visible');
+      document.body.classList.remove('mobile-player-controls-hidden');
     } else {
       restore();
       video.controls = false;
@@ -41,7 +41,6 @@
 
   wrap.addEventListener('click', event => {
     if (!mobile.matches || event.target.closest('button,input,.live-controls,.guide-panel,.full-guide')) return;
-    document.body.classList.toggle('mobile-player-controls-hidden');
-    document.body.classList.add('live-ui-visible');
+    // O temporizador único de live-controls.js controla a visibilidade.
   });
 })();

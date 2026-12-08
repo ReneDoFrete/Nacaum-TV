@@ -37,6 +37,10 @@
     return window.state || {};
   };
 
+  const crm = () => appState().crmPlayer || null;
+  const activeVideo = () => document.querySelector('#crmPlayerHost video') || video;
+  const isPaused = () => crm() ? !['playing', 'buffering'].includes(crm().getState()) : video.paused || video.ended;
+
   const getChannels = () => {
     return appState().channels || [];
   };
@@ -281,7 +285,7 @@
 
     badgeTimer = setTimeout(() => {
       page.classList.remove('live-badge-visible');
-    }, 3200);
+    }, 2000);
   };
 
   video.addEventListener('mousemove', revealBadge, {
@@ -312,18 +316,8 @@
     clearTimeout(hideTimer);
 
     hideTimer = setTimeout(() => {
-      if (
-        page.classList.contains('guide-open') ||
-        (fullGuide && !fullGuide.hidden) ||
-        document.activeElement?.closest(
-          '.live-controls, .channel-panel'
-        )
-      ) {
-        return;
-      }
-
       page.classList.remove('live-ui-visible');
-    }, 3800);
+    }, 2000);
   };
 
   const setPanel = open => {
@@ -638,20 +632,27 @@
      VOLUME
      ========================================== */
 
+  const updateMuteIcon = muted => {
+    $('toggleMute').innerHTML = `<svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>${muted ? '<path d="m16 9 6 6m0-6-6 6"/>' : '<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>'}</svg>`;
+    $('toggleMute').setAttribute('aria-label', muted ? 'Ativar som' : 'Silenciar');
+  };
+  updateMuteIcon(video.muted);
   $('liveVolume').oninput = event => {
     video.volume = Number(event.target.value) / 100;
     video.muted = false;
+    crm()?.setVolume(Math.round(video.volume * 100));
+    crm()?.setMute(false);
 
-    $('toggleMute').textContent = '🔊';
+    updateMuteIcon(false);
 
     showUI();
   };
 
   $('toggleMute').onclick = () => {
     video.muted = !video.muted;
+    crm()?.setMute(video.muted);
 
-    $('toggleMute').textContent =
-      video.muted ? '🔇' : '🔊';
+    updateMuteIcon(video.muted);
 
     showUI();
   };
@@ -701,7 +702,7 @@
   `;
 
   const syncPlaybackIcon = () => {
-    const paused = video.paused || video.ended;
+    const paused = isPaused();
 
     const button = $('togglePlayback');
 
@@ -738,9 +739,18 @@
     );
   });
 
+  document.addEventListener('nacaum-player-state', syncPlaybackIcon);
   syncPlaybackIcon();
 
   $('togglePlayback').onclick = async () => {
+    const player = crm();
+    if (player) {
+      if (isPaused()) player.play(true);
+      else player.pause(true);
+      syncPlaybackIcon();
+      showUI();
+      return;
+    }
     if (video.paused) {
       try {
         await video.play();
@@ -817,8 +827,9 @@
      ========================================== */
 
   $('toggleFullscreen').onclick = async () => {
+    const video = activeVideo();
     const wrapper = document.querySelector(
-      '.video-wrap'
+      '#ao-vivo'
     );
 
     try {
@@ -857,6 +868,7 @@
      ========================================== */
 
   $('togglePip').onclick = async () => {
+    const video = activeVideo();
     try {
       if (document.pictureInPictureElement) {
         await document.exitPictureInPicture();
@@ -927,7 +939,8 @@
 
     $('toggleMulti').classList.add('active');
 
-    setPanel(true);
+    document.addEventListener("fullscreenchange", showUI);
+  setPanel(true);
     showUI();
   };
 
@@ -935,7 +948,8 @@
 
   $('chooseSecond').onclick = () => {
     choosingSecond = true;
-    setPanel(true);
+    document.addEventListener("fullscreenchange", showUI);
+  setPanel(true);
   };
 
   const loadSecond = channel => {
@@ -1073,7 +1087,7 @@
      ========================================== */
 
   $('ao-vivo').addEventListener(
-    'mousemove',
+    'pointermove',
     showUI,
     { passive: true }
   );
@@ -1111,6 +1125,7 @@
      INICIALIZAÇÃO
      ========================================== */
 
+  document.addEventListener("fullscreenchange", showUI);
   setPanel(true);
 
   showUI();
