@@ -50,3 +50,45 @@ body:has(#ao-vivo-page) #fullGuide:not([hidden]) {z-index:95!important}
 
 /* Oculta apenas os controles nativos, sem alterar a configuração JW. */
 #crmPlayerHost .jw-controlbar, #crmPlayerHost .jw-display { display:none!important; }
+
+/* V5 — responsive layout, independent of playback. */
+body:has(#ao-vivo-page) { --tv-sidebar:clamp(240px,24vw,350px); --tv-gap:12px; }
+body:has(#ao-vivo-page) #liveControls {box-sizing:border-box;gap:clamp(2px,.35vw,6px)!important;padding:5px 8px!important;}
+body:has(#ao-vivo-page) #liveControls .live-icon {min-width:0!important;min-height:34px!important;width:clamp(30px,3vw,42px);padding:6px!important;border-radius:9px!important;flex:0 0 auto!important;}
+body:has(#ao-vivo-page) #liveControls #toggleGuide {width:auto;}
+body:has(#ao-vivo-page) #liveControls #togglePlayback {min-width:0!important;}
+body:has(#ao-vivo-page) #liveControls .control-svg {width:18px;height:18px;}
+body:has(#ao-vivo-page) #sourceButtons button {border-radius:7px!important;padding:5px 9px!important;font-size:11px!important;}
+body:has(#ao-vivo-page) .channel-panel {background:rgba(8,15,23,.72)!important;}
+body:has(#ao-vivo-page) .channel-panel .filters {scrollbar-width:none!important;}
+body:has(#ao-vivo-page) .channel-panel .filters::-webkit-scrollbar {display:none!important;}
+@media(min-width:801px){
+ body:has(#ao-vivo-page) .channel-panel {width:var(--tv-sidebar)!important;top:70px!important;bottom:16px!important;}
+ body:has(#ao-vivo-page) #liveControls {left:50%!important;right:auto!important;width:min(820px,calc(100% - 32px))!important;bottom:16px!important;transform:translateX(-50%)!important;}
+ body:has(#ao-vivo-page) #sourceSelectorBar {bottom:72px!important;width:max-content;max-width:calc(100% - 32px)!important;}
+ body:has(#ao-vivo-page) #playerMessage {bottom:120px!important;left:50%!important;transform:translateX(-50%);max-width:calc(100% - 32px);}
+ body:has(#ao-vivo-page):not(.channels-closed) #liveControls,
+ body:has(#ao-vivo-page):not(.channels-closed) #sourceSelectorBar {left:calc((100% + var(--tv-sidebar) + 24px)/2)!important;max-width:calc(100% - var(--tv-sidebar) - 48px)!important;}
+ body:has(#ao-vivo-page):not(.channels-closed) #playerMessage {left:calc((100% + var(--tv-sidebar) + 24px)/2)!important;max-width:calc(100% - var(--tv-sidebar) - 48px);}
+ body:has(#ao-vivo-page):not(.channels-closed) #liveTopActions {left:calc(var(--tv-sidebar) + 30px)!important;}
+ body:has(#ao-vivo-page) #liveVolume {width:clamp(35px,6vw,85px)!important;min-width:0!important;}
+ body:has(#ao-vivo-page) #liveControls {overflow-x:auto;scrollbar-width:none;}
+}
+@media(max-width:800px){
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls {position:absolute!important;inset:auto 6px 6px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px!important;padding:4px!important;overflow:visible!important;border-radius:12px!important;z-index:20!important;}
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls .live-icon {width:100%!important;min-width:0!important;min-height:30px!important;padding:3px!important;gap:0!important;}
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls .control-svg {width:clamp(13px,4vw,19px);height:clamp(13px,4vw,19px);}
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #toggleGuide span,
+ body:has(#ao-vivo-page) #liveControls .live-divider,
+ body:has(#ao-vivo-page) #liveControls .live-spacer,
+ body:has(#ao-vivo-page) #liveControls #liveVolume {display:none!important;}
+ body:has(#ao-vivo-page):not(.live-ui-visible) .player-panel .video-wrap #liveControls {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+ body:has(#ao-vivo-page) #sourceSelectorBar {margin:4px 10px!important;max-width:calc(100% - 20px)!important;padding:6px!important;}
+ body:has(#ao-vivo-page) #playerMessage {margin:4px 10px!important;padding:4px 8px!important;background:transparent!important;}
+ body:has(#ao-vivo-page) .channel-panel {margin:8px 10px 0!important;width:calc(100% - 20px)!important;border-radius:14px!important;}
+ body:has(#ao-vivo-page) .channel-panel #closeChannels {display:inline-flex!important;align-items:center;justify-content:center;min-width:34px;min-height:34px;}
+ body:has(#ao-vivo-page) .channel-panel .panel-title {min-height:46px!important;padding:8px 12px!important;}
+ body:has(#ao-vivo-page) .channel-panel .channel-list {padding-bottom:12px!important;}
+ body:has(#ao-vivo-page) .video-wrap:fullscreen #liveControls {display:flex!important;justify-content:center!important;}
+ body:has(#ao-vivo-page) .video-wrap:fullscreen #liveControls .live-icon {width:40px!important;}
+}

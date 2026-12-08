@@ -316,7 +316,7 @@
     clearTimeout(hideTimer);
 
     hideTimer = setTimeout(() => {
-      if (!page.classList.contains('channels-closed') || page.classList.contains('guide-open') || !fullGuide.hidden) return;
+      if (page.classList.contains('guide-open') || !fullGuide.hidden) return;
       page.classList.remove('live-ui-visible');
     }, 2000);
   };
@@ -1129,7 +1129,7 @@
      ========================================== */
 
   document.addEventListener("fullscreenchange", showUI);
-  setPanel(false);
+  setPanel(true);
 
   showUI();
 
