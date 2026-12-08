@@ -187,6 +187,17 @@ function clearTimers() {
   }
 }
 
+function isCrmLive(source) {
+  try { const u = new URL(source.url); return u.hostname === 'crm1.cc' && u.pathname.startsWith('/live/'); } catch { return false; }
+}
+
+function stopCrmPlayer() {
+  if (state.crmPlayer) { try { state.crmPlayer.remove(); } catch {} state.crmPlayer = null; }
+  document.getElementById('crmPlayerHost')?.remove();
+  document.body.classList.remove('crm-player-active');
+  $('#video').style.removeProperty('display');
+}
+
 function playCurrentSource(channel) {
   const video = $("#video");
   const placeholder = $("#playerPlaceholder");
@@ -194,6 +205,7 @@ function playCurrentSource(channel) {
   const sources = channel.sources || [];
 
   clearTimers();
+  stopCrmPlayer();
   if (state.hls) {
     state.hls.destroy();
     state.hls = null;
@@ -246,6 +258,33 @@ function playCurrentSource(channel) {
       }
     }, 4000);
   };
+
+  if (isCrmLive(source)) {
+    if (typeof window.jwplayer !== 'function') {
+      tryNextSource('JW Player indisponível.');
+      return;
+    }
+    const host = document.createElement('div');
+    host.id = 'crmPlayerHost';
+    host.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+    video.parentElement.append(host);
+    video.style.display = 'none';
+    document.body.classList.add('crm-player-active');
+    const player = window.jwplayer(host.id);
+    state.crmPlayer = player;
+    try {
+      player.setup({
+        file: proxiedUrl, type: 'hls', width: '100%', height: '100%',
+        autostart: true, mute: video.muted, volume: Math.round(video.volume * 100),
+        primary: 'html5', stretching: 'uniform', preload: 'auto',
+        hlsjsdefault: true, hlsjsConfig: { progressive: true, liveSyncDurationCount: 3, backBufferLength: 30 }
+      });
+      player.on('play', () => { if (state.crmPlayer === player) message.textContent = `Ao vivo • ${label}`; });
+      player.on('error', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Erro no JW Player.'); } });
+      player.on('setupError', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
+    } catch { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
+    return;
+  }
 
   if (window.Hls && Hls.isSupported()) {
     state.hls = new Hls({
