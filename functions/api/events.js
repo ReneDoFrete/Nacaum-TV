@@ -289,23 +289,65 @@ function flatten(data,date) {
   return [...new Map(result.map(e=>[e.id,e])).values()];
 }
 async function fetchFotmob(env) { return fetchFotmobGuide(env); }
-async function snapshot(env,date) {
-  const data=await fetchFotmob(env);
-  const events=flatten(data,date);
-  await enrichMany(env,events);
-  await env.DB.prepare('INSERT INTO event_snapshots (day,events,updated_at) VALUES (?,?,?) ON CONFLICT(day) DO UPDATE SET events=excluded.events, updated_at=excluded.updated_at').bind(date,JSON.stringify(events),Date.now()).run();
-  return events;
+// O cron é o único escritor em produção. GET nunca consulta fontes externas.
+const GUIDE_INTERVAL=15*60000, TV_INTERVAL=30*60000;
+async function readDay(env,day){
+  const row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();
+  if(!row)return null;
+  const data=JSON.parse(row.events);
+  return Array.isArray(data)?{events:data,guideAt:0,updatedAt:0}:data;
 }
-
-// Executado por agendamento independente da página /eventos.
-export async function ensureDailySnapshot(env) {
-  if (!env.DB) throw new Error('DB (D1) não configurado');
-  const day=today();
-  const existing=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();
-  if (existing && JSON.parse(existing.events).length) return {day,created:false,count:JSON.parse(existing.events).length};
-  const events=await snapshot(env,day);
-  console.log('[EVENTS DAILY SNAPSHOT]',JSON.stringify({day,created:true,count:events.length}));
-  return {day,created:true,count:events.length};
+async function saveDay(env,day,data){
+  await env.DB.prepare('INSERT INTO event_snapshots (day,events,updated_at) VALUES (?,?,?) ON CONFLICT(day) DO UPDATE SET events=excluded.events, updated_at=excluded.updated_at').bind(day,JSON.stringify(data),Date.now()).run();
+}
+export async function ensureDailySnapshot(env){
+  if(!env.DB)throw Error('DB (D1) não configurado');
+  const day=today(), now=Date.now();
+  const previous=await readDay(env,day);
+  const state=previous||{events:[],guideAt:0,updatedAt:0};
+  let guideError=null;
+  if(now-state.guideAt>=GUIDE_INTERVAL){
+    try{
+      const data=await fetchFotmob(env);
+      const fresh=flatten(data,day);
+      const byId=new Map(state.events.map(e=>[e.id,e]));
+      for(const e of fresh){
+        const old=byId.get(e.id);
+        if(old){
+          const changed=JSON.stringify(old._baseChannels)!==JSON.stringify(e.channels);
+          byId.set(e.id,{...old,...e,status:old.status,score:old.score,channels:changed?e.channels:old.channels,_baseChannels:e.channels,_tvCheckedAt:changed?0:old._tvCheckedAt});
+        }else byId.set(e.id,{...e,_baseChannels:e.channels,_tvCheckedAt:0});
+      }
+      state.events=[...byId.values()];
+      state.guideAt=now;
+      // Pré-carrega amanhã, sem depender de visitas à meia-noite.
+      const tomorrow=today(new Date(now+86400000));
+      const next=flatten(data,tomorrow);
+      if(next.length){
+        const oldNext=await readDay(env,tomorrow);
+        const map=new Map((oldNext?.events||[]).map(e=>[e.id,e]));
+        for(const e of next)if(!map.has(e.id))map.set(e.id,{...e,_baseChannels:e.channels,_tvCheckedAt:0});
+        await saveDay(env,tomorrow,{events:[...map.values()],guideAt:0,updatedAt:now});
+      }
+    }catch(error){guideError=error.message;console.warn('[EVENTS GUIDE]',guideError);}
+  }
+  if(!previous&&guideError&&!state.events.length)throw Error(guideError);
+  // Limita complementos por execução para não monopolizar o cron.
+  const due=state.events.filter(e=>e.status!=='finished'&&(e._baseChannels||e.channels).some(c=>c==='Premiere'||c==='SporTV')&&now-(e._tvCheckedAt||0)>=TV_INTERVAL).sort((a,b)=>(a._tvCheckedAt||0)-(b._tvCheckedAt||0)).slice(0,2);
+  await monitor(state.events);
+  state.updatedAt=Date.now();
+  await saveDay(env,day,state);
+  await Promise.all(due.map(async e=>{
+    const candidate={...e,channels:[...(e._baseChannels||e.channels)]};
+    try{
+      await enrichMany(env,[candidate]);
+      for(const family of ['Premiere','SporTV'])if(candidate.channels.includes(family))candidate.channels=mergeTvChannels(candidate.channels,e.channels.filter(c=>tvFamily(c)===family));
+      e.channels=candidate.channels;
+    }catch(error){console.warn('[EVENTS TV]',error.message);}
+    e._tvCheckedAt=Date.now();
+  }));
+  if(due.length)await saveDay(env,day,state);
+  return {day,count:state.events.length,updatedAt:state.updatedAt,guideError};
 }
 
 // Futbol24: placar em tempo real, com busca quando o jogo não aparece no in_play.
@@ -400,12 +442,15 @@ async function monitor(events) {
     const matches=entries.map(([slug,m])=>({slug,m,quality:matchQuality(m,e,slug)})).filter(x=>x.quality>=.72).sort((a,b)=>b.quality-a.quality);
     const live=matches[0];
     if(live){const m={...live.m,slug:live.slug||live.m.slug};applyMatch(e,m,live.m);if(isLive(live.m)||isEnded(live.m))continue;}
-    if(now-Date.parse(e.utcTime)<=18*3600000)unresolved.push(e);
+    if(now-Date.parse(e.utcTime)<=18*3600000 && now-(e._lastSearchAt||0)>=3*60000)unresolved.push(e);
   }
+  unresolved.sort((a,b)=>(a._lastSearchAt||0)-(b._lastSearchAt||0));
+  unresolved.splice(4);
   const workers=Array.from({length:Math.min(4,unresolved.length)},async()=>{
     while(unresolved.length){
       const e=unresolved.shift();
       try {
+        e._lastSearchAt=Date.now();
         const found=await searchMatch(e);
         if(!found){console.warn('[FUTBOL24 UNMATCHED]',e.home,e.away,e.utcTime);continue;}
         const entry=entries.find(([slug,m])=>String(slug)===String(found.slug)||String(m?.id)===String(found.id));
@@ -418,29 +463,9 @@ async function monitor(events) {
 }
 export async function onRequestGet({env}) {
   if(!env.DB)return Response.json({error:'Vincule o D1 com o nome DB.'},{status:503});
-  try {
+  try{
     const day=today();
-    let row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();
-    if(!row || !JSON.parse(row.events).length){await ensureDailySnapshot(env);row=await env.DB.prepare('SELECT events FROM event_snapshots WHERE day=?').bind(day).first();}
-    const saved=JSON.parse(row.events);
-    // Corrige os nomes de canais já gravados no D1, sem perder status ou placares.
-    for(const e of saved){e.channels=[...new Set((e.channels||[]).map(c=>channelName(c)||c))];}
-    const refreshDue=saved.some(e=>!e._tvNamesV7||!e._tvCheckedAt||Date.now()-e._tvCheckedAt>6*3600000);
-    if(refreshDue){
-      try {
-        const fresh=flatten(await fetchFotmob(env),day);
-        const byId=new Map(fresh.map(e=>[String(e.id),e]));
-        for(const e of saved){
-          const current=byId.get(String(e.id));
-          if(current)e.channels=current.channels;
-          e._tvNamesV7=true;
-          e._tvCheckedAt=Date.now();
-        }
-        await enrichMany(env,saved);
-      }catch(error){console.warn('[EVENTS TV CHANNEL REFRESH]',error.message);}
-    }
-    const events=await monitor(saved);
-    await env.DB.prepare('UPDATE event_snapshots SET events=? WHERE day=?').bind(JSON.stringify(events),day).run();
-    return Response.json({date:day,events},{headers:{'Cache-Control':'no-store'}});
-  }catch(e){console.error('[EVENTS]',e);return Response.json({error:'Não foi possível atualizar os eventos.',detail:e.message},{status:502});}
+    const state=await readDay(env,day);
+    return Response.json({date:day,events:state?.events||[],updatedAt:state?.updatedAt||null,pending:!state},{headers:{'Cache-Control':'no-store'}});
+  }catch(error){console.error('[EVENTS READ]',error);return Response.json({error:'Não foi possível ler os eventos.'},{status:502});}
 }

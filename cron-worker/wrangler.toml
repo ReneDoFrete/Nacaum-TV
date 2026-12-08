@@ -2,8 +2,16 @@ name = "nacaum-tv-events-cron"
 main = "worker.js"
 compatibility_date = "2026-11-18"
 
+[[durable_objects.bindings]]
+name = "EVENTS_LOCK"
+class_name = "EventsLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["EventsLock"]
+
 [triggers]
-crons = ["0 * * * *"]
+crons = ["* * * * *"]
 
 [vars]
 EVENTS_SITE_URL = "https://nacaumtv.pages.dev"

@@ -174,13 +174,18 @@ function render(){
   });
 }
 
+let refreshing=false;
+let loadedEvents=false;
 async function refresh(){
+  if(refreshing)return;
+  refreshing=true;
   try{
     const r=await fetch('/api/events',{cache:'no-store'});
     const d=await r.json();
 
     if(!r.ok)throw Error(d.detail||d.error||'Erro na API');
 
+    if(d.pending){if(!loadedEvents)$('#eventsGrid').innerHTML='<div class="events-empty">Aguardando a atualização automática dos eventos.</div>';return;}
     all=(d.events||[]).filter(e=>
       new Intl.DateTimeFormat('en-CA',{
         timeZone:TZ,
@@ -201,11 +206,13 @@ async function refresh(){
 
     showHero(firstEligible);
     render();
+    loadedEvents=true;
 
   }catch(e){
+    if(loadedEvents)return;
     $('#eventsGrid').innerHTML=`<div class="events-empty events-error">${safe(e.message)}</div>`;
     $('#eventsRail').innerHTML='';
-  }
+  }finally{refreshing=false;}
 }
 
 for(const id of ['eventsRail','eventsGrid']){

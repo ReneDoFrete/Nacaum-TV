@@ -273,5 +273,5 @@ app.listen(3000, () => {
   ensureLocalDaily();
   scheduleMidnight();
   // Recupera automaticamente caso o agendamento anterior tenha falhado.
-  setInterval(ensureLocalDaily,15*60*1000);
+  setInterval(ensureLocalDaily,60*1000);
 });
