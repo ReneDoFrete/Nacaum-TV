@@ -92,3 +92,65 @@ body:has(#ao-vivo-page) .channel-panel .filters::-webkit-scrollbar {display:none
  body:has(#ao-vivo-page) .video-wrap:fullscreen #liveControls {display:flex!important;justify-content:center!important;}
  body:has(#ao-vivo-page) .video-wrap:fullscreen #liveControls .live-icon {width:40px!important;}
 }
+
+/* V6: servidores independentes do temporizador no celular em retrato. */
+@media (max-width:800px) and (orientation:portrait) {
+ body:has(#ao-vivo-page) #sourceSelectorBar,
+ body:has(#ao-vivo-page):not(.live-ui-visible) #sourceSelectorBar,
+ body:has(#ao-vivo-page):not(.live-ui-visible) #playerMessage {
+   opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ }
+}
+/* Fullscreen real: apenas a superfície de vídeo e seus controles. */
+body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) {
+ position:relative!important;inset:auto!important; width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+ margin:0!important;padding:0!important;background:#000!important;overflow:hidden!important;
+}
+body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) video {
+ width:100%!important;height:100%!important;object-fit:contain!important;
+}
+body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls {
+ position:absolute!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:max(10px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;
+ width:min(820px,calc(100% - 16px))!important;max-width:calc(100% - 16px)!important;
+ margin:0!important;z-index:100!important;box-sizing:border-box!important;
+}
+@media(max-width:800px) {
+ body:has(#ao-vivo-page) .player-panel .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls {
+ display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:2px!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls .live-icon {width:100%!important;min-width:0!important;}
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #toggleGuide,
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #toggleCurrentSchedule {display:inline-flex!important;}
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #toggleChannels,
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #toggleMulti {display:none!important;}
+}
+
+/* V7 — painel real de canais dentro do fullscreen em paisagem. */
+@media (orientation: landscape) {
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) > .channel-panel {
+  position:absolute!important; inset:12px auto 12px 12px!important;
+  width:clamp(210px,30vw,350px)!important; height:auto!important; max-height:none!important;
+  margin:0!important; display:flex!important; flex-direction:column!important;
+  overflow:hidden!important; z-index:120!important; border-radius:16px!important;
+  background:rgba(8,15,23,.76)!important; backdrop-filter:blur(18px);
+ }
+ body:has(#ao-vivo-page).channels-closed .video-wrap:is(:fullscreen, :-webkit-full-screen) > .channel-panel {
+  visibility:hidden!important; opacity:0!important; pointer-events:none!important;
+ }
+ body:has(#ao-vivo-page):not(.channels-closed) .video-wrap:is(:fullscreen, :-webkit-full-screen) > .channel-panel {
+  visibility:visible!important; opacity:1!important; transform:none!important; pointer-events:auto!important;
+ }
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) .channel-list {flex:1!important; min-height:0!important; max-height:none!important; overflow-y:auto!important;}
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #closeChannels,
+ body:has(#ao-vivo-page) .video-wrap:is(:fullscreen, :-webkit-full-screen) #toggleChannels {display:inline-flex!important;}
+ body:has(#ao-vivo-page):not(.channels-closed) .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls {
+  left:calc((100% + clamp(210px,30vw,350px) + 24px)/2)!important;
+  width:min(820px,calc(100% - clamp(210px,30vw,350px) - 36px))!important;
+  max-width:calc(100% - clamp(210px,30vw,350px) - 36px)!important;
+ }
+}
+@media (orientation:landscape) and (max-width:800px) {
+ body:has(#ao-vivo-page) .player-panel .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls {grid-template-columns:repeat(9,minmax(0,1fr))!important;}
+}

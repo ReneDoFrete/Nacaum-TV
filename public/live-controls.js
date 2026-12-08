@@ -829,39 +829,22 @@
      ========================================== */
 
   $('toggleFullscreen').onclick = async () => {
+    const wrap = document.querySelector('.video-wrap');
     const video = activeVideo();
-    const wrapper = document.querySelector(
-      '#ao-vivo'
-    );
-
     try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else if (wrapper?.requestFullscreen) {
-        await wrapper.requestFullscreen();
-      } else if (video.requestFullscreen) {
-        await video.requestFullscreen();
-      } else if (video.webkitEnterFullscreen) {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else if (wrap?.requestFullscreen || wrap?.webkitRequestFullscreen) {
+        // Move controls before entering fullscreen, including on desktop.
+        wrap.append($('liveControls'), $('liveGuide'), $('fullGuide'));
+        await (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap);
+      } else if (video?.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
       }
     } catch (error) {
-      if (video.webkitEnterFullscreen) {
-        try {
-          video.webkitEnterFullscreen();
-        } catch (fallbackError) {
-          console.warn(
-            'Tela cheia indisponível:',
-            fallbackError
-          );
-        }
-      } else {
-        console.warn(
-          'Tela cheia indisponível:',
-          error
-        );
-      }
+      document.dispatchEvent(new Event('fullscreenchange'));
+      console.warn('Tela cheia indisponível:', error);
     }
-
     showUI();
   };
 
