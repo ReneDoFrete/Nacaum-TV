@@ -167,7 +167,7 @@ function renderSourceButtons(channel) {
   container.innerHTML = sources.map((s, idx) => {
     const label = s.quality || `Servidor ${idx + 1}`;
     const isActive = idx === state.sourceIndex;
-    return `<button class="source-btn ${isActive ? "active" : ""}" data-index="${idx}" aria-pressed="${isActive}" title="Servidor ${idx + 1}">${escapeHtml(label)}</button>`;
+    return `<button class="source-btn ${isActive ? "active" : ""}" data-index="${idx}" style="padding: 4px 10px; font-size: 12px; border-radius: 4px; border: 1px solid ${isActive ? '#22c55e' : '#334155'}; background: ${isActive ? '#166534' : '#1e293b'}; color: #fff; cursor: pointer;">${escapeHtml(label)}</button>`;
   }).join("");
 
   container.querySelectorAll(".source-btn").forEach(btn => {
@@ -194,13 +194,10 @@ function isCrmLive(source) {
 function stopCrmPlayer() {
   state.crmCleanup?.();
   state.crmCleanup = null;
-  const previousPlayer = state.crmPlayer;
-  state.crmPlayer = null;
-  if (previousPlayer) { try { previousPlayer.remove(); } catch {} }
+  if (state.crmPlayer) { try { state.crmPlayer.remove(); } catch {} state.crmPlayer = null; }
   document.getElementById('crmPlayerHost')?.remove();
   document.body.classList.remove('crm-player-active');
   $('#video').style.removeProperty('display');
-  document.dispatchEvent(new Event('nacaum-player-state')); 
 }
 
 function playCurrentSource(channel) {
@@ -271,18 +268,16 @@ function playCurrentSource(channel) {
     }
     const host = document.createElement('div');
     host.id = 'crmPlayerHost';
-    host.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;';
+    host.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
     video.parentElement.append(host);
     video.style.display = 'none';
     document.body.classList.add('crm-player-active');
-    let player;
+    const player = window.jwplayer(host.id);
+    state.crmPlayer = player;
     try {
-      player = window.jwplayer(host.id);
-      state.crmPlayer = player;
-      player.on('setupError', (error) => { console.error('[CRM JW] setupError', error); if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
       player.setup({
         file: proxiedUrl, type: 'hls', width: '100%', height: '100%',
-        autostart: true, controls: false, mute: video.muted, volume: Math.round(video.volume * 100),
+        autostart: true, mute: video.muted, volume: Math.round(video.volume * 100),
         primary: 'html5', stretching: 'uniform', preload: 'auto',
         hlsjsdefault: true, hlsjsConfig: { progressive: true, liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 6, maxLiveSyncPlaybackRate: 1.05, backBufferLength: 30 }
       });
@@ -324,8 +319,6 @@ function playCurrentSource(channel) {
           }
         }, 500);
       }
-      ['ready', 'play', 'pause', 'buffer', 'idle', 'firstFrame', 'complete', 'error'].forEach(event => player.on(event, () => document.dispatchEvent(new Event('nacaum-player-state'))));
-      document.dispatchEvent(new Event('nacaum-player-state'));
       player.on('play', () => {
         if (!active()) return;
         pausedByUser = false;
@@ -371,7 +364,8 @@ function playCurrentSource(channel) {
           reconnect('Reprodução sem avanço');
         }
       }, 1000);
-    } catch (error) { console.error('[CRM JW] Falha na inicialização', error); stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
+      player.on('setupError', () => { if (state.crmPlayer === player) { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); } });
+    } catch { stopCrmPlayer(); tryNextSource('Falha ao iniciar JW Player.'); }
     return;
   }
 

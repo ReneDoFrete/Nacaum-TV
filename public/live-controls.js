@@ -741,6 +741,7 @@
   });
 
   document.addEventListener('nacaum-player-state', syncPlaybackIcon);
+  setInterval(syncPlaybackIcon, 500);
   syncPlaybackIcon();
 
   $('togglePlayback').onclick = async () => {

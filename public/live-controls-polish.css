@@ -47,3 +47,6 @@ body:has(#ao-vivo-page):not(.live-ui-visible) #liveTopActions {opacity:0!importa
 body:has(#ao-vivo-page).live-ui-visible #liveTopActions {opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 body:has(#ao-vivo-page):not(.channels-closed) #liveControls {z-index:30!important}
 body:has(#ao-vivo-page) #fullGuide:not([hidden]) {z-index:95!important}
+
+/* Oculta apenas os controles nativos, sem alterar a configuração JW. */
+#crmPlayerHost .jw-controlbar, #crmPlayerHost .jw-display { display:none!important; }
