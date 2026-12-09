@@ -5,7 +5,7 @@ const poster=p=>typeof p==='string'&&p.startsWith('/')?'https://image.tmdb.org/t
 const destination=i=>{const type=i.type==='movie'?'movie':i.type==='tv'?'series':i.type;const letter=/^[A-Z]$/.test(i.letter||'')?i.letter:(i.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();return '/movies.html?'+new URLSearchParams({category:type||'movie',letter:letter||'#',title:i.title||''})};
 let catalogPromise,channelsPromise;
 const catalog=()=>catalogPromise??=fetch('/catalog-index.json').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
-const channels=()=>channelsPromise??=fetch('/channels.json').then(r=>{if(!r.ok)throw Error('Canais indisponíveis');return r.json()});
+const channels=()=>channelsPromise??=fetch('/api/channels').then(r=>{if(!r.ok)throw Error('Canais indisponíveis');return r.json()});
 function setup(){
 const top=document.querySelector('.topbar');if(!top)return;
 const actions=top.querySelector('.top-actions')||top;

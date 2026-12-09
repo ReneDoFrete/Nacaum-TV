@@ -4,3 +4,6 @@ node_modules/
 # Stream local: não publicar URL privada nem segmentos
 local-stream.json
 local-hls/
+
+/vouver-sync/cache.json
+/vouver-sync/cache.tmp

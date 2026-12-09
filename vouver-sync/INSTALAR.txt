@@ -1,0 +1,13 @@
+Copie vouver-sync e lib/vouver-catalog.js para /home/azureuser/nacaum-streams, preservando as pastas.
+cd /home/azureuser/nacaum-streams
+export VOUVER_TOKEN=$(pm2 env 7 | sed -n 's/^CREDENCIAIS_TOKEN: //p')
+pm2 start vouver-sync/server.mjs --name vouver-sync
+pm2 save
+No nginx, dentro do server da porta 80:
+location = /vouver-catalog {
+ proxy_pass http://127.0.0.1:3101/vouver-catalog;
+ proxy_set_header Authorization $http_authorization;
+ proxy_cache off;
+}
+sudo nginx -t && sudo systemctl reload nginx
+No Cloudflare Pages, configure VOUVER_TOKEN como segredo e VOUVER_SYNC_URL como https://specified-farming-incorporated-limits.trycloudflare.com/vouver-catalog. Faça deploy do projeto.

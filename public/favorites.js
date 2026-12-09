@@ -35,5 +35,5 @@ function previewFromCard(el){const item=active.find(x=>x._key===el.dataset.favKe
 document.addEventListener('pointerover',e=>{const card=e.target.closest('.nacaum-favorite-card');if(card&&!card.contains(e.relatedTarget))previewFromCard(card)});
 document.addEventListener('focusin',e=>{const card=e.target.closest('.nacaum-favorite-card');if(card)previewFromCard(card)});
 window.addEventListener('storage',render);
-(async()=>{try{[channels,index]=await Promise.all([fetch('/channels.json').then(r=>r.json()),fetch('/catalog-index.json').then(r=>r.json())]);render();if(active.length)previewFavorite(active[0])}catch(e){$('#favCount').textContent='Não foi possível carregar os favoritos.';console.error(e)}})();
+(async()=>{try{[channels,index]=await Promise.all([fetch('/api/channels').then(r=>r.json()),fetch('/catalog-index.json').then(r=>r.json())]);render();if(active.length)previewFavorite(active[0])}catch(e){$('#favCount').textContent='Não foi possível carregar os favoritos.';console.error(e)}})();
 function clock(){const el=$('#clock');if(el)el.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,30000);

@@ -1,3 +1,4 @@
+import { loadVouVer } from '../../lib/vouver-catalog.js';
 import { loadCatalog } from '../../lib/channel-catalog.js';
 export async function onRequest(context) {
   const urlObj = new URL(context.request.url);
@@ -6,7 +7,7 @@ export async function onRequest(context) {
   if (urlObj.pathname.endsWith('/channels')) {
     const response = await context.env.ASSETS.fetch(new URL('/channels.json', urlObj.origin));
     if (!response.ok) return response;
-    return Response.json(await loadCatalog(await response.json()), {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
+    return Response.json(await loadVouVer(await loadCatalog(await response.json()), context.env), {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
   }
 
   // Rota: /api/proxy
