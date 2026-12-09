@@ -33,7 +33,7 @@ function buildStreamUrl(source) {
 
 async function loadChannels() {
   try {
-    const response = await fetch("/api/channels", {cache:"no-store"});
+    const response = await fetch("/channels.json", {cache:"no-store"});
     if (!response.ok) throw new Error("Falha ao carregar canais");
     state.channels = await response.json();
     fetch('/api/guide').then(r=>r.ok?r.json():{}).then(g=>{state.guide=g;renderChannels();if(state.selected){const c=state.channels.find(x=>x.id===state.selected);if(c)updateProgramGuide(c)}document.dispatchEvent(new Event('nacaum-guide-updated'))}).catch(()=>{});
@@ -47,6 +47,7 @@ async function loadChannels() {
       const initial = state.channels.find(c => c.id === last) || state.channels[0];
       if (initial) selectChannel(initial.id);
     }
+    loadAdditionalChannels();
   } catch (error) {
     $("#channelList").innerHTML = `<div class="empty">${escapeHtml(error.message)}.</div>`;
     $("#channelCount").textContent = "Sem canais";
@@ -92,49 +93,53 @@ function renderFilters() {
   );
 }
 
-function renderChannels() {
+let renderGeneration = 0;
+const yieldUI = () => new Promise(resolve => setTimeout(resolve, 16));
+function matchesChannel(c) {
   const term = $("#channelSearch").value.trim().toLocaleLowerCase("pt-BR");
-  const list = state.channels.filter((c) => {
-    const matchesCat =
-      state.category === "Todos" ||
-      (state.category === "Favoritos" && state.favorites.has(c.id)) ||
-      (c.category || "Outros") === state.category;
-    const matchesTerm = `${c.name} ${c.category || ""}`.toLocaleLowerCase("pt-BR").includes(term);
-    return matchesCat && matchesTerm;
-  });
-
+  return (state.category === "Todos" || (state.category === "Favoritos" && state.favorites.has(c.id)) || (c.category || "Outros") === state.category) && `${c.name} ${c.category || ""}`.toLocaleLowerCase("pt-BR").includes(term);
+}
+function channelMarkup(c) {
+  return `<div class="channel-item ${state.selected === c.id ? "selected" : ""}" data-id="${escapeHtml(c.id)}" style="content-visibility:auto;contain-intrinsic-size:auto 64px">
+    <div class="channel-logo">${c.logo ? `<img src="${escapeHtml(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "NTV"}</div>
+    <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(state.guide[c.id]?.title || c.category || "Outros")}</small></div>
+    <button class="fav ${state.favorites.has(c.id) ? "on" : ""}" data-fav="${escapeHtml(c.id)}" aria-label="Favoritar">${state.favorites.has(c.id) ? "♥" : "♡"}</button></div>`;
+}
+async function renderChannels() {
+  const generation = ++renderGeneration;
+  const host = $("#channelList"), top = host.scrollTop;
+  const list = state.channels.filter(matchesChannel);
   $("#visibleCount").textContent = list.length;
-  $("#channelList").innerHTML = list.length
-    ? list
-        .map(
-          (c) => `
-    <div class="channel-item ${state.selected === c.id ? "selected" : ""}" data-id="${escapeHtml(c.id)}">
-      <div class="channel-logo">${c.logo ? `<img src="${escapeHtml(c.logo)}" alt="" loading="lazy" onerror="this.remove()">` : "NTV"}</div>
-      <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(state.guide[c.id]?.title || c.category || "Outros")}</small></div>
-      <button class="fav ${state.favorites.has(c.id) ? "on" : ""}" data-fav="${escapeHtml(c.id)}" aria-label="Favoritar">${state.favorites.has(c.id) ? "♥" : "♡"}</button>
-    </div>`
-        )
-        .join("")
-    : '<div class="empty">Nenhum canal encontrado.</div>';
-
-  $("#channelList").querySelectorAll(".channel-item").forEach((item) => {
-    item.addEventListener("click", (e) => {
-      if (e.target.closest("[data-fav]")) return;
-      const id = item.dataset.id;
-      history.replaceState(null, '', `#${id}`);
-      selectChannel(id);
-    });
-  });
-
-  $("#channelList").querySelectorAll("[data-fav]").forEach((btn) =>
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.fav;
-      state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
-      localStorage.setItem("nacaum-favs", JSON.stringify([...state.favorites]));
-      renderChannels();
-    })
-  );
+  host.innerHTML = list.length ? "" : '<div class="empty">Nenhum canal encontrado.</div>';
+  for (let i=0;i<list.length;i+=40) {
+    if (generation !== renderGeneration) return;
+    host.insertAdjacentHTML('beforeend', list.slice(i,i+40).map(channelMarkup).join(''));
+    if (top > host.scrollTop) host.scrollTop = top;
+    await yieldUI();
+  }
+}
+$("#channelList").addEventListener('click', e => {
+  const btn=e.target.closest('[data-fav]');
+  if(btn){const id=btn.dataset.fav;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);localStorage.setItem('nacaum-favs',JSON.stringify([...state.favorites]));btn.classList.toggle('on',state.favorites.has(id));btn.textContent=state.favorites.has(id)?'♥':'♡';if(state.category==='Favoritos')renderChannels();return;}
+  const item=e.target.closest('.channel-item');if(item){history.replaceState(null,'',`#${item.dataset.id}`);selectChannel(item.dataset.id);}
+});
+async function loadAdditionalChannels(){
+  try {
+    const r=await fetch('/api/channels',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+    const all=await r.json();if(!Array.isArray(all))throw Error('Catálogo inválido');
+    const existing=new Map(state.channels.map(c=>[c.id,c]));
+    for(let i=0;i<all.length;i+=40){
+      for(const c of all.slice(i,i+40)){
+        const old=existing.get(c.id);
+        if(old){const seen=new Set((old.sources||[]).map(s=>s.url));for(const source of c.sources||[]){if(!seen.has(source.url)){old.sources.push(source);seen.add(source.url);}}}
+        else{state.channels.push(c);existing.set(c.id,c);}
+      }
+      await yieldUI();
+    }
+    $("#channelCount").textContent=`${state.channels.length} canal(is)`;
+    renderFilters();renderChannels();
+    const current=existing.get(state.selected);if(current)renderSourceButtons(current);
+  }catch(e){console.warn('[catálogo adicional]',e.message);}
 }
 
 function selectChannel(id) {
@@ -145,7 +150,8 @@ function selectChannel(id) {
   localStorage.setItem("nacaum-last-channel", id);
   state.sourceIndex = 0;
   state.retrying = false;
-  renderChannels();
+  $("#channelList").querySelectorAll(".channel-item.selected").forEach(el=>el.classList.remove("selected"));
+  $("#channelList").querySelectorAll(".channel-item").forEach(el=>{if(el.dataset.id===id)el.classList.add("selected")});
   $("#playingName").textContent = channel.name;
   $("#playingCategory").textContent = state.guide[channel.id]?.title || "Programação indisponível";
   renderSourceButtons(channel);
