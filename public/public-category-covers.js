@@ -1,40 +1,20 @@
-(()=>{'use strict';
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s*\((?:19|20)\d{2}\)\s*$/,'').replace(/[^a-z0-9]+/g,' ').trim();
-const categories=['movie','series','anime','dorama','kids','novela'];
-const seenByCategory=new Map();
-const poster=x=>x?.poster_path?.startsWith('/')?'https://image.tmdb.org/t/p/w342'+x.poster_path:'';
-async function load(){
- const cards=[...document.querySelectorAll('.category-tile[data-category]')];if(!cards.length)return;
- const all=await window.nacaumCatalog();
- const lookup=new Map();for(const x of all){const key=norm(x.title);if(x.poster_path&&!lookup.has(key))lookup.set(key,x)}
- // Identifica versões traduzidas pelo mesmo TMDB ID, mesmo com títulos diferentes.
- const byId=new Map();for(const x of all){if(x.tmdbId&&x.poster_path){const k=`${x.type==='movie'?'movie':'tv'}:${x.tmdbId}`;if(!byId.has(k))byId.set(k,x)}}
- await Promise.all(categories.map(async cat=>{
-  const card=cards.find(x=>x.dataset.category===cat);if(!card)return;
-  let items=all.filter(x=>cat==='movie'?x.type==='movie':(x.category||'series')===cat&&x.type!=='movie');
-  if(false){
-   try{const r=await fetch('/api/ondemand?category='+cat);if(!r.ok)return;const data=await r.json();items=data.items||[]}catch{return}
+(()=>{
+ const base={"version":"cc38c26a4fec9553be0edb4fcb04b9003e65dc658192a10b3161bed1b834b468","counts":{"movie":24900,"series":10472,"anime":1727,"dorama":1155,"kids":2654,"novela":516},"added":{"movie":0,"series":0,"anime":0,"dorama":0,"kids":0,"novela":0},"covers":{"movie":["/wMaBBxGaPlxvmSebHOzuSaMbO00.jpg","/fUEv9INjh1HEdbD9BAExioSO65a.jpg","/6WOWnBdR3I9gNhxbfStuUgpIv4O.jpg","/yiY4nI6HPAqnpGt5cPmszC6pTR7.jpg"],"series":["/zvek4B5QAjZorbRVXz34rK9PhtK.jpg","/rZsWeJzJbsb14IjNgTeBP3FEmvx.jpg","/k85CRo3kUuRavFPZX1VuUUvQaaD.jpg","/pOLUJiKWSmq4PUmcd1QxDNbS6Me.jpg"],"anime":["/21EIQjnnye94SjoIWrdilhcbKmL.jpg","/bejTIXbuF01Hp5KcKGAvh9woOdD.jpg","/lMPLkktsjYmSM1LdtBecxi5m3jD.jpg","/sLjm1n06TuQnwT0XJp9YcvIMq44.jpg"],"dorama":["/nexRfQ5Blp0TJ3CjQWEAMK0ko4P.jpg","/yUdCm0T0Ot6gbf6ti2hnD6oCAPC.jpg","/3Op0AfmFB32friSOlmKChPsImZu.jpg","/2SBZY5MHUVtypBAnDV4Lj5ErCKg.jpg"],"kids":["/zQF84E6xXSPur1gEbyKJ2P1BECp.jpg","/n1oFUoYmj4JuJl5T417VQnZNCgB.jpg","/yvNjHSpg6uhwmrMXdJczMRsBKQn.jpg","/bsyBBR0B5N4qI6zlHfydukzlNi9.jpg"],"novela":["/pOLUJiKWSmq4PUmcd1QxDNbS6Me.jpg","/6M92hXiFXWRerovw4dRZBOMhY7Z.jpg","/dpENsjYw8JaViyj9BOFdCuvK6EP.jpg","/6PRMRP01jpnC7HcyA1Yj93GRE6a.jpg"]}};
+ const fmt=n=>Math.round(n).toLocaleString('pt-BR')+' títulos';
+ const values={...base.counts}, animations=new Map();
+ function show(data,animate){
+  for(const card of document.querySelectorAll('.category-tile[data-category]')){
+   const c=card.dataset.category, el=card.querySelector('[data-count]'), target=Number(data.counts?.[c]);
+   if(el&&Number.isFinite(target)){
+    const start=values[c]??target;cancelAnimationFrame(animations.get(c));
+    if(!animate||start===target||matchMedia('(prefers-reduced-motion: reduce)').matches){values[c]=target;el.textContent=fmt(target)}else{
+     const t=performance.now();const frame=now=>{const p=Math.min(1,(now-t)/650);values[c]=start+(target-start)*(1-(1-p)**3);el.textContent=fmt(values[c]);if(p<1)animations.set(c,requestAnimationFrame(frame));};animations.set(c,requestAnimationFrame(frame));
+    }
+   }
+   if(!card.querySelector('.category-cover-strip')&&data.covers?.[c]?.length){const strip=document.createElement('span');strip.className='category-cover-strip';strip.setAttribute('aria-hidden','true');for(const path of data.covers[c]){if(!path.startsWith('/'))continue;const img=document.createElement('img');img.src='https://image.tmdb.org/t/p/w342'+path;img.alt='';img.decoding='async';strip.append(img)}card.prepend(strip)}
   }
-  const unique=[];const seen=new Set();for(const x of items){
-   const key=norm(x.title);if(!key)continue;
-   const kind=x.type==='movie'?'movie':'tv';
-   const matched=x.poster_path?x:(lookup.get(key)||null);
-   const id=x.tmdbId||matched?.tmdbId;
-   const resolved=matched||((id&&byId.get(`${kind}:${id}`))||null);
-   if(!poster(resolved))continue;
-   const identity=id?`id:${kind}:${id}`:`poster:${kind}:${resolved.poster_path}`;
-   if(seen.has(identity)||seen.has('name:'+kind+':'+key))continue;
-   seen.add(identity);seen.add('name:'+kind+':'+key);
-   unique.push({...x,poster_path:resolved.poster_path});if(unique.length>=4)break;
-  }
-  seenByCategory.set(cat,unique.length);
-  // Mesma seleção de títulos do catálogo, preferindo os primeiros com pôster.
-  const first=unique.slice(0,4);if(!first.length)return;
-  const strip=document.createElement('span');strip.className='category-cover-strip';strip.setAttribute('aria-hidden','true');
-  for(const item of first){const image=document.createElement('img');image.src=poster(item);image.alt='';image.loading='lazy';strip.appendChild(image)}
-  card.prepend(strip);
- }));
- if(window.lucide?.createIcons)window.lucide.createIcons();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+ }
+ show(base,false);
+ async function refresh(){try{const r=await fetch('/api/vod-summary');if(r.ok)show(await r.json(),true)}catch{}}
+ refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
 })();

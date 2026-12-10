@@ -177,9 +177,3 @@ window.nacaumResume=async function(entry){
 
 // Prévia de catálogo exibida no banner principal por preview-hero.js.
 
-// Totais do catálogo unificado, sem baixar a lista inteira para contar.
-async function refreshCategoryCounts(){
- try{const r=await fetch('/api/vod-index?counts=1');if(!r.ok)return;const d=await r.json();if(!d.complete)return;for(const [cat,n] of Object.entries(d.counts)){const el=document.querySelector(`[data-count="${cat}"]`);if(el)el.textContent=Number(n).toLocaleString('pt-BR')+' títulos';}}catch(e){console.warn('Contagens VOD',e)}
-}
-refreshCategoryCounts();
-setInterval(()=>{if(!document.hidden)refreshCategoryCounts()},60000);

@@ -1,0 +1,26 @@
+import {extra} from './vod-extra.js';
+import {mergeCatalog,categories} from '../../lib/vod-merge.js';
+const asset=(env,request,path)=>env.ASSETS?env.ASSETS.fetch(new URL(path,request.url)):fetch(new URL(path,request.url));
+const read=async(env,request,path)=>{const r=await asset(env,request,path);if(!r.ok)throw Error('Asset indisponível');return r.json()};
+const response=x=>Response.json(x,{headers:{'Cache-Control':'no-store'}});
+async function saved(env){return env.DB.prepare('SELECT payload, version FROM vod_summary WHERE id=1').first()}
+export async function onRequestGet({env,request}){
+ try{const row=await saved(env);if(row)return response(JSON.parse(row.payload));}catch(e){console.warn('VOD summary read',e.message)}
+ return response(await read(env,request,'/category-summary-base.json'));
+}
+export async function onRequestPost({env,request}){
+ if(!env.EVENTS_CRON_SECRET||request.headers.get('Authorization')!==`Bearer ${env.EVENTS_CRON_SECRET}`)return new Response('Unauthorized',{status:401});
+ try{
+ const [base,v,row]=await Promise.all([read(env,request,'/category-summary-base.json'),extra(env,'/version'),saved(env)]);
+ if(!v?.version)return Response.json({error:'VOD version unavailable'},{status:503});
+ const version=base.version+':'+v.version;
+ if(row?.version===version)return response({unchanged:true});
+ const [original,snapshot,added]=await Promise.all([read(env,request,'/catalog-index.json'),read(env,request,'/vod-category-snapshot.json'),extra(env,'/catalog')]);
+ if(!Array.isArray(added)||!added.length)throw Error('VOD indisponível');
+ const result=mergeCatalog(original,added,snapshot.categories||[]);
+ const check=await extra(env,'/version');if(check?.version!==v.version)throw Error('VOD mudou durante atualização');
+ const payload={version,counts:result.counts,added:result.added,covers:base.covers,updatedAt:new Date().toISOString()};
+ await env.DB.prepare('INSERT INTO vod_summary(id,version,payload) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload').bind(version,JSON.stringify(payload)).run();
+ return response({updated:true,counts:payload.counts,added:payload.added});
+ }catch(e){console.error('VOD summary refresh',e.message);return Response.json({error:'Refresh failed'},{status:503})}
+}

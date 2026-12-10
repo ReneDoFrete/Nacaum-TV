@@ -4,10 +4,12 @@ export class EventsLock {
     if(this.busy)return Response.json({skipped:true});
     this.busy=true;
     try{
+      const vod=fetch(`${this.env.EVENTS_SITE_URL}/api/vod-summary`,{method:'POST',headers:{Authorization:`Bearer ${this.env.EVENTS_CRON_SECRET}`}}).then(async r=>{console.log('[VOD CRON]',r.status,await r.text())}).catch(e=>console.error('[VOD CRON]',e.message));
       const response=await fetch(`${this.env.EVENTS_SITE_URL}/api/events-snapshot`,{
         method:'POST',headers:{Authorization:`Bearer ${this.env.EVENTS_CRON_SECRET}`}
       });
       const body=await response.text();
+      await vod;
       console.log('[EVENTS CRON]',response.status,body);
       return new Response(body,{status:response.status});
     }finally{this.busy=false;}
