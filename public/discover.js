@@ -3,7 +3,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=p=>p&&p.startsWith('/')?'https://image.tmdb.org/t/p/w342'+p:'';
 let catalogPromise, highlightsPromise;
-const catalog=()=>catalogPromise??=fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>r.json());
+const catalog=()=>catalogPromise??=window.nacaumCatalog();
 const highlights=()=>highlightsPromise??=fetch('/highlights.json').then(r=>r.json());
 function destination(item){let type=item.category|| (item.type==='movie'?'movie':item.type==='tv'?'series':item.type);let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
 function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" href="${destination(i)}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  const params=new URLSearchParams(location.search);if(!document.getElementById('homeHero'))renderDiscover(['movie','series','anime','dorama','kids','novela'].includes(params.get('category'))&&!params.has('catalog')?params.get('category'):'home');
 });
-document.addEventListener('DOMContentLoaded',()=>{if(!document.querySelector("#homeHero"))initDiscover()});
+
 // Abre o mesmo modal de detalhes para os títulos exibidos nas prateleiras.
 // A pesquisa de metadados é feita sob demanda; não modifica a ordem das prateleiras.
 document.addEventListener('click',async e=>{
@@ -103,7 +103,7 @@ document.addEventListener('click',async e=>{
 });
 
 // Contagem real dos títulos dos catálogos especializados (um @ por obra).
-Promise.all(['anime','dorama'].map(async category=>{
+if(document.querySelector('.category-grid')) Promise.all(['anime','dorama'].map(async category=>{
  try{const r=await fetch('/api/ondemand?category='+category);if(!r.ok)return;
  const data=await r.json();const el=document.querySelector(`.category-tile.${category} small`);
  if(el&&Number.isFinite(data.count))el.textContent=`${data.count.toLocaleString('pt-BR')} títulos`;

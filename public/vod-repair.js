@@ -42,7 +42,7 @@
  };
  const categoryButtons=document.querySelectorAll('.category-grid .category-tile');
  const load=async()=>{
-  const [highlights,index]=await Promise.all([fetch('/highlights.json').then(r=>r.json()),fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>r.json())]);
+  const [highlights,index]=await Promise.all([fetch('/highlights.json').then(r=>r.json()),window.nacaumCatalog()]);
   all=highlights.flatMap(r=>r.items||[]);
   for(const row of index){byTitle.set(norm(row.title),row);if(row.poster_path)byPoster.set(row.poster_path,row)}
   all=all.map(x=>({...byPoster.get(x.poster_path),...byTitle.get(norm(x.title)),...x,tmdbId:x.tmdbId||byPoster.get(x.poster_path)?.tmdbId||byTitle.get(norm(x.title))?.tmdbId}));

@@ -5,7 +5,7 @@ const letters=['#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const genreNames=['Ação','Ação e aventura','Animação','Aventura','Comédia','Crime','Documentário','Drama','Família','Fantasia','Faroeste','Ficção científica','Guerra','História','Infantil','Mistério','Música','Romance','Suspense','Terror'];
 const state={active:false,category:'movie',section:'',items:[],filtered:[],shown:0,letter:'',genre:'',year:'',age:'',rating:'',order:'az',query:'',request:0,featured:0};
 let indexPromise,detailsPromise;const specialCache={},tmdbCache=new Map();let hoverTimer=0,hoverRequest=0;
-const index=()=>indexPromise??=fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()}).catch(e=>{indexPromise=null;throw e});
+const index=()=>indexPromise??=window.nacaumCatalog().catch(e=>{indexPromise=null;throw e});
 const details=()=>detailsPromise??=fetch('/api/catalog-details').then(r=>{if(!r.ok)throw Error('Metadados indisponíveis');return r.text()}).then(t=>{const m=new Map();for(const line of t.split(/\r?\n/)){if(!line||line.startsWith('#'))continue;const [type,title,year,rating,age,popularity]=line.split('\t');if(!title)continue;const key=norm(title).trim();m.set(`${type}:${key}`,{year:Number(year)||0,rating:Number(rating)||0,age:age||'',popularity:Number(popularity)||0});}return m}).catch(()=>new Map());
 const category=()=>$('.movie-tabs button.active')?.dataset.category||'movie';
 const baseTitle=s=>norm(s).replace(/\s*\((?:19|20)\d{2}\)\s*$/,'').replace(/[^a-z0-9]+/g,' ').trim();

@@ -1,0 +1,1 @@
+(async()=>{try{let r;try{r=await fetch('/api/vod-index',{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error()}catch{r=await fetch('/catalog-index.json')}if(!r.ok)throw Error('Catálogo indisponível');postMessage({items:await r.json()})}catch(e){postMessage({error:e.message})}})();
