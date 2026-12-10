@@ -1,3 +1,4 @@
+import {readIndex,groupRows} from '../../lib/vod-identities.js';
 
 const BASE_URL = 'https://filmes-saimo.pages.dev';
 // Converte identificadores compactos do catálogo em URLs reproduzíveis.
@@ -21,7 +22,7 @@ function expandSources(raw,kind){
 }
 
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const letter = String(url.searchParams.get('letter') || '').toUpperCase();
 
@@ -69,7 +70,8 @@ export async function onRequestGet({ request }) {
       result.push(entry);
     }
 
-    return Response.json(result, {
+    const items=await readIndex(env,request);
+    return Response.json(groupRows(result,items), {
       headers: {
         'Cache-Control': 'public, max-age=300'
       }

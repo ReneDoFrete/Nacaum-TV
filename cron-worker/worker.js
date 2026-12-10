@@ -10,6 +10,7 @@ export class EventsLock {
       });
       const body=await response.text();
       await vod;
+      const identity=await fetch(`${this.env.EVENTS_SITE_URL}/api/vod-identities`,{method:"POST",headers:{Authorization:`Bearer ${this.env.EVENTS_CRON_SECRET}`}});console.log("[IDENTITIES]",identity.status,await identity.text());
       console.log('[EVENTS CRON]',response.status,body);
       return new Response(body,{status:response.status});
     }finally{this.busy=false;}
