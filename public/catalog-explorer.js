@@ -11,22 +11,8 @@ const category=()=>$('.movie-tabs button.active')?.dataset.category||'movie';
 const baseTitle=s=>norm(s).replace(/\s*\((?:19|20)\d{2}\)\s*$/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const itemType=x=>x.type==='movie'?'movie':'tv';
 function metadataFor(x,m){const base=norm(x.title).trim(),clean=base.replace(/\s*\((?:19|20)\d{2}\)\s*$/,'');return m.get(`${x.type==='movie'?'f':'s'}:${base}`)||m.get(`${x.type==='movie'?'f':'s'}:${clean}`)||{};}
-function dedupe(items){
- const map=new Map();
- for(const x of items){
-  // O mesmo filme com e sem ano no título deve ocupar um único card.
-  // IDs TMDB diferentes não impedem a deduplicação de variantes do nome.
-  const key=`${itemType(x)}:${baseTitle(x.title)}`;
-  if(!baseTitle(x.title))continue;
-  const old=map.get(key);
-  if(!old){map.set(key,x);continue;}
-  const score=a=>(a.poster_path?3:0)+(a.tmdbId?3:0)+(a.genres?.length||0)+(a.year?1:0)-( /\((?:19|20)\d{2}\)\s*$/.test(a.title)?0.1:0);
-  const best=score(x)>score(old)?x:old;
-  map.set(key,{...old,...x,...best,title:best.title});
- }
- return [...map.values()];
-}
-async function dataset(cat){const all=await index();let arr=all.filter(x=>cat==='movie'?x.type==='movie':(x.type==='series'||x.type==='tv')&&(!x.category||x.category==='series'));if(['anime','dorama','kids','novela'].includes(cat)){if(!specialCache[cat])specialCache[cat]=fetch('/api/ondemand?category='+cat).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()}).then(d=>d.items||[]).catch(e=>{delete specialCache[cat];throw e});const specialized=await specialCache[cat],lookup=new Map(all.map(x=>[baseTitle(x.title),x]));arr=specialized.map(x=>({...lookup.get(baseTitle(x.title)),...x,type:x.type==='movie'?'movie':cat,sourceCategory:x.sourceCategory,genres:x.genres||lookup.get(baseTitle(x.title))?.genres||[]}));}const meta=await details();return dedupe(arr.map(x=>{const m=metadataFor(x,meta);return {...x,...m,year:m.year||Number(x.year)||Number(x.title.match(/\(((?:19|20)\d{2})\)/)?.[1])||0,rating:m.rating||Number(x.rating)||0,popularity:m.popularity||Number(x.popularity)||0,genres:x.genres||[]};}));}
+function dedupe(items){return VodIdentity.dedupe(items)}
+async function dataset(cat){const all=await index();let arr=all.filter(x=>cat==='movie'?x.type==='movie':(x.type==='series'||x.type==='tv')&&(!x.category||x.category==='series'));if(['anime','dorama','kids','novela'].includes(cat)){if(!specialCache[cat])specialCache[cat]=fetch('/api/ondemand?category='+cat).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()}).then(d=>d.items||[]).catch(e=>{delete specialCache[cat];throw e});const specialized=await specialCache[cat],lookup=new Map(all.map(x=>[norm(x.title),x]));arr=specialized.map(x=>({...lookup.get(norm(x.title)),...x,type:x.type==='movie'?'movie':cat,sourceCategory:x.sourceCategory,genres:x.genres||lookup.get(norm(x.title))?.genres||[]}));}const meta=await details();return dedupe(arr.map(x=>{const m=metadataFor(x,meta);return {...x,...m,year:m.year||Number(x.year)||Number(x.title.match(/\(((?:19|20)\d{2})\)/)?.[1])||0,rating:m.rating||Number(x.rating)||0,popularity:m.popularity||Number(x.popularity)||0,genres:x.genres||[]};}));}
 function genresOf(x){return (x.genres||[]).map(g=>norm(typeof g==='string'?g:g.name)).map(g=>g==='thriller'?'suspense':g);}
 function currentSection(name){const n=norm(name);if(/2026/.test(n))return x=>x.year===2026;if(/recent|lancamento|novo/.test(n))return x=>x.year>=2024;if(/popular|alta/.test(n))return ()=>true;return x=>genresOf(x).includes(n);}
 const poster=x=>x.poster_path?`https://image.tmdb.org/t/p/w342${x.poster_path}`:'';
