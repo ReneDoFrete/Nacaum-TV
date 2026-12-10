@@ -1,6 +1,6 @@
 import {extra} from './vod-extra.js';
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-function profile(request){const u=request.headers.get('User-Agent')||'';return 'v2:'+u.slice(0,509)}
+function profile(request){const u=request.headers.get('User-Agent')||'';return 'v3:'+u.slice(0,509)}
 export async function onRequestPost({request,env}){
  try{
   if(request.headers.get('Origin')!==new URL(request.url).origin)return reply({},403);
