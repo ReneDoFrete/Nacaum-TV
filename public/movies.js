@@ -43,7 +43,35 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.floor(s);return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
-let proxyStage=0;
+let proxyStage=0, healthTimer=null, frameRequest=null, resumePosition=0;
+const healthKey='nacaum-video-health-v1';
+let health={};try{health=JSON.parse(localStorage.getItem(healthKey)||'{}')||{}}catch{}
+function healthId(index,stage){return JSON.stringify([st.sources[index],stage])}
+function healthRecord(index,stage,reason){
+ const ttl=reason==='audio-only'?86400000:reason==='timeout'?600000:reason==='ok'?86400000:1800000;
+ health[healthId(index,stage)]={reason,until:Date.now()+ttl};
+ for(const k of Object.keys(health))if(health[k].until<=Date.now())delete health[k];
+ try{localStorage.setItem(healthKey,JSON.stringify(health))}catch{}
+}
+function blocked(index,stage){const h=health[healthId(index,stage)];return h&&h.until>Date.now()&&h.reason!=='ok'}
+function clearHealth(){clearInterval(healthTimer);healthTimer=null;if(frameRequest!==null)$('#movieVideo').cancelVideoFrameCallback?.(frameRequest);frameRequest=null}
+function watchHealth(attempt){
+ if(healthTimer!==null||sourceStarted||sourceChanging)return;
+ const v=$('#movieVideo');let last=v.currentTime,elapsed=0,frames=0;
+ const base=v.getVideoPlaybackQuality?.().totalVideoFrames||0;
+ const audio=v.webkitAudioDecodedByteCount||0;
+ const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');playerMessage('')};
+ if(v.requestVideoFrameCallback)frameRequest=v.requestVideoFrameCallback(()=>{frames++;if(v.videoWidth&&v.videoHeight)confirm()});
+ healthTimer=setInterval(()=>{
+  if(attempt!==sourceAttempt||$('#cinema').hidden){clearHealth();return}
+  const now=v.currentTime,delta=now-last;last=now;
+  if(v.paused||v.seeking||document.hidden||v.readyState<2)return;
+  if(delta>0&&delta<2)elapsed+=delta;
+  const decoded=(v.getVideoPlaybackQuality?.().totalVideoFrames||0)-base;
+  if(v.videoWidth&&v.videoHeight&&(frames>0||decoded>0||(!v.requestVideoFrameCallback&&!v.getVideoPlaybackQuality&&elapsed>0.5))){confirm();return}
+  if(elapsed>=3&&!v.videoWidth&&!v.videoHeight&&frames===0&&decoded===0&&((v.webkitAudioDecodedByteCount||0)>audio||typeof v.webkitAudioDecodedByteCount==='undefined'))nextSource('audio-only');
+ },250);
+}
 function playbackUrl(original,stage){
  if(original.startsWith('/api/vod-stream?'))return original;
  const endpoint=stage===0?'/api/proxy':'/api/proxy2';
@@ -53,11 +81,15 @@ function playerMessage(message){$('#moviePlayerMsg').textContent=message||'';$('
 function clearSourceTimer(){if(sourceTimer){clearTimeout(sourceTimer);sourceTimer=null}}
 function nextSource(reason){
  if($('#cinema').hidden||sourceChanging)return;
- sourceChanging=true;
- const next=sourceIndex+1;
- if(next<st.sources.length){playerMessage(`Servidor ${sourceIndex+1} falhou. Tentando próximo servidor…`);playSource(next,true,proxyStage);return;}
- if(proxyStage===0){playerMessage('Proxies principais indisponíveis. Tentando proxy2…');playSource(0,true,1);return;}
- clearSourceTimer();playerMessage('Não foi possível reproduzir este título. Todos os servidores e proxies falharam.');$('#cinema').classList.add('player-exhausted');
+ sourceChanging=true;clearHealth();clearSourceTimer();
+ const v=$('#movieVideo');if(Number.isFinite(v.currentTime))resumePosition=Math.max(resumePosition,v.currentTime);
+ healthRecord(sourceIndex,proxyStage,reason);
+ if(reason==='audio-only')healthRecord(sourceIndex,1-proxyStage,reason);
+ for(let stage=proxyStage;stage<=1;stage++)for(let i=stage===proxyStage?sourceIndex+1:0;i<st.sources.length;i++){
+  if(blocked(i,stage)||(stage===1&&st.sources[i].startsWith('/api/vod-stream?')))continue;
+  playSource(i,true,stage);return;
+ }
+ v.pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Todos os servidores disponíveis falharam. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted');
 }
 function sortedPlayableEpisodes(){return [...st.episodes].filter(ep=>ep.sources?.dub?.length||ep.sources?.leg?.length).sort((a,b)=>a.season-b.season||a.episode-b.episode)}
 function episodeLanguage(){return st.playLanguage||'dub'}
@@ -72,11 +104,11 @@ function openPlayer(sources,label){
  $('#cinemaTitle').textContent=label;
  window.NacaumContinue?.start({title:st.selected?.title||label,type:st.selected?.type||'movie',category:st.selected?.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected?.type==='movie'?'movie':'series'),tmdbId:st.selected?.tmdbId||st.detail?.id||null,poster_path:st.detail?.poster_path||st.selected?.poster_path||'',episodeLabel:label.includes(' · T')?label.split(' · ').slice(1).join(' · '):'',season:st.currentEpisode?.season,episode:st.currentEpisode?.episode});$('#cinemaSub').textContent=st.category==='movie'?'Filme':st.category==='anime'?'Anime':st.category==='dorama'?'Dorama':'Série';
  $('#sourceSelect').innerHTML=st.sources.map((_,j)=>`<option value="${j}">Fonte ${j+1}</option>`).join('');
- $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();playSource(0);
+ $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=0;let first=st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
 }
 function playSource(index,auto=false,stage=0){
  if(index<0||index>=st.sources.length)return;
- sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;clearSourceTimer();
+ sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;clearSourceTimer();clearHealth();
  const originalUrl=st.sources[index],url=playbackUrl(originalUrl,stage),video=$('#movieVideo');
  if(st.hls){st.hls.destroy();st.hls=null}
  video.pause();video.removeAttribute('src');video.load();
@@ -97,7 +129,7 @@ function playSource(index,auto=false,stage=0){
  });
 }
 function closeCinema(){
- sourceAttempt++;clearSourceTimer();const v=$('#movieVideo');v.pause();v.removeAttribute('src');v.load();
+ sourceAttempt++;clearSourceTimer();clearHealth();const v=$('#movieVideo');v.pause();v.removeAttribute('src');v.load();
  if(st.hls){st.hls.destroy();st.hls=null}
  if(document.fullscreenElement=== $('#cinema'))document.exitFullscreen?.().catch(()=>{});
  $('#cinema').hidden=true;$('#cinemaEpisodeDrawer').hidden=true;$('#cinema').classList.remove('drawer-open');document.body.classList.remove('watching-movie');document.body.style.overflow='';playerMessage('');
@@ -125,14 +157,14 @@ $('#drawerEpisodeList').onclick=e=>{const b=e.target.closest('[data-drawer-episo
 const volumeSlider=$('#volumeSlider');volumeSlider.oninput=e=>{const v=$('#movieVideo');v.volume=Number(e.target.value)/100;v.muted=v.volume===0;syncVolumeIcon()};
 function syncVolumeIcon(){const v=$('#movieVideo');$('#mute').innerHTML=v.muted||v.volume===0?'<i data-lucide="volume-x"></i>':'<i data-lucide="volume-2"></i>';volumeSlider.value=String(Math.round(v.volume*100));window.lucide?.createIcons()}
 $('#mute').onclick=()=>{const v=$('#movieVideo');v.muted=!v.muted;syncVolumeIcon()};
-$('#sourceSelect').onchange=e=>playSource(Number(e.target.value),false,0);
+$('#sourceSelect').onchange=e=>{resumePosition=$('#movieVideo').currentTime||0;playSource(Number(e.target.value),false,0)};
 $('#fullscreen').onclick=()=>{const c=$('#cinema');document.fullscreenElement?document.exitFullscreen?.():c.requestFullscreen?.().catch(()=>{})};
 $('#pip').onclick=()=>$('#movieVideo').requestPictureInPicture?.().catch(()=>{});
-$('#movieVideo').onloadedmetadata=()=>{const v=$('#movieVideo');const entry=window.NacaumContinue?.read().find(x=>x.title===st.selected?.title&&x.type===(st.selected?.type||'movie')&&(st.currentEpisode==null?(x.episode==null):(Number(x.episode)===Number(st.currentEpisode.episode)&&Number(x.season)===Number(st.currentEpisode.season))));if(entry?.position>0&&Number.isFinite(v.duration)&&entry.position<v.duration-15){try{v.currentTime=entry.position}catch{}}};
-$('#movieVideo').onloadeddata=()=>{sourceStarted=true;clearSourceTimer();playerMessage('')};
-$('#movieVideo').onplaying=()=>{sourceStarted=true;clearSourceTimer();playerMessage('')};
+$('#movieVideo').onloadedmetadata=()=>{const v=$('#movieVideo');const entry=window.NacaumContinue?.read().find(x=>x.title===st.selected?.title&&x.type===(st.selected?.type||'movie')&&(st.currentEpisode==null?(x.episode==null):(Number(x.episode)===Number(st.currentEpisode.episode)&&Number(x.season)===Number(st.currentEpisode.season))));const pos=resumePosition||entry?.position||0;if(pos>0&&Number.isFinite(v.duration)&&pos<v.duration-15){try{v.currentTime=pos}catch{}}};
+$('#movieVideo').onloadeddata=()=>{if(!$('#cinema').hidden)watchHealth(sourceAttempt)};
+$('#movieVideo').onplaying=()=>{if(!$('#cinema').hidden)watchHealth(sourceAttempt)};
 $('#movieVideo').onerror=()=>{if(!$('#cinema').hidden)nextSource('media')};
-let lastContinueSave=0;$('#movieVideo').ontimeupdate=()=>{const v=$('#movieVideo');if(Date.now()-lastContinueSave>5000&&st.selected&&v.currentTime>0){lastContinueSave=Date.now();window.NacaumContinue?.save({title:st.selected.title,type:st.selected.type||'movie',category:st.selected.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected.type==='movie'?'movie':'series'),tmdbId:st.selected.tmdbId||st.detail?.id||null,season:st.currentEpisode?.season,episode:st.currentEpisode?.episode,poster_path:st.detail?.poster_path||st.selected.poster_path||'',position:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:0,episodeLabel:$('#cinemaTitle').textContent.split(' · ').slice(1).join(' · ')})}$('#timeLabel').textContent=`${formatTime(v.currentTime)} / ${formatTime(v.duration)}`;if(Number.isFinite(v.duration)&&v.duration>0)$('#seek').value=100*v.currentTime/v.duration};
+let lastContinueSave=0;$('#movieVideo').ontimeupdate=()=>{const v=$('#movieVideo');if(sourceStarted&&Date.now()-lastContinueSave>5000&&st.selected&&v.currentTime>0){lastContinueSave=Date.now();window.NacaumContinue?.save({title:st.selected.title,type:st.selected.type||'movie',category:st.selected.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected.type==='movie'?'movie':'series'),tmdbId:st.selected.tmdbId||st.detail?.id||null,season:st.currentEpisode?.season,episode:st.currentEpisode?.episode,poster_path:st.detail?.poster_path||st.selected.poster_path||'',position:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:0,episodeLabel:$('#cinemaTitle').textContent.split(' · ').slice(1).join(' · ')})}$('#timeLabel').textContent=`${formatTime(v.currentTime)} / ${formatTime(v.duration)}`;if(Number.isFinite(v.duration)&&v.duration>0)$('#seek').value=100*v.currentTime/v.duration};
 $('#movieVideo').onended=()=>{if(st.selected)window.NacaumContinue?.remove(st.selected.title,st.selected.type||'movie')};$('#movieVideo').onplay=()=>{$('#playPause').innerHTML='<i data-lucide="pause"></i>';window.lucide?.createIcons()};
 $('#movieVideo').onpause=()=>{$('#playPause').innerHTML='<i data-lucide="play"></i>';window.lucide?.createIcons()};
 $('#seek').oninput=e=>{const v=$('#movieVideo');if(Number.isFinite(v.duration))v.currentTime=Number(e.target.value)*v.duration/100};
