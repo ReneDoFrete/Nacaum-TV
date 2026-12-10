@@ -1,1 +1,11 @@
-import {extra} from './vod-extra.js';export async function onRequestGet({env,request}){const r=await (env.ASSETS?env.ASSETS.fetch(new URL('/catalog-index.json',request.url)):fetch(new URL('/catalog-index.json',request.url)));const old=await r.json(),added=await extra(env,'/catalog')||[];const norm=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();const kind=x=>x.type==='movie'?'movie':'tv';const ids=new Map(),names=new Map();for(const x of old){if(x.tmdbId)ids.set(kind(x)+':'+x.tmdbId,x);names.set(kind(x)+':'+norm(x.title),x)}for(const x of added){const found=(x.tmdbId&&ids.get(kind(x)+':'+x.tmdbId))||[x.title,...(x.aliases||[])].map(a=>names.get(kind(x)+':'+norm(a))).find(Boolean);if(found){found.category=x.category;found.poster_path||=x.poster_path;found.tmdbId||=x.tmdbId;found.backdrop_path||=x.backdrop_path;found.vodExtra=true}else old.push({...x,vodExtra:true});}return Response.json(old,{headers:{'Cache-Control':'public, max-age=60'}})}
+import {extra} from './vod-extra.js';
+import {mergeCatalog} from '../../lib/vod-merge.js';
+export async function onRequestGet({env,request}){
+ const asset=path=>env.ASSETS?env.ASSETS.fetch(new URL(path,request.url)):fetch(new URL(path,request.url));
+ const [r,s,added]=await Promise.all([asset('/catalog-index.json'),asset('/vod-category-snapshot.json'),extra(env,'/catalog')]);
+ if(!r.ok)return Response.json({error:'Índice indisponível'},{status:503});
+ const old=await r.json(),snapshot=s.ok?await s.json():{};
+ const result=mergeCatalog(old,Array.isArray(added)?added:[],snapshot.categories||[]);
+ const countsOnly=new URL(request.url).searchParams.has('counts');
+ return Response.json(countsOnly?{counts:result.counts,added:result.added,complete:Array.isArray(added)}:result.items,{headers:{'Cache-Control':Array.isArray(added)?'public, max-age=60':'no-store'}});
+}
