@@ -44,20 +44,16 @@ function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.bod
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.floor(s);return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
 let proxyStage=0, healthTimer=null, frameRequest=null, resumePosition=0;
-const healthKey='nacaum-video-health-v1';
-let health={};try{health=JSON.parse(localStorage.getItem(healthKey)||'{}')||{}}catch{}
-function healthId(index,stage){return JSON.stringify([st.sources[index],stage])}
-function healthRecord(index,stage,reason){
- const ttl=reason==='audio-only'?86400000:reason==='timeout'?600000:reason==='ok'?86400000:1800000;
- health[healthId(index,stage)]={reason,until:Date.now()+ttl};
- for(const k of Object.keys(health))if(health[k].until<=Date.now())delete health[k];
- try{localStorage.setItem(healthKey,JSON.stringify(health))}catch{}
-}
-function blocked(index,stage){const h=health[healthId(index,stage)];return h&&h.until>Date.now()&&h.reason!=='ok'}
+let health=new Set(), healthIds=[], healthSession=0;
+async function healthHash(url){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(url));return (url.startsWith('/api/vod-stream?')?'vod:':'saimo:')+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
+async function healthCall(action,ids){try{const r=await fetch('/api/video-health',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,ids}),signal:AbortSignal.timeout(2500)});return r.ok?await r.json():{}}catch{return {}}}
+function healthRecord(index,stage,reason){const id=healthIds[index];if(!id)return;if(reason==='audio-only'){health.add(id);void healthCall('fail',[id])}else if(reason==='ok'&&health.has(id)){health.delete(id);void healthCall('ok',[id])}}
+function blocked(index,stage){return health.has(healthIds[index])}
+function invalidResolution(v){return v.readyState>=2&&Number.isFinite(v.duration)&&v.duration>0&&!v.videoWidth&&!v.videoHeight&&!v.seeking}
 function clearHealth(){clearInterval(healthTimer);healthTimer=null;if(frameRequest!==null)$('#movieVideo').cancelVideoFrameCallback?.(frameRequest);frameRequest=null}
 function watchHealth(attempt){
  if(healthTimer!==null||sourceStarted||sourceChanging)return;
- const v=$('#movieVideo');let last=v.currentTime,elapsed=0,frames=0;
+ const v=$('#movieVideo');if(invalidResolution(v)){nextSource('audio-only');return}let last=v.currentTime,elapsed=0,frames=0;
  const base=v.getVideoPlaybackQuality?.().totalVideoFrames||0;
  const audio=v.webkitAudioDecodedByteCount||0;
  const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');playerMessage('')};
@@ -69,6 +65,7 @@ function watchHealth(attempt){
   if(delta>0&&delta<2)elapsed+=delta;
   const decoded=(v.getVideoPlaybackQuality?.().totalVideoFrames||0)-base;
   if(v.videoWidth&&v.videoHeight&&(frames>0||decoded>0||(!v.requestVideoFrameCallback&&!v.getVideoPlaybackQuality&&elapsed>0.5))){confirm();return}
+  if(invalidResolution(v)){nextSource('audio-only');return}
   if(elapsed>=3&&!v.videoWidth&&!v.videoHeight&&frames===0&&decoded===0&&((v.webkitAudioDecodedByteCount||0)>audio||typeof v.webkitAudioDecodedByteCount==='undefined'))nextSource('audio-only');
  },250);
 }
@@ -82,7 +79,7 @@ function clearSourceTimer(){if(sourceTimer){clearTimeout(sourceTimer);sourceTime
 function nextSource(reason){
  if($('#cinema').hidden||sourceChanging)return;
  sourceChanging=true;clearHealth();clearSourceTimer();
- const v=$('#movieVideo');if(Number.isFinite(v.currentTime))resumePosition=Math.max(resumePosition,v.currentTime);
+ const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
  healthRecord(sourceIndex,proxyStage,reason);
  if(reason==='audio-only')healthRecord(sourceIndex,1-proxyStage,reason);
  for(let stage=proxyStage;stage<=1;stage++)for(let i=stage===proxyStage?sourceIndex+1:0;i<st.sources.length;i++){
@@ -97,14 +94,15 @@ function startEpisode(ep){if(!ep)return;const currentVideo=$('#movieVideo');curr
 function moveEpisode(delta){const eps=sortedPlayableEpisodes(),i=eps.findIndex(ep=>ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode);if(i<0||!eps[i+delta])return;startEpisode(eps[i+delta])}
 function updateEpisodeControls(){const series=!!st.currentEpisode,cinema=$('#cinema');cinema.classList.toggle('is-series',series);const eps=sortedPlayableEpisodes(),i=eps.findIndex(ep=>ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode);$('#previousEpisode').disabled=!series||i<=0;$('#nextEpisode').disabled=!series||i<0||i===eps.length-1;$('#toggleEpisodeDrawer').disabled=!series;if(!series){cinema.classList.remove('drawer-open');$('#cinemaEpisodeDrawer').hidden=true;return}$('#drawerSeriesTitle').textContent=st.selected?.title||'Série';const seasons=[...new Set(eps.map(ep=>ep.season))];const select=$('#drawerSeason'),selected=Number(select.value);select.innerHTML=seasons.map(n=>`<option value="${n}">Temporada ${n}</option>`).join('');select.value=String(seasons.includes(selected)&&!$('#cinemaEpisodeDrawer').hidden?selected:st.currentEpisode.season);renderDrawerEpisodes()}
 function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$('#drawerEpisodeList').innerHTML=sortedPlayableEpisodes().filter(ep=>ep.season===season).map(ep=>`<button class="drawer-episode-item ${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'active':''}" data-drawer-season="${ep.season}" data-drawer-episode="${ep.episode}"><span class="ep-number">${ep.episode}</span><span><strong>Episódio ${ep.episode}</strong><small>${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'Reproduzindo':`${(ep.sources?.dub?.length||0)+(ep.sources?.leg?.length||0)} fontes`}</small></span></button>`).join('')}
-function openPlayer(sources,label){
+async function openPlayer(sources,label){
+ const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;$('#movieVideo').pause();
  st.sources=sources.filter(u=>/^https?:\/\//.test(u)||u.startsWith('/api/vod-stream?'));
  if(!st.sources.length){alert('Não há uma fonte HTTPS disponível para este conteúdo. Consulte o provedor para uma URL compatível com navegador.');return}
  $('#movieModal').hidden=true;$('#cinema').hidden=false;document.body.classList.add('watching-movie');document.body.style.overflow='hidden';
  $('#cinemaTitle').textContent=label;
  window.NacaumContinue?.start({title:st.selected?.title||label,type:st.selected?.type||'movie',category:st.selected?.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected?.type==='movie'?'movie':'series'),tmdbId:st.selected?.tmdbId||st.detail?.id||null,poster_path:st.detail?.poster_path||st.selected?.poster_path||'',episodeLabel:label.includes(' · T')?label.split(' · ').slice(1).join(' · '):'',season:st.currentEpisode?.season,episode:st.currentEpisode?.episode});$('#cinemaSub').textContent=st.category==='movie'?'Filme':st.category==='anime'?'Anime':st.category==='dorama'?'Dorama':'Série';
  $('#sourceSelect').innerHTML=st.sources.map((_,j)=>`<option value="${j}">Fonte ${j+1}</option>`).join('');
- $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=0;let first=st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
+ $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=0;health=new Set();healthIds=[];playerMessage('Consultando fontes…');const ids=await Promise.all(st.sources.map(healthHash)).catch(()=>[]);const result=await healthCall('lookup',ids);if(session!==healthSession||$('#cinema').hidden)return;healthIds=ids;health=new Set(result.blocked||[]);let first=st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
 }
 function playSource(index,auto=false,stage=0){
  if(index<0||index>=st.sources.length)return;
@@ -129,6 +127,7 @@ function playSource(index,auto=false,stage=0){
  });
 }
 function closeCinema(){
+ healthSession++;
  sourceAttempt++;clearSourceTimer();clearHealth();const v=$('#movieVideo');v.pause();v.removeAttribute('src');v.load();
  if(st.hls){st.hls.destroy();st.hls=null}
  if(document.fullscreenElement=== $('#cinema'))document.exitFullscreen?.().catch(()=>{});
@@ -157,10 +156,10 @@ $('#drawerEpisodeList').onclick=e=>{const b=e.target.closest('[data-drawer-episo
 const volumeSlider=$('#volumeSlider');volumeSlider.oninput=e=>{const v=$('#movieVideo');v.volume=Number(e.target.value)/100;v.muted=v.volume===0;syncVolumeIcon()};
 function syncVolumeIcon(){const v=$('#movieVideo');$('#mute').innerHTML=v.muted||v.volume===0?'<i data-lucide="volume-x"></i>':'<i data-lucide="volume-2"></i>';volumeSlider.value=String(Math.round(v.volume*100));window.lucide?.createIcons()}
 $('#mute').onclick=()=>{const v=$('#movieVideo');v.muted=!v.muted;syncVolumeIcon()};
-$('#sourceSelect').onchange=e=>{resumePosition=$('#movieVideo').currentTime||0;playSource(Number(e.target.value),false,0)};
+$('#sourceSelect').onchange=e=>{if(sourceStarted)resumePosition=$('#movieVideo').currentTime||0;playSource(Number(e.target.value),false,0)};
 $('#fullscreen').onclick=()=>{const c=$('#cinema');document.fullscreenElement?document.exitFullscreen?.():c.requestFullscreen?.().catch(()=>{})};
 $('#pip').onclick=()=>$('#movieVideo').requestPictureInPicture?.().catch(()=>{});
-$('#movieVideo').onloadedmetadata=()=>{const v=$('#movieVideo');const entry=window.NacaumContinue?.read().find(x=>x.title===st.selected?.title&&x.type===(st.selected?.type||'movie')&&(st.currentEpisode==null?(x.episode==null):(Number(x.episode)===Number(st.currentEpisode.episode)&&Number(x.season)===Number(st.currentEpisode.season))));const pos=resumePosition||entry?.position||0;if(pos>0&&Number.isFinite(v.duration)&&pos<v.duration-15){try{v.currentTime=pos}catch{}}};
+$('#movieVideo').onloadedmetadata=()=>{const v=$('#movieVideo');const entry=window.NacaumContinue?.read().find(x=>x.title===st.selected?.title&&x.type===(st.selected?.type||'movie')&&(st.currentEpisode==null?(x.episode==null):(Number(x.episode)===Number(st.currentEpisode.episode)&&Number(x.season)===Number(st.currentEpisode.season))));const pos=resumePosition||entry?.position||0;resumePosition=pos;if(pos>0&&Number.isFinite(v.duration)&&pos<v.duration-15){try{v.currentTime=pos}catch{}}};
 $('#movieVideo').onloadeddata=()=>{if(!$('#cinema').hidden)watchHealth(sourceAttempt)};
 $('#movieVideo').onplaying=()=>{if(!$('#cinema').hidden)watchHealth(sourceAttempt)};
 $('#movieVideo').onerror=()=>{if(!$('#cinema').hidden)nextSource('media')};
