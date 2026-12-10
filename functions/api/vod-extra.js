@@ -1,0 +1,3 @@
+export async function vodFetch(env,path,params='',headers={},method='GET'){if(!env.VOD_SYNC_URL||!env.VOUVER_TOKEN)return null;return fetch(env.VOD_SYNC_URL.replace(/\/$/,'')+path+(params?'?'+params:''),{method,headers:{...headers,Authorization:'Bearer '+env.VOUVER_TOKEN},signal:AbortSignal.timeout(20000)})}
+export async function extra(env,path,params=''){try{const r=await vodFetch(env,path,params);return r?.ok?await r.json():null}catch{return null}}
+export async function onRequestGet({env,request}){const p=new URL(request.url).searchParams;return Response.json(await extra(env,p.has('title')||p.has('id')?'/sources':'/catalog',p.toString())|| (p.has('title')?{}:[]),{headers:{'Cache-Control':'no-store'}})}

@@ -7,3 +7,5 @@ local-hls/
 
 /vouver-sync/cache.json
 /vouver-sync/cache.tmp
+
+vod-sync/metadata-cache.json

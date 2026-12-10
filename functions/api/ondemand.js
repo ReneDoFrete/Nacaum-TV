@@ -1,3 +1,4 @@
+import {extra} from './vod-extra.js';
 const ORIGIN='https://filmes-saimo.pages.dev';
 const TMDB='https://api.themoviedb.org/3';
 const json=(value,status=200,ttl=300)=>new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':`public, max-age=${ttl}`}});
@@ -112,7 +113,7 @@ export async function onRequestGet({request,env={}}){
      const found=findSpecializedEpisodes(raw,title,year,id);
      return json({title,matchedTitle:found?.title||null,episodes:found?.episodes||[],found:!!found},200,600);
     }
-    const items=await classifiedItems(env,category);
+    const items=await classifiedItems(env,category).catch(()=>[]);const more=await extra(env,'/catalog')||[];const seen=new Set(items.map(x=>normalize(x.title)));for(const x of more.filter(x=>x.category===category)){if(!seen.has(normalize(x.title))){items.push({...x,type:'tv',sourceCategory:'series',sources:{dub:[],leg:[]}});seen.add(normalize(x.title))}}
     return json({category,count:items.length,items},200,900);
    }
    if(p.has('episodes')){
@@ -148,7 +149,7 @@ export async function onRequestGet({request,env={}}){
     raw=await fetchTxt(paths[category]);items=supplemental(raw,category);
     // Fallback to the general series index if the specialized list cannot be parsed.
    }
-   return json({category,letter,count:items.length,items},200,900);
+   const more=await extra(env,'/catalog')||[];const seen=new Set(items.map(x=>normalize(x.title)));for(const x of more.filter(x=>x.category===category&&x.letter===letter)){if(!seen.has(normalize(x.title))){items.push({...x,type:category==='movie'?'movie':'tv',sources:{dub:[],leg:[]}});seen.add(normalize(x.title))}}return json({category,letter,count:items.length,items},200,60);
   }
   if(!key&&!token)return json({error:'Configure TMDB_API_KEY ou TMDB_READ_TOKEN'},503);
   const type=p.get('type')==='tv'?'tv':'movie';let endpoint;

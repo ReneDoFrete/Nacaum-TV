@@ -2,9 +2,9 @@
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poster=p=>typeof p==='string'&&p.startsWith('/')?'https://image.tmdb.org/t/p/w92'+p:'';
-const destination=i=>{const type=i.type==='movie'?'movie':i.type==='tv'?'series':i.type;const letter=/^[A-Z]$/.test(i.letter||'')?i.letter:(i.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();return '/movies.html?'+new URLSearchParams({category:type||'movie',letter:letter||'#',title:i.title||''})};
+const destination=i=>{const type=i.category||(i.type==='movie'?'movie':i.type==='tv'?'series':i.type);const letter=/^[A-Z]$/.test(i.letter||'')?i.letter:(i.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();return '/movies.html?'+new URLSearchParams({category:type||'movie',letter:letter||'#',title:i.title||''})};
 let catalogPromise,channelsPromise;
-const catalog=()=>catalogPromise??=fetch('/catalog-index.json').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
+const catalog=()=>catalogPromise??=fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
 const channels=()=>channelsPromise??=fetch('/api/channels').then(r=>{if(!r.ok)throw Error('Canais indisponíveis');return r.json()});
 function setup(){
 const top=document.querySelector('.topbar');if(!top)return;

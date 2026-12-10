@@ -3,9 +3,9 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=p=>p&&p.startsWith('/')?'https://image.tmdb.org/t/p/w342'+p:'';
 let catalogPromise, highlightsPromise;
-const catalog=()=>catalogPromise??=fetch('/catalog-index.json').then(r=>r.json());
+const catalog=()=>catalogPromise??=fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>r.json());
 const highlights=()=>highlightsPromise??=fetch('/highlights.json').then(r=>r.json());
-function destination(item){let type=item.type==='movie'?'movie':item.type==='tv'?'series':item.type;let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
+function destination(item){let type=item.category|| (item.type==='movie'?'movie':item.type==='tv'?'series':item.type);let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
 function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" href="${destination(i)}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 
 function uniqueVod(items){const seen=new Set();return items.filter(x=>{const key=(x.type==='movie'?'f':'s')+':'+norm(x.title).replace(/\s*\((?:19|20)\d{2}\)\s*$/,'').replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(key))return false;seen.add(key);return true;});}
 function shelf(name,items){const id='rail-'+Math.random().toString(36).slice(2);return `<section class="discover-section"><div class="discover-heading"><h2>${safe(name)}</h2></div><div class="vod-rail-shell"><button type="button" class="vod-arrow prev" data-scroll="${id}" data-dir="-1" aria-label="Voltar em ${safe(name)}">‹</button><div class="discover-rail" id="${id}">${uniqueVod(items).slice(0,28).map(shelfCard).join('')}</div><button type="button" class="vod-arrow next" data-scroll="${id}" data-dir="1" aria-label="Avançar em ${safe(name)}">›</button></div></section>`}
@@ -53,7 +53,7 @@ async function renderDiscover(view='home'){
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));return;
   }
   if(view==='series'){
-   const series=all.filter(i=>i.type==='series'||i.type==='tv');
+   const series=all.filter(i=>(i.type==='series'||i.type==='tv')&&(!i.category||i.category==='series'));
    const current=series.filter(i=>Number(i.year||0)===2026);
    const genreRows=['Ação','Comédia','Drama','Animação','Crime','Mistério','Ficção científica','Fantasia','Documentário','Romance'];
    const featured=rows.find(r=>norm(r.name)==='series em alta')?.items||[];

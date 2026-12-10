@@ -1,0 +1,12 @@
+Naçaum TV — VOD adicional (Node 20+)
+Copie a pasta completa do projeto para a VPS, pois o serviço lê public/catalog-index.json.
+Na raiz do projeto:
+export VOUVER_TOKEN='MESMO_TOKEN_DO_SERVICO_EXISTENTE'
+export TMDB_API_KEY='SUA_CHAVE_V3'
+export VOD_M3U_URL='http://127.0.0.1:3099/links'
+# Alternativamente: export VOD_M3U_FILE=/home/azureuser/nacaum-streams/links.m3u
+pm2 start vod-sync/server.mjs --name nacaum-vod --update-env
+pm2 save
+cloudflared tunnel --url http://127.0.0.1:3102
+No Cloudflare Pages, configure VOD_SYNC_URL com a URL HTTPS do túnel (sem /catalog) e VOUVER_TOKEN com o mesmo token. Preserve as variáveis existentes. Faça novo deploy do projeto.
+O serviço relê o M3U a cada minuto e mantém o último catálogo em memória em caso de falha. O TMDB é consultado em lotes de 40 por minuto; títulos sem correspondência exata usam classificação provisória. Não publique o M3U nem metadata-cache.json. O túnel temporário muda de endereço ao reiniciar; prefira túnel nomeado.

@@ -5,7 +5,7 @@ const seenByCategory=new Map();
 const poster=x=>x?.poster_path?.startsWith('/')?'https://image.tmdb.org/t/p/w342'+x.poster_path:'';
 async function load(){
  const cards=[...document.querySelectorAll('.category-tile[data-category]')];if(!cards.length)return;
- const all=await fetch('/catalog-index.json').then(r=>r.json());
+ const all=await fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).catch(()=>fetch('/catalog-index.json')).then(r=>r.json());
  const lookup=new Map();for(const x of all){const key=norm(x.title);if(x.poster_path&&!lookup.has(key))lookup.set(key,x)}
  // Identifica versões traduzidas pelo mesmo TMDB ID, mesmo com títulos diferentes.
  const byId=new Map();for(const x of all){if(x.tmdbId&&x.poster_path){const k=`${x.type==='movie'?'movie':'tv'}:${x.tmdbId}`;if(!byId.has(k))byId.set(k,x)}}
