@@ -1,6 +1,8 @@
+import {onRequestGet as summary} from './vod-summary.js';
 import {extra} from './vod-extra.js';
 import {mergeCatalog} from '../../lib/vod-merge.js';
 export async function onRequestGet({env,request}){
+ if(new URL(request.url).searchParams.has('counts'))return summary({env,request});
  const asset=path=>env.ASSETS?env.ASSETS.fetch(new URL(path,request.url)):fetch(new URL(path,request.url));
  const [r,s,added]=await Promise.all([asset('/catalog-index.json'),asset('/vod-category-snapshot.json'),extra(env,'/catalog')]);
  if(!r.ok)return Response.json({error:'Índice indisponível'},{status:503});
