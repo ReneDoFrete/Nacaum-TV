@@ -1,11 +1,1 @@
-(()=>{
- let pending;
- window.nacaumCatalog=()=>pending??=(async()=>{
-   if(typeof Worker==='undefined') {const r=await fetch('/api/vod-index');return (r.ok?r:await fetch('/catalog-index.json')).json();}
-   return new Promise((resolve,reject)=>{
-     const w=new Worker('/catalog-worker.js');
-     w.onmessage=({data})=>{w.terminate();data.error?reject(new Error(data.error)):resolve(data.items)};
-     w.onerror=e=>{w.terminate();reject(new Error(e.message||'Catálogo indisponível'))};
-   });
- })().catch(e=>{pending=null;throw e});
-})();
+(()=>{let pending,worker,seq=0;const requests=new Map();function call(op,q){return new Promise((resolve,reject)=>{if(!worker){worker=new Worker('/catalog-worker.js');worker.onmessage=({data})=>{const r=requests.get(data.id);if(!r)return;requests.delete(data.id);data.error?r.reject(new Error(data.error)):r.resolve(data.items)};worker.onerror=e=>{for(const r of requests.values())r.reject(new Error(e.message||'Catálogo indisponível'));requests.clear();worker.terminate();worker=null}}const id=++seq;requests.set(id,{resolve,reject});worker.postMessage({id,op,q})})}window.nacaumCatalog=()=>pending??=(typeof Worker==='undefined'?fetch('/api/vod-index').then(r=>r.ok?r:fetch('/catalog-index.json')).then(r=>r.json()):call('all')).catch(e=>{pending=null;throw e});window.nacaumSearchCatalog=async q=>typeof Worker!=='undefined'?call('search',q):(await window.nacaumCatalog()).filter(i=>String(i.title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)).slice(0,65);window.nacaumYield=()=>new Promise(r=>setTimeout(r,0));})();

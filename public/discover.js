@@ -6,12 +6,13 @@ let catalogPromise, highlightsPromise;
 const catalog=()=>catalogPromise??=window.nacaumCatalog();
 const highlights=()=>highlightsPromise??=fetch('/highlights.json').then(r=>r.json());
 function destination(item){let type=item.category|| (item.type==='movie'?'movie':item.type==='tv'?'series':item.type);let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
-function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" ${!img(i.poster_path)?`data-poster-title="${title}" data-poster-id="${safe(i.tmdbId||'')}" data-poster-kind="${i.type==='movie'?'movie':'tv'}" data-poster-year="${year}"`:''} href="${destination(i)}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 
+function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" ${!img(i.poster_path)?`data-poster-title="${title}" data-poster-id="${safe(i.tmdbId||'')}" data-poster-kind="${i.type==='movie'?'movie':'tv'}" data-poster-year="${year}"`:''} href="${destination(i)}" data-tmdb-id="${safe(i.tmdbId||'')}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 
 function uniqueVod(items){const seen=new Set();return items.filter(x=>{const key=(x.type==='movie'?'f':'s')+':'+norm(x.title).replace(/\s*\((?:19|20)\d{2}\)\s*$/,'').replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(key))return false;seen.add(key);return true;});}
 function shelf(name,items){const id='rail-'+Math.random().toString(36).slice(2);return `<section class="discover-section"><div class="discover-heading"><h2>${safe(name)}</h2></div><div class="vod-rail-shell"><button type="button" class="vod-arrow prev" data-scroll="${id}" data-dir="-1" aria-label="Voltar em ${safe(name)}">‹</button><div class="discover-rail" id="${id}">${uniqueVod(items).slice(0,28).map(shelfCard).join('')}</div><button type="button" class="vod-arrow next" data-scroll="${id}" data-dir="1" aria-label="Avançar em ${safe(name)}">›</button></div></section>`}
 function azSection(){return `<section class="discover-section vod-az"><h2>Explorar de A a Z</h2><div class="az-categories">${[['movie','Filmes'],['series','Séries'],['anime','Animes'],['dorama','Doramas'],['kids','Kids'],['novela','Novelas']].map(([k,n])=>`<a href="/movies.html?category=${k}&letter=A">${n} de A a Z <span>›</span></a>`).join('')}</div></section>`}
 function updateVodArrows(home){home.querySelectorAll('.vod-rail-shell').forEach(shell=>{const rail=shell.querySelector('.discover-rail');if(!rail)return;const max=Math.max(0,rail.scrollWidth-rail.clientWidth);const prev=shell.querySelector('.vod-arrow.prev'),next=shell.querySelector('.vod-arrow.next');if(prev)prev.disabled=rail.scrollLeft<=2;if(next)next.disabled=rail.scrollLeft>=max-2})}
-function bindVodArrows(home){if(home.dataset.vodArrows)return;home.dataset.vodArrows='1';home.addEventListener('click',e=>{const btn=e.target.closest('.vod-arrow[data-scroll]');if(!btn||btn.disabled)return;const rail=document.getElementById(btn.dataset.scroll);if(rail)rail.scrollBy({left:Number(btn.dataset.dir)*Math.max(300,rail.clientWidth*.85),behavior:'smooth'})});home.addEventListener('scroll',e=>{if(e.target.classList?.contains('discover-rail'))updateVodArrows(home)},true);window.addEventListener('resize',()=>updateVodArrows(home));if('ResizeObserver' in window){const obs=new ResizeObserver(()=>updateVodArrows(home));obs.observe(home)}}
+function bindVodArrows(home){if(home.dataset.vodArrows)return;home.dataset.vodArrows='1';home.addEventListener('click',e=>{const btn=e.target.closest('.vod-arrow[data-scroll]');if(!btn||btn.disabled)return;const rail=document.getElementById(btn.dataset.scroll);if(rail)rail.scrollBy({left:Number(btn.dataset.dir)*Math.max(300,rail.clientWidth*.85),behavior:'smooth'})});let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;updateVodArrows(home)})};home.addEventListener('scroll',e=>{if(e.target.classList?.contains('discover-rail'))schedule()},true);window.addEventListener('resize',schedule,{passive:true});if('ResizeObserver' in window){const obs=new ResizeObserver(schedule);obs.observe(home)}}
+async function paintShelves(home,html,generation){const template=document.createElement('template');template.innerHTML=html;home.replaceChildren();while(template.content.firstChild){if(generation!==discoverGeneration)return;home.append(template.content.firstChild);await window.nacaumYield();}}
 let discoverView='home', discoverGeneration=0;
 async function renderDiscover(view='home'){
  const home=document.querySelector('#discoverHome');if(!home)return;
@@ -20,7 +21,7 @@ async function renderDiscover(view='home'){
  try{
   const rows=await highlights();if(generation!==discoverGeneration)return;
   if(view==='home'){
-   home.innerHTML=rows.map(r=>shelf(r.name,r.items)).join('')+azSection();
+   await paintShelves(home,rows.map(r=>shelf(r.name,r.items)).join('')+azSection(),generation);if(generation!==discoverGeneration)return;
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));
    return;
   }
@@ -45,11 +46,11 @@ async function renderDiscover(view='home'){
    ];
    const genreNames=category==='anime'||category==='kids'?['Animação','Ação','Aventura','Fantasia','Comédia','Drama','Ficção científica','Mistério','Romance']:['Drama','Romance','Comédia','Ação','Mistério','Crime','Fantasia','Suspense'];
    for(const genre of genreNames){
-     const matching=selected.filter(i=>(i.genres||[]).some(g=>norm(typeof g==='string'?g:g.name)===norm(genre)));
+     await window.nacaumYield();if(generation!==discoverGeneration)return;const matching=selected.filter(i=>(i.genres||[]).some(g=>norm(typeof g==='string'?g:g.name)===norm(genre)));
      if(matching.length)sections.push([genre,matching.slice(0,28)]);
    }
-   home.innerHTML=sections.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items)).join('')+
-    `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de ${displayName.toLowerCase()} de A a Z</h2></div><div class="vod-letter-buttons">${['#',...Array.from({length:26},(_,i)=>String.fromCharCode(65+i))].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Explorar '+(displayName.toLowerCase()),selected.slice(0,28))}</section>`;
+   await paintShelves(home,sections.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items)).join('')+
+    `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de ${displayName.toLowerCase()} de A a Z</h2></div><div class="vod-letter-buttons">${['#',...Array.from({length:26},(_,i)=>String.fromCharCode(65+i))].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Explorar '+(displayName.toLowerCase()),selected.slice(0,28))}</section>`,generation);if(generation!==discoverGeneration)return;
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));return;
   }
   if(view==='series'){
@@ -59,9 +60,9 @@ async function renderDiscover(view='home'){
    const featured=rows.find(r=>norm(r.name)==='series em alta')?.items||[];
    const newFeatured=rows.find(r=>norm(r.name)==='series novas de 2026')?.items||[];
    const sections=[['Séries em alta',featured.length?featured:series.filter(i=>i.poster_path).slice(0,28)],['Séries novas de 2026',newFeatured.length?newFeatured:current.slice(0,28)]];
-   for(const genre of genreRows){const found=series.filter(i=>(i.genres||[]).some(g=>norm(g)===norm(genre)));if(found.length)sections.push([genre,found.slice(0,28)])}
-   home.innerHTML=sections.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items)).join('')+
-    `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de séries de A a Z</h2></div><div class="vod-letter-buttons">${['#',...Array.from({length:26},(_,i)=>String.fromCharCode(65+i))].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Explorar séries',series.slice(0,28))}</section>`;
+   for(const genre of genreRows){await window.nacaumYield();if(generation!==discoverGeneration)return;const found=series.filter(i=>(i.genres||[]).some(g=>norm(g)===norm(genre)));if(found.length)sections.push([genre,found.slice(0,28)])}
+   await paintShelves(home,sections.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items)).join('')+
+    `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de séries de A a Z</h2></div><div class="vod-letter-buttons">${['#',...Array.from({length:26},(_,i)=>String.fromCharCode(65+i))].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Explorar séries',series.slice(0,28))}</section>`,generation);if(generation!==discoverGeneration)return;
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));return;
   }
   const movies=all.filter(i=>i.type==='movie');
@@ -72,15 +73,15 @@ async function renderDiscover(view='home'){
   const genres=['Ação','Comédia','Terror','Aventura','Drama','Ficção científica','Suspense','Romance','Animação','Fantasia','Crime','Mistério','Documentário'];
   const aliases={'Ficção científica':['ficcao cientifica','science fiction'],'Suspense':['suspense','thriller']};
   for(const genre of genres){
-   const names=(aliases[genre]||[norm(genre)]);
+   await window.nacaumYield();if(generation!==discoverGeneration)return;const names=(aliases[genre]||[norm(genre)]);
    const matches=movies.filter(i=>Array.isArray(i.genres)&&i.genres.some(g=>names.includes(norm(g))));
    if(matches.length)selected.push([genre,matches.slice(0,28)]);
   }
   const az=Array.from({length:26},(_,i)=>String.fromCharCode(65+i));
-  home.innerHTML=selected.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items.filter(i=>i.type==='movie').slice(0,28))).join('')+
-  `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de A a Z</h2><span>Explore todos os filmes por letra</span></div><div class="vod-letter-buttons">${['#',...az].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Filmes de A a Z',movies.slice(0,28))}</section>`;
+  await paintShelves(home,selected.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items.filter(i=>i.type==='movie').slice(0,28))).join('')+
+  `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de A a Z</h2><span>Explore todos os filmes por letra</span></div><div class="vod-letter-buttons">${['#',...az].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Filmes de A a Z',movies.slice(0,28))}</section>`,generation);if(generation!==discoverGeneration)return;
   bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));
- }catch(e){home.textContent='Não foi possível carregar as seções de filmes.';console.warn(e)}
+ }catch(e){if(generation!==discoverGeneration)return;home.textContent='Não foi possível carregar as seções de filmes.';console.warn(e)}
 }
 window.nacaumRenderDiscover=renderDiscover;
 document.addEventListener('DOMContentLoaded',()=>{
