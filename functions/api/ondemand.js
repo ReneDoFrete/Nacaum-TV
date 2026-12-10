@@ -1,3 +1,4 @@
+import {readIndex,lookup,names,sources} from '../../lib/vod-identities.js';
 import {extra} from './vod-extra.js';
 const ORIGIN='https://filmes-saimo.pages.dev';
 const TMDB='https://api.themoviedb.org/3';
@@ -106,40 +107,41 @@ export async function onRequestGet({request,env={}}){
    const letter=clean(p.get('letter')||'A').toUpperCase();const category=clean(p.get('category')||'movie').toLowerCase();
    if(!/^(?:[A-Z]|#)$/.test(letter))return json({error:'Letra inválida'},400);
    if(!['movie','series','anime','dorama','kids','novela'].includes(category))return json({error:'Categoria inválida'},400);
+   if(p.has('episodes')){
+    const title=clean(p.get('episodes')), id=safeId(p.get('tmdbId')), year=clean(p.get('year'));
+    if(!title)return json({error:'Informe o título'},400);
+    const items=await readIndex(env,request).catch(()=>[]);
+    const find=lookup(items), identity=find('tv',title,id), targetId=id||safeId(identity?.tmdbId);
+    const aliases=[...new Set([title,...(identity?names(identity):[])])];
+    const accepted=new Set(aliases.map(normalize));
+    const matches=g=>{
+      const gid=safeId(g.tmdbId);
+      if(targetId&&gid)return targetId===gid;
+      const resolved=find('tv',g.title,gid);
+      if(targetId&&resolved?.tmdbId&&String(resolved.tmdbId)!==targetId)return false;
+      if(!accepted.has(normalize(g.title))&&!accepted.has(normalize(`${g.title} (${g.year})`)))return false;
+      return !year||!g.year||year===g.year||!!(targetId&&resolved?.tmdbId&&String(resolved.tmdbId)===targetId);
+    };
+    const buckets=[...new Set(aliases.map(t=>{const c=normalize(t)[0]?.toUpperCase();return /^[A-Z]$/.test(c)?c:'%23'}))];
+    const groups=[];
+    await Promise.all(buckets.map(async bucket=>{
+      let pages=[];
+      try{const raw=await fetchTxt(`series-${bucket}.txt`);for(const line of raw.split(/\r?\n/)){const [t,y,page]=line.split('\t');if(matches({title:t,year:y})&&/^\d+$/.test(page||''))pages.push(Number(page));}}catch{}
+      if(!pages.length)pages=Array.from({length:12},(_,n)=>n);
+      for(const page of new Set(pages)){try{groups.push(...episodeRows(await fetchTxt(`series-${bucket}-${page}.txt`)).filter(matches));}catch{}}
+    }));
+    const tags=new Set([category,...(identity?.categories||[]),identity?.category]);
+    await Promise.all(['anime','dorama'].filter(c=>tags.has(c)).map(async c=>{try{groups.push(...episodeRows(await fetchTxt(`redeflix/links-${c==='anime'?'animes':'doramas'}.txt?v=29908719`)).filter(matches));}catch{}}));
+    const added=await extra(env,'/sources',new URLSearchParams({kind:'tv',title:identity?.title||title,id:targetId||''}).toString());
+    if(added?.episodes)groups.push(added);
+    const merged=new Map();
+    for(const group of groups)for(const ep of group.episodes||[]){const k=`${ep.season}:${ep.episode}`;merged.set(k,{...ep,sources:sources(merged.get(k)?.sources,ep.sources)});}
+    const episodes=[...merged.values()].sort((a,b)=>a.season-b.season||a.episode-b.episode);
+    return json({title,matchedTitle:identity?.title||groups[0]?.title||null,episodes,found:!!episodes.length},200,60);
+   }
    if(['anime','dorama','kids','novela'].includes(category)){
-    if(p.has('episodes')){
-     const title=clean(p.get('episodes'));const year=clean(p.get('year'));const id=safeId(p.get('tmdbId'));
-     const raw=await fetchTxt(`redeflix/links-${category==='anime'?'animes':'doramas'}.txt?v=29908719`);
-     const found=findSpecializedEpisodes(raw,title,year,id);
-     return json({title,matchedTitle:found?.title||null,episodes:found?.episodes||[],found:!!found},200,600);
-    }
     const items=await classifiedItems(env,category).catch(()=>[]);const more=await extra(env,'/catalog')||[];const seen=new Set(items.map(x=>normalize(x.title)));for(const x of more.filter(x=>x.category===category)){if(!seen.has(normalize(x.title))){items.push({...x,type:'tv',sourceCategory:'series',sources:{dub:[],leg:[]}});seen.add(normalize(x.title))}}
     return json({category,count:items.length,items},200,900);
-   }
-   if(p.has('episodes')){
-    const title=clean(p.get('episodes'));if(!title)return json({error:'Informe o título'},400);
-    const year=clean(p.get('year'));const validYear=/^(?:19|20)\d{2}$/.test(year)?year:'';
-    const initial=clean(title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();
-    const bucket=/^[A-Z]$/.test(initial)?initial:'%23';
-    // O índice informa diretamente a página em que a série está.
-    let page=null;
-    try{
-      const indexRaw=await fetchTxt(`series-${bucket}.txt`);
-      const indexed=indexRaw.split(/\r?\n/).map(line=>line.split('\t'));
-      const exact=indexed.find(f=>normalize(f[0])===normalize(title) && (!validYear||!f[1]||f[1]===validYear))
-        ||indexed.find(f=>normalize(f[0])===normalize(title));
-      if(exact&&/^\d+$/.test(clean(exact[2])))page=Number(exact[2]);
-    }catch(e){console.warn('[Índice séries]',e)}
-    let match=null;const target=normalize(title);const datedTarget=validYear?normalize(`${title} ${validYear}`):null;
-    const pages=page!==null?[page]:Array.from({length:12},(_,n)=>n);
-    for(const n of pages){
-      let raw;
-      try{raw=await fetchTxt(`series-${bucket}-${n}.txt`)}catch(e){continue}
-      const groups=episodeRows(raw);
-      match=groups.find(g=>normalize(g.title)===target || (datedTarget&&normalize(g.title)===datedTarget));
-      if(match)break;
-    }
-    return json({title,matchedTitle:match?.title||null,episodes:match?.episodes||[],found:!!match},200,900);
    }
    let raw,items=[];
    if(category==='movie'){raw=await fetchTxt(`filmes-${letter==='#'?'%23':letter}.txt`);items=raw.split(/\r?\n/).map(movieLine).filter(Boolean)}
