@@ -123,6 +123,30 @@ $("#channelList").addEventListener('click', e => {
   if(btn){const id=btn.dataset.fav;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);localStorage.setItem('nacaum-favs',JSON.stringify([...state.favorites]));btn.classList.toggle('on',state.favorites.has(id));btn.textContent=state.favorites.has(id)?'♥':'♡';if(state.category==='Favoritos')renderChannels();return;}
   const item=e.target.closest('.channel-item');if(item){history.replaceState(null,'',`#${item.dataset.id}`);selectChannel(item.dataset.id);}
 });
+const priorityPending = new Map(), priorityDone = new Map();
+let additionalComplete = false;
+function appendLiveSources(channel, sources) {
+  const seen = new Set(channel.sources.map(s=>vouverStreamId(s)||s.url));
+  for(const source of sources){
+    const id=vouverStreamId(source), key=id||source.url;
+    if(seen.has(key))continue;
+    if(id&&liveLatestSources?.[id])source.url=liveLatestSources[id];
+    channel.sources.push(source);seen.add(key);
+  }
+}
+function prioritizeChannel(channel){
+  if(additionalComplete||priorityPending.has(channel.id)||Date.now()-(priorityDone.get(channel.id)||0)<60000)return;
+  const task=(async()=>{
+    try{
+      const r=await fetch('/api/channel-sources?id='+encodeURIComponent(channel.id),{cache:'no-store'});
+      if(!r.ok)return;
+      const data=await r.json();if(!Array.isArray(data.sources))return;
+      appendLiveSources(channel,data.sources);priorityDone.set(channel.id,Date.now());
+      if(state.selected===channel.id)renderSourceButtons(channel);
+    }catch(e){console.warn('[fontes prioritárias]',e.message)}
+    finally{priorityPending.delete(channel.id)}
+  })();priorityPending.set(channel.id,task);
+}
 async function loadAdditionalChannels(){
   try {
     const r=await fetch('/api/channels',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
@@ -131,11 +155,12 @@ async function loadAdditionalChannels(){
     for(let i=0;i<all.length;i+=40){
       for(const c of all.slice(i,i+40)){
         const old=existing.get(c.id);
-        if(old){const seen=new Set((old.sources||[]).map(s=>s.url));for(const source of c.sources||[]){if(!seen.has(source.url)){old.sources.push(source);seen.add(source.url);}}}
+        if(old){appendLiveSources(old,c.sources||[]);if(state.selected===old.id)renderSourceButtons(old);}
         else{state.channels.push(c);existing.set(c.id,c);}
       }
       await yieldUI();
     }
+    additionalComplete=all.some(c=>c.sources?.some(s=>s.name==='VouVer'));
     $("#channelCount").textContent=`${state.channels.length} canal(is)`;
     renderFilters();renderChannels();
     if(liveLatestSources)applyLiveRenewal(liveLatestSources);
@@ -148,6 +173,7 @@ function selectChannel(id) {
   const channel = state.channels.find((c) => c.id === id);
   if (!channel) return;
   state.selected = id;
+  prioritizeChannel(channel);
   showSportsChannelNotice(channel);
   localStorage.setItem("nacaum-last-channel", id);
   state.sourceIndex = 0;
