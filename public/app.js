@@ -138,7 +138,9 @@ async function loadAdditionalChannels(){
     }
     $("#channelCount").textContent=`${state.channels.length} canal(is)`;
     renderFilters();renderChannels();
+    if(liveLatestSources)applyLiveRenewal(liveLatestSources);
     const current=existing.get(state.selected);if(current)renderSourceButtons(current);
+    void refreshLiveCredentials();
   }catch(e){console.warn('[catálogo adicional]',e.message);}
 }
 
@@ -521,3 +523,14 @@ function showSportsChannelNotice(channel) {
   document.body.appendChild(box);
   sportsNoticeTimer = setTimeout(() => box.remove(), 11000);
 }
+
+// Renovação de credenciais: substitui fontes antigas, sem acumular URLs expiradas.
+let liveRefreshBusy=false, liveLatestSources=null;
+function vouverStreamId(s){if(s?.name!=='VouVer'||!isCrmLive(s))return null;return new URL(s.url).pathname.match(/\/(\d+)\.m3u8$/)?.[1]||null}
+function applyLiveRenewal(map){
+ const current=state.channels.find(c=>c.id===state.selected), active=current?.sources[state.sourceIndex];let restart=false;
+ for(const c of state.channels)for(const s of c.sources||[]){const id=vouverStreamId(s),next=id&&map[id];if(next&&next!==s.url){if(s===active)restart=true;s.url=next}}
+ if(restart&&current){state.retrying=false;renderSourceButtons(current);playCurrentSource(current)}
+}
+async function refreshLiveCredentials(){if(liveRefreshBusy)return;liveRefreshBusy=true;try{const r=await fetch('/api/stream-generation?kind=live',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d.sources){liveLatestSources=d.sources;applyLiveRenewal(d.sources)}}catch{}finally{liveRefreshBusy=false}}
+setInterval(refreshLiveCredentials,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});

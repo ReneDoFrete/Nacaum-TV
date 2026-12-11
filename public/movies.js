@@ -1,3 +1,4 @@
+let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(p,size='w342')=>p?`https://image.tmdb.org/t/p/${size}${p}`:'';
@@ -110,6 +111,7 @@ function moveEpisode(delta){const eps=sortedPlayableEpisodes(),i=eps.findIndex(e
 function updateEpisodeControls(){const series=!!st.currentEpisode,cinema=$('#cinema');cinema.classList.toggle('is-series',series);const eps=sortedPlayableEpisodes(),i=eps.findIndex(ep=>ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode);$('#previousEpisode').disabled=!series||i<=0;$('#nextEpisode').disabled=!series||i<0||i===eps.length-1;$('#toggleEpisodeDrawer').disabled=!series;if(!series){cinema.classList.remove('drawer-open');$('#cinemaEpisodeDrawer').hidden=true;return}$('#drawerSeriesTitle').textContent=st.selected?.title||'Série';const seasons=[...new Set(eps.map(ep=>ep.season))];const select=$('#drawerSeason'),selected=Number(select.value);select.innerHTML=seasons.map(n=>`<option value="${n}">Temporada ${n}</option>`).join('');select.value=String(seasons.includes(selected)&&!$('#cinemaEpisodeDrawer').hidden?selected:st.currentEpisode.season);renderDrawerEpisodes()}
 function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$('#drawerEpisodeList').innerHTML=sortedPlayableEpisodes().filter(ep=>ep.season===season).map(ep=>`<button class="drawer-episode-item ${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'active':''}" data-drawer-season="${ep.season}" data-drawer-episode="${ep.episode}"><span class="ep-number">${ep.episode}</span><span><strong>Episódio ${ep.episode}</strong><small>${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'Reproduzindo':`${(ep.sources?.dub?.length||0)+(ep.sources?.leg?.length||0)} fontes`}</small></span></button>`).join('')}
 async function openPlayer(sources,label){
+ void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
  st.sources=sources.filter(u=>/^https?:\/\//.test(u)||u.startsWith('/api/vod-stream?'));
  if(!st.sources.length){alert('Não há uma fonte HTTPS disponível para este conteúdo. Consulte o provedor para uma URL compatível com navegador.');return}
@@ -134,7 +136,9 @@ function playSource(index,auto=false,stage=0){
   st.hls=new Hls();st.hls.on(Hls.Events.ERROR,(_,e)=>{if(attempt===sourceAttempt&&e.fatal)nextSource('hls')});
   st.hls.loadSource(url);st.hls.attachMedia(video);
  }else video.src=url;
- const started=video.play();
+ const keepPaused=vodKeepPaused;vodKeepPaused=false;
+ if(keepPaused)clearSourceTimer();
+ const started=keepPaused?undefined:video.play();
  if(started?.catch)started.catch(e=>{
   if(attempt!==sourceAttempt)return;
   if(e.name==='NotAllowedError'){clearSourceTimer();playerMessage('Toque em ▶ para iniciar a reprodução.')} 
@@ -215,3 +219,13 @@ window.nacaumResume=async function(entry){
 
 // Prévia de catálogo exibida no banner principal por preview-hero.js.
 
+
+// A URL estável do VOD resolve a credencial atual a cada nova conexão.
+
+async function refreshVodGeneration(){
+ if(vodGenerationBusy)return;vodGenerationBusy=true;
+ try{const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d.version)return;const previous=vodGeneration;vodGeneration=d.version;if(!previous||previous===d.version||$('#cinema').hidden||!st.sources?.[sourceIndex]?.startsWith('/api/vod-stream?'))return;
+ const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
+ }catch{}finally{vodGenerationBusy=false}
+}
+setInterval(()=>{if(!$('#cinema').hidden)refreshVodGeneration()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#cinema').hidden)refreshVodGeneration()});
