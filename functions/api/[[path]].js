@@ -7,7 +7,10 @@ export async function onRequest(context) {
   if (urlObj.pathname.endsWith('/channels')) {
     const response = await context.env.ASSETS.fetch(new URL('/channels.json', urlObj.origin));
     if (!response.ok) return response;
-    return Response.json(await loadVouVer(await loadCatalog(await response.json()), context.env), {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
+    const base = await loadCatalog(await response.json(), context.env);
+    // O Saimo é independente do VOD: disponibiliza a lista mesmo nas quedas do VouVer.
+    const channels = urlObj.searchParams.get('noVod') === '1' ? base : await loadVouVer(base, context.env);
+    return Response.json(channels, {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
   }
 
   // Rota: /api/proxy

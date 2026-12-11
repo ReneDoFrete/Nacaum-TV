@@ -5,7 +5,7 @@ const img=p=>p&&p.startsWith('/')?'https://image.tmdb.org/t/p/w342'+p:'';
 let catalogPromise, highlightsPromise;
 const catalog=()=>catalogPromise??=window.nacaumCatalog();
 window.addEventListener('nacaum-catalog-invalidated',()=>{catalogPromise=null;void renderDiscover(discoverView);});
-const highlights=()=>highlightsPromise??=fetch('/highlights.json').then(r=>r.json());
+const highlights=()=>highlightsPromise??=fetch('/highlights.json',{signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():[]).catch(()=>[]);
 function destination(item){let type=item.category|| (item.type==='movie'?'movie':item.type==='tv'?'series':item.type);let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
 function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" ${!img(i.poster_path)?`data-poster-title="${title}" data-poster-id="${safe(i.tmdbId||'')}" data-poster-kind="${i.type==='movie'?'movie':'tv'}" data-poster-year="${year}"`:''} href="${destination(i)}" data-tmdb-id="${safe(i.tmdbId||'')}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 
 function uniqueVod(items){return VodIdentity.dedupe(items)}
@@ -26,9 +26,16 @@ async function renderDiscover(view='home'){
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));
    return;
   }
-  const all=await catalog();if(generation!==discoverGeneration)return;
+  const allPromise=catalog();
   if(['anime','dorama','kids','novela'].includes(view)){
-   const category=view;const remote=await fetch('/api/ondemand?category='+category).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
+   const category=view;
+   // Mostra as prateleiras locais antes de aguardar o índice completo e o catálogo remoto.
+   const banner=rows.find(r=>norm(r.name)===norm({anime:'Animes',dorama:'Doramas',kids:'Kids',novela:'Novelas'}[category]));
+   const preview=banner?.items?.length?shelf(banner.name,banner.items):'<p class="vod-loading">Atualizando os títulos desta categoria…</p>';
+   await paintShelves(home,preview+azSection(),generation);
+   if(generation!==discoverGeneration)return;
+   bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));
+   const [all,remote]=await Promise.all([allPromise,fetch('/api/ondemand?category='+category,{signal:AbortSignal.timeout(45000)}).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()})]);
    if(generation!==discoverGeneration)return;
    const metadataByTitle=new Map(all.map(i=>[norm(i.title).replace(/[^a-z0-9]+/g,' ').trim(),i]));
    const selected=uniqueVod((remote.items||[]).map(i=>{
@@ -54,6 +61,7 @@ async function renderDiscover(view='home'){
     `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de ${displayName.toLowerCase()} de A a Z</h2></div><div class="vod-letter-buttons">${['#',...Array.from({length:26},(_,i)=>String.fromCharCode(65+i))].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Explorar '+(displayName.toLowerCase()),selected.slice(0,28))}</section>`,generation);if(generation!==discoverGeneration)return;
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));return;
   }
+  const all=await allPromise;if(generation!==discoverGeneration)return;
   if(view==='series'){
    const series=all.filter(i=>(i.type==='series'||i.type==='tv')&&(!i.category||i.category==='series'));
    const current=series.filter(i=>Number(i.year||0)===2026);
@@ -82,7 +90,7 @@ async function renderDiscover(view='home'){
   await paintShelves(home,selected.filter(([,items])=>items.length).map(([name,items])=>shelf(name,items.filter(i=>i.type==='movie').slice(0,28))).join('')+
   `<section class="discover-section vod-last-catalog"><div class="discover-heading"><h2>Catálogo de A a Z</h2><span>Explore todos os filmes por letra</span></div><div class="vod-letter-buttons">${['#',...az].map(l=>`<button type="button" data-open-letter="${l}">${l}</button>`).join('')}</div>${shelf('Filmes de A a Z',movies.slice(0,28))}</section>`,generation);if(generation!==discoverGeneration)return;
   bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));
- }catch(e){if(generation!==discoverGeneration)return;home.textContent='Não foi possível carregar as seções de filmes.';console.warn(e)}
+ }catch(e){if(generation!==discoverGeneration)return;if(!home.querySelector('.discover-section'))home.textContent='Não foi possível carregar as seções de filmes.';console.warn(e)}
 }
 window.nacaumRenderDiscover=renderDiscover;
 document.addEventListener('DOMContentLoaded',()=>{
