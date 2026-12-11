@@ -4,6 +4,7 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const poster=p=>typeof p==='string'&&p.startsWith('/')?'https://image.tmdb.org/t/p/w92'+p:'';
 const destination=i=>{const type=i.category||(i.type==='movie'?'movie':i.type==='tv'?'series':i.type);const letter=/^[A-Z]$/.test(i.letter||'')?i.letter:(i.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();return '/movies.html?'+new URLSearchParams({category:type||'movie',letter:letter||'#',title:i.title||''})};
 let catalogPromise,channelsPromise;
+window.addEventListener('nacaum-catalog-invalidated',()=>{catalogPromise=null;channelsPromise=null;const input=document.querySelector('#globalSearch input');if(input?.value.trim().length>=2)input.dispatchEvent(new Event('input'));});
 const catalog=()=>catalogPromise??=window.nacaumCatalog();
 const channels=()=>channelsPromise??=fetch('/api/channels').then(r=>{if(!r.ok)throw Error('Canais indisponíveis');return r.json()});
 function setup(){

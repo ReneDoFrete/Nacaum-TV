@@ -112,3 +112,18 @@ body.vod-movie-view #discoverHome .discover-rail::-webkit-scrollbar{display:none
 .category-tile.series .category-icon{background:#7197ff}.category-tile.anime .category-icon{background:#ffba57}.category-tile.dorama .category-icon{background:#ff6bb2}.category-tile.kids .category-icon{background:#7de89b}.category-tile.novela .category-icon{background:#cc8dff}
 .category-tile .category-icon svg{width:20px;height:20px;stroke-width:2.5}
 .category-tile strong{margin-top:3px}
+
+
+/* Mensagem exibida por cima do vídeo (inclusive no modo tela cheia). */
+#cinema{position:fixed}
+.nacaum-movie-vod-outage{position:absolute;inset:58px 0 0;background:#000;color:#fff;z-index:33;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;box-sizing:border-box;text-align:center;pointer-events:none;font-family:system-ui,-apple-system,sans-serif}
+.nacaum-movie-vod-outage[hidden]{display:none}
+.nacaum-movie-vod-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:29px;background:#291e12;color:#ffc46b}
+.nacaum-movie-vod-outage strong{font-size:clamp(17px,2.7vw,24px);max-width:520px}
+.nacaum-movie-vod-outage p{margin:0;color:#bdc2c9;font-size:clamp(12px,1.7vw,15px);max-width:480px}
+.nacaum-movie-vod-outage small{color:#8c94a2;font-size:12px}
+#cinema.vod-outage .cinema-header{position:relative;z-index:34}
+#cinema.vod-outage .cinema-controls{display:none!important}
+
+
+#movieVodNotice{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);z-index:34;max-width:min(540px,90vw);width:max-content;box-sizing:border-box;background:#251b10;border:1px solid #8e682c;border-radius:10px;padding:12px 17px;color:#ffdfb0;font:13px/1.5 system-ui;text-align:center;pointer-events:none}

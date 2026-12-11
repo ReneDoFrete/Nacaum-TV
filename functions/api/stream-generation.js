@@ -1,12 +1,21 @@
-import {extra} from './vod-extra.js';
+import {extra,vodAvailable} from './vod-extra.js';
 export async function onRequestGet({env,request}){
  const kind=new URL(request.url).searchParams.get('kind');
  if(!['live','vod'].includes(kind))return new Response(null,{status:400});
- const key=new Request(new URL('/api/stream-generation?kind='+kind,request.url));
- try{const cached=await caches.default.match(key);if(cached)return cached;
- let data;
- if(kind==='vod'){const v=await extra(env,'/version');if(!v?.version)throw Error();data={version:String(v.version)}}
- else {const r=await fetch(env.VOUVER_SYNC_URL,{headers:{Authorization:'Bearer '+env.VOUVER_TOKEN},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const rows=await r.json();if(!Array.isArray(rows)||!rows.length)throw Error();const sources={};for(const e of rows){const u=new URL(e.source.url);const m=u.pathname.match(/^\/live\/([^/]+)\/([^/]+)\/(\d+)\.m3u8$/);if(u.hostname==='crm1.cc'&&m)sources[m[3]]=e.source.url}if(!Object.keys(sources).length)throw Error();data={sources}}
- const out=Response.json(data,{headers:{'Cache-Control':'public, max-age=15'}});await caches.default.put(key,out.clone());return out;
- }catch{return Response.json({error:'indisponível'},{status:503,headers:{'Cache-Control':'no-store'}})}
+ const headers={'Cache-Control':'no-store'};
+ try{
+  if(kind==='vod'){
+   const [v,valid]=await Promise.all([extra(env,'/version'),vodAvailable(env)]);
+   return Response.json({valid,version:valid?String(v.version||''):null},{headers});
+  }
+  if(!env.VOUVER_SYNC_URL||!env.VOUVER_TOKEN)throw Error('Sync não configurado');
+  const r=await fetch(env.VOUVER_SYNC_URL,{headers:{Authorization:'Bearer '+env.VOUVER_TOKEN},signal:AbortSignal.timeout(12000),cache:'no-store'});
+  if(!r.ok)throw Error('Sync HTTP '+r.status);
+  if(r.headers.get('X-VOD-Valid')!=='true')return Response.json({valid:false,sources:{}},{headers});
+  const rows=await r.json();
+  if(!Array.isArray(rows))throw Error('Catálogo inválido');
+  const sources={};
+  for(const e of rows){try{const u=new URL(e.source.url),m=u.pathname.match(/^\/live\/([^/]+)\/([^/]+)\/(\d+)\.m3u8$/);if(u.hostname==='crm1.cc'&&m)sources[m[3]]=e.source.url;}catch{}}
+  return Response.json({valid:true,sources},{headers});
+ }catch{return Response.json({valid:false,sources:{},error:'verificação indisponível'},{headers});}
 }

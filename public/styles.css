@@ -10,3 +10,14 @@
 footer{border-top:1px solid var(--line);padding:24px max(4vw,20px);display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.78rem}.footer-brand{display:flex;align-items:center;gap:8px;color:white;font-weight:850}.footer-brand img{width:28px;height:28px;border-radius:7px;object-fit:cover}footer p{flex:1}.mobile-nav{display:none}
 @media(max-width:900px){.desktop-nav a{padding:9px 10px}.desktop-nav a span{display:none}.hero-mark{right:4%}.feature-grid{grid-template-columns:1fr}.live-layout{grid-template-columns:1fr}.channel-list{max-height:290px}.player-panel{grid-row:1}.channel-panel{grid-row:2}}
 @media(max-width:620px){.topbar{height:60px;padding:0 15px}.desktop-nav{display:none}.top-actions{gap:10px}.hero{min-height:340px;padding:38px 22px}.hero-mark{width:150px;right:-15px;top:65%;opacity:.11}.hero h1{font-size:2.65rem}.section{padding:28px 15px}.section-heading{align-items:start;gap:8px}.section-heading h2{font-size:1.45rem}.toolbar{display:block}.searchbox{width:100%;margin-bottom:10px}.filters{padding-bottom:5px}.live-layout{gap:12px}.video-wrap{aspect-ratio:16/9}.player-top{padding:12px}.player-message{font-size:.76rem}.feature-card{padding:17px}footer{padding:20px 15px 88px;display:block}footer p{line-height:1.5}.mobile-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(12,16,26,.96);backdrop-filter:blur(15px);border-top:1px solid var(--line)}.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#c7ced9;font-size:1.1rem}.mobile-nav small{font-size:.62rem}.section#ao-vivo{padding-top:22px}}
+
+
+/* Naçaum TV: indisponibilidade de servidores VOD ao vivo */
+.video-wrap{position:relative}
+.nacaum-vod-outage{position:absolute;inset:0;background:#000;color:#fff;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:clamp(14px,4vw,42px);font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.nacaum-vod-outage-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:100%;background:#291e12;color:#ffc46b;font-size:29px}
+.nacaum-vod-outage strong{font-size:clamp(16px,2.7vw,24px);font-weight:700;max-width:520px}
+.nacaum-vod-outage p{color:#c4c5c9;margin:0;font-size:clamp(12px,1.65vw,15px);max-width:440px}
+.nacaum-vod-outage small{color:#8b929e;font-size:12px}
+#liveVodNotice{position:relative;z-index:25;background:#201a11;border-left:3px solid #e9ad4e;border-radius:8px;padding:10px 14px;margin:9px 0;color:#ffe0b4;font-size:13px}
+

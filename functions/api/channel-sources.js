@@ -6,6 +6,7 @@ export async function onRequestGet({request,env}) {
  try {
   const [baseResponse, upstream]=await Promise.all([env.ASSETS.fetch(new URL('/channels.json',request.url)),fetch(env.VOUVER_SYNC_URL,{headers:{Authorization:`Bearer ${env.VOUVER_TOKEN}`},signal:AbortSignal.timeout(10000)})]);
   if(!baseResponse.ok||!upstream.ok)throw Error('upstream');
+  if(upstream.headers.get('X-VOD-Valid')!=='true')return Response.json({sources:[]},{headers});
   const base=await baseResponse.json(), rows=await upstream.json();
   if(!Array.isArray(rows)||!rows.length)throw Error('catalog');
   const channel=mergeVouVer(base,rows).find(c=>c.id===id);

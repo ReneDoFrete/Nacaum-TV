@@ -1,4 +1,8 @@
 let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false;
+let vodUnavailable=null,vodInterrupted=false,vodOutageLastLabel='';
+const isVodUrl=url=>String(url||'').startsWith('/api/vod-stream?');
+const stripVodSources=s=>Object.fromEntries(['dub','leg'].map(k=>[k,(s?.[k]||[]).filter(url=>!isVodUrl(url))]));
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(p,size='w342')=>p?`https://image.tmdb.org/t/p/${size}${p}`:'';
@@ -113,8 +117,17 @@ function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$(
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- st.sources=sources.filter(u=>/^https?:\/\//.test(u)||u.startsWith('/api/vod-stream?'));
- if(!st.sources.length){alert('Não há uma fonte HTTPS disponível para este conteúdo. Consulte o provedor para uma URL compatível com navegador.');return}
+ st.sources=sources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u)));
+ if(!st.sources.length){
+  if(vodUnavailable===true){
+   vodInterrupted=sources.some(isVodUrl);
+   $('#movieModal').hidden=true;$('#cinema').hidden=false;document.body.classList.add('watching-movie');
+   $('#cinemaTitle').textContent=label;
+   showMovieVodOutage();
+   return;
+  }
+  alert('Não há uma fonte HTTPS disponível para este conteúdo. Consulte o provedor para uma URL compatível com navegador.');return;
+ }
  $('#movieModal').hidden=true;$('#cinema').hidden=false;document.body.classList.add('watching-movie');document.body.style.overflow='hidden';
  $('#cinemaTitle').textContent=label;
  window.NacaumContinue?.start({title:st.selected?.title||label,type:st.selected?.type||'movie',category:st.selected?.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected?.type==='movie'?'movie':'series'),tmdbId:st.selected?.tmdbId||st.detail?.id||null,poster_path:st.detail?.poster_path||st.selected?.poster_path||'',episodeLabel:label.includes(' · T')?label.split(' · ').slice(1).join(' · '):'',season:st.currentEpisode?.season,episode:st.currentEpisode?.episode});$('#cinemaSub').textContent=st.category==='movie'?'Filme':st.category==='anime'?'Anime':st.category==='dorama'?'Dorama':'Série';
@@ -123,6 +136,8 @@ async function openPlayer(sources,label){
 }
 function playSource(index,auto=false,stage=0){
  if(index<0||index>=st.sources.length)return;
+ if(vodUnavailable===true&&isVodUrl(st.sources[index])){showMovieVodOutage();return;}
+ hideMovieVodOutage();
  sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;loadingClock();clearSourceTimer();clearHealth();
  const originalUrl=st.sources[index],url=playbackUrl(originalUrl,stage),video=$('#movieVideo');
  if(st.hls){st.hls.destroy();st.hls=null}
@@ -146,6 +161,8 @@ function playSource(index,auto=false,stage=0){
  });
 }
 function closeCinema(){
+ document.getElementById('movieVodNotice')?.remove();
+ hideMovieVodOutage();vodInterrupted=false;
  healthSession++;
  sourceAttempt++;clearSourceTimer();clearHealth();const v=$('#movieVideo');v.pause();v.removeAttribute('src');v.load();
  if(st.hls){st.hls.destroy();st.hls=null}
@@ -220,12 +237,120 @@ window.nacaumResume=async function(entry){
 // Prévia de catálogo exibida no banner principal por preview-hero.js.
 
 
-// A URL estável do VOD resolve a credencial atual a cada nova conexão.
-
-async function refreshVodGeneration(){
- if(vodGenerationBusy)return;vodGenerationBusy=true;
- try{const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d.version)return;const previous=vodGeneration;vodGeneration=d.version;if(!previous||previous===d.version||$('#cinema').hidden||!st.sources?.[sourceIndex]?.startsWith('/api/vod-stream?'))return;
- const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
- }catch{}finally{vodGenerationBusy=false}
+// Checagem de validade do VOD (60 s): interrompe, remove e restaura fontes sem recarregar a página.
+function movieVodNotice(message){
+ let el=document.getElementById('movieVodNotice');
+ if(!el){el=document.createElement('div');el.id='movieVodNotice';el.setAttribute('role','status');$('#cinema').append(el);}
+ el.textContent=message;
+ clearTimeout(movieVodNotice.timer);movieVodNotice.timer=setTimeout(()=>el.remove(),10000);
 }
-setInterval(()=>{if(!$('#cinema').hidden)refreshVodGeneration()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#cinema').hidden)refreshVodGeneration()});
+function showMovieVodOutage(){
+ document.getElementById('movieVodNotice')?.remove();
+ const cinema=$('#cinema');
+ let overlay=document.getElementById('movieVodOutage');
+ if(!overlay){
+  overlay=document.createElement('div');overlay.id='movieVodOutage';overlay.className='nacaum-movie-vod-outage';overlay.setAttribute('role','status');
+  overlay.innerHTML='<span class="nacaum-movie-vod-icon">⚠</span><strong>Transmissão temporariamente indisponível</strong><p>O Naçaum TV está passando por instabilidades nos servidores deste filme ou episódio.</p><small>Seu progresso será preservado. Aguardando restabelecimento…</small>';
+  cinema.append(overlay);
+ }
+ overlay.hidden=false;
+ cinema.classList.add('vod-outage','player-exhausted');
+ $('#sourceSelect').innerHTML='';$('#sourceLabel').textContent='Servidor indisponível';
+ playerMessage('Servidor VOD indisponível. O Naçaum TV verificará o serviço automaticamente.');
+}
+function hideMovieVodOutage(){
+ document.getElementById('movieVodOutage')?.remove();
+ $('#cinema').classList.remove('vod-outage');
+}
+function removeInvalidVod(){
+ const video=$('#movieVideo'),wasPlaying=!$('#cinema').hidden;
+ const selectedSource=st.sources[sourceIndex];
+ const active=wasPlaying&&isVodUrl(selectedSource);
+ const previousPos=Number.isFinite(video.currentTime)?video.currentTime:0;
+ if(active){
+  resumePosition=previousPos||resumePosition;
+  vodKeepPaused=video.paused&&sourceStarted;
+  if(st.selected&&previousPos>0)window.NacaumContinue?.save({title:st.selected.title,type:st.selected.type||'movie',category:st.selected.category||st.category,tmdbId:st.selected.tmdbId||st.detail?.id||null,season:st.currentEpisode?.season,episode:st.currentEpisode?.episode,position:previousPos,duration:Number.isFinite(video.duration)?video.duration:0,poster_path:st.detail?.poster_path||st.selected.poster_path||''});
+ }
+ st.sources=st.sources.filter(url=>!isVodUrl(url));
+ if(wasPlaying&&!active){
+  sourceIndex=Math.max(0,st.sources.indexOf(selectedSource));
+  $('#sourceSelect').innerHTML=st.sources.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  $('#sourceSelect').value=String(sourceIndex);
+ }
+ if(st.selected){st.selected.sources=stripVodSources(st.selected.sources);}
+ for(const ep of st.episodes)ep.sources=stripVodSources(ep.sources);
+ if(st.items.length){st.items=st.items.filter(x=>!x.vodNew);if($('#catalogSection')&&!$('#catalogSection').hidden)render(true);}
+ metadataIndex=null;
+ window.nacaumInvalidateCatalog?.();
+ window.dispatchEvent(new CustomEvent('nacaum-vod-status',{detail:{valid:false}}));
+ if(active){
+  healthSession++;sourceAttempt++;clearSourceTimer();clearHealth();
+  if(st.hls){st.hls.destroy();st.hls=null;}
+  video.pause();video.removeAttribute('src');video.load();
+  $('#sourceSelect').innerHTML=st.sources.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  if(st.sources.length){
+   vodInterrupted=false;
+   movieVodNotice('O Naçaum TV está passando por instabilidades neste servidor. Alternando para outra fonte.');
+   playSource(0,true,0);
+  }else{
+   vodInterrupted=true;showMovieVodOutage();
+  }
+ }
+ if(st.episodes.length&&st.currentEpisode)updateEpisodeControls();
+}
+async function recoverMovieVod(){
+ const title=st.selected?.title,series=!!st.currentEpisode;
+ if(!vodInterrupted||$('#cinema').hidden||!title)return;
+ try{
+  let sources=[];
+  if(series){
+   const data=await api({category:st.selected.category||'series',episodes:title,tmdbId:st.selected.tmdbId||''});
+   const ep=(data.episodes||[]).find(x=>x.season===st.currentEpisode.season&&x.episode===st.currentEpisode.episode);
+   if(ep){st.currentEpisode=ep;sources=[...(ep.sources?.[st.playLanguage||'dub']||[]),...(ep.sources?.[st.playLanguage==='leg'?'dub':'leg']||[])];}
+  }else{
+   const data=await fetch('/api/vod-extra?'+new URLSearchParams({kind:'movie',title,id:st.selected.tmdbId||''}),{cache:'no-store'}).then(r=>r.json());
+   sources=[...(data.sources?.dub||[]),...(data.sources?.leg||[])];
+  }
+  if(vodUnavailable||$('#cinema').hidden||st.selected?.title!==title)return;
+  sources=[...new Set(sources.filter(u=>isVodUrl(u)||/^https?:\/\//.test(u)))];
+  if(!sources.length)return;
+  st.sources=sources;vodInterrupted=false;
+  $('#sourceSelect').innerHTML=sources.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  hideMovieVodOutage();health=new Set();healthIds=[];
+  playSource(0,true,0);
+ }catch(e){console.warn('[VOD] Reconexão aguardando próxima verificação:',e.message);}
+}
+async function refreshVodGeneration(){
+ if(vodGenerationBusy)return;
+ vodGenerationBusy=true;
+ try{
+  const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store'});
+  if(!r.ok)throw Error('Status VOD indisponível');
+  const d=await r.json();
+  if(d.valid!==true){
+   if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
+   return;
+  }
+  const wasUnavailable=vodUnavailable===true,previous=vodGeneration;
+  vodUnavailable=false;vodGeneration=d.version||null;
+  if(wasUnavailable){
+   metadataIndex=null;window.nacaumInvalidateCatalog?.();
+   if(!$('#movieModal').hidden&&$('#cinema').hidden&&st.selected){void openItem(st.selected);}
+
+   window.dispatchEvent(new CustomEvent('nacaum-vod-status',{detail:{valid:true}}));
+   await recoverMovieVod();
+   if(st.category!=='home'&&$('#cinema').hidden)void loadCategory(st.category,st.letter);
+   else if(st.category==='home')window.nacaumRenderDiscover?.('home');
+   return;
+  }
+  if(!previous||previous===vodGeneration||$('#cinema').hidden||!isVodUrl(st.sources[sourceIndex]))return;
+  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
+  vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
+ }catch(e){
+  if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
+ }finally{vodGenerationBusy=false;}
+}
+void refreshVodGeneration();
+setInterval(refreshVodGeneration,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVodGeneration()});

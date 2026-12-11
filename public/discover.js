@@ -4,6 +4,7 @@ const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const img=p=>p&&p.startsWith('/')?'https://image.tmdb.org/t/p/w342'+p:'';
 let catalogPromise, highlightsPromise;
 const catalog=()=>catalogPromise??=window.nacaumCatalog();
+window.addEventListener('nacaum-catalog-invalidated',()=>{catalogPromise=null;void renderDiscover(discoverView);});
 const highlights=()=>highlightsPromise??=fetch('/highlights.json').then(r=>r.json());
 function destination(item){let type=item.category|| (item.type==='movie'?'movie':item.type==='tv'?'series':item.type);let letter=/^[A-Z]$/.test(item.letter)?item.letter:'#';return `/movies.html?category=${encodeURIComponent(type)}&letter=${letter}&title=${encodeURIComponent(item.title)}`}
 function shelfCard(i){const title=safe(i.title),year=safe(i.year||'');return `<a class="discover-card nacaum-hover-card" ${!img(i.poster_path)?`data-poster-title="${title}" data-poster-id="${safe(i.tmdbId||'')}" data-poster-kind="${i.type==='movie'?'movie':'tv'}" data-poster-year="${year}"`:''} href="${destination(i)}" data-tmdb-id="${safe(i.tmdbId||'')}" data-movie-title="${title}" data-movie-type="${safe(i.type)}" title="${title}"><span class="discover-cover">${img(i.poster_path)?`<img loading="lazy" decoding="async" src="${img(i.poster_path)}" alt="">`:''}<span class="hover-play">▶</span></span><strong>${title}</strong><small>${year}</small></a>`} 

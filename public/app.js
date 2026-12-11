@@ -36,6 +36,7 @@ async function loadChannels() {
     const response = await fetch("/channels.json", {cache:"no-store"});
     if (!response.ok) throw new Error("Falha ao carregar canais");
     state.channels = await response.json();
+    baseChannelIds = new Set(state.channels.map(c=>c.id));
     fetch('/api/guide').then(r=>r.ok?r.json():{}).then(g=>{state.guide=g;renderChannels();if(state.selected){const c=state.channels.find(x=>x.id===state.selected);if(c)updateProgramGuide(c)}document.dispatchEvent(new Event('nacaum-guide-updated'))}).catch(()=>{});
     $("#channelCount").textContent = `${state.channels.length} canal(is)`;
     renderFilters();
@@ -47,6 +48,7 @@ async function loadChannels() {
       const initial = state.channels.find(c => c.id === last) || state.channels[0];
       if (initial) selectChannel(initial.id);
     }
+    void refreshLiveCredentials();
     loadAdditionalChannels();
   } catch (error) {
     $("#channelList").innerHTML = `<div class="empty">${escapeHtml(error.message)}.</div>`;
@@ -126,6 +128,7 @@ $("#channelList").addEventListener('click', e => {
 const priorityPending = new Map(), priorityDone = new Map();
 let additionalComplete = false;
 function appendLiveSources(channel, sources) {
+  if(liveVodValid===false)return;
   const seen = new Set(channel.sources.map(s=>vouverStreamId(s)||s.url));
   for(const source of sources){
     const id=vouverStreamId(source), key=id||source.url;
@@ -135,12 +138,13 @@ function appendLiveSources(channel, sources) {
   }
 }
 function prioritizeChannel(channel){
+  if(liveVodValid===false)return;
   if(additionalComplete||priorityPending.has(channel.id)||Date.now()-(priorityDone.get(channel.id)||0)<60000)return;
   const task=(async()=>{
     try{
       const r=await fetch('/api/channel-sources?id='+encodeURIComponent(channel.id),{cache:'no-store'});
       if(!r.ok)return;
-      const data=await r.json();if(!Array.isArray(data.sources))return;
+      const data=await r.json();if(liveVodValid===false||!Array.isArray(data.sources))return;
       appendLiveSources(channel,data.sources);priorityDone.set(channel.id,Date.now());
       if(state.selected===channel.id)renderSourceButtons(channel);
     }catch(e){console.warn('[fontes prioritárias]',e.message)}
@@ -151,8 +155,10 @@ async function loadAdditionalChannels(){
   try {
     const r=await fetch('/api/channels',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
     const all=await r.json();if(!Array.isArray(all))throw Error('Catálogo inválido');
+    if(liveVodValid===false)return;
     const existing=new Map(state.channels.map(c=>[c.id,c]));
     for(let i=0;i<all.length;i+=40){
+      if(liveVodValid===false)return;
       for(const c of all.slice(i,i+40)){
         const old=existing.get(c.id);
         if(old){appendLiveSources(old,c.sources||[]);if(state.selected===old.id)renderSourceButtons(old);}
@@ -164,7 +170,14 @@ async function loadAdditionalChannels(){
     $("#channelCount").textContent=`${state.channels.length} canal(is)`;
     renderFilters();renderChannels();
     if(liveLatestSources)applyLiveRenewal(liveLatestSources);
-    const current=existing.get(state.selected);if(current)renderSourceButtons(current);
+    const current=state.channels.find(c=>c.id===state.selected);
+    if(current)renderSourceButtons(current);
+    if(outageChannelId&&current&&current.id===outageChannelId){
+      outageChannelId=null;
+      state.retrying=false;
+      state.sourceIndex=0;
+      playCurrentSource(current);
+    }
     void refreshLiveCredentials();
   }catch(e){console.warn('[catálogo adicional]',e.message);}
 }
@@ -172,6 +185,7 @@ async function loadAdditionalChannels(){
 function selectChannel(id) {
   const channel = state.channels.find((c) => c.id === id);
   if (!channel) return;
+  if(outageChannelId&&outageChannelId!==id){outageChannelId=null;document.getElementById('liveVodOutage')?.remove();}
   state.selected = id;
   prioritizeChannel(channel);
   showSportsChannelNotice(channel);
@@ -249,7 +263,11 @@ function playCurrentSource(channel) {
   video.pause();
   video.removeAttribute("src");
   video.load();
+  document.getElementById('liveVodOutage')?.remove();
 
+  if(liveVodValid===false&&sources[state.sourceIndex]?.name==='VouVer'){
+    showLiveVodOutage();return;
+  }
   if (!sources.length) {
     placeholder.style.display = "flex";
     message.textContent = "Este canal não possui fontes cadastradas.";
@@ -261,6 +279,7 @@ function playCurrentSource(channel) {
   const proxiedUrl = isCrmLive(source) ? `/api/proxy2?${new URLSearchParams({url: source.url})}` : buildStreamUrl(source);
 
   placeholder.style.display = "none";
+  document.getElementById("liveVodOutage")?.remove();
   document.getElementById("externalFallback")?.remove();
   message.textContent = `Conectando ao ${label} (${state.sourceIndex + 1}/${sources.length})…`;
 
@@ -550,13 +569,76 @@ function showSportsChannelNotice(channel) {
   sportsNoticeTimer = setTimeout(() => box.remove(), 11000);
 }
 
-// Renovação de credenciais: substitui fontes antigas, sem acumular URLs expiradas.
-let liveRefreshBusy=false, liveLatestSources=null;
-function vouverStreamId(s){if(s?.name!=='VouVer'||!isCrmLive(s))return null;return new URL(s.url).pathname.match(/\/(\d+)\.m3u8$/)?.[1]||null}
+// Estado do VOD atualizado a cada minuto, sem deixar fontes antigas ativas.
+let liveRefreshBusy=false,liveLatestSources=null,liveVodValid=null;
+let baseChannelIds=new Set(),outageChannelId=null;
+const isVouVer=s=>s?.name==='VouVer';
+function vouverStreamId(s){if(!isVouVer(s)||!isCrmLive(s))return null;return new URL(s.url).pathname.match(/\/(\d+)\.m3u8$/)?.[1]||null}
+function liveOutageNotice(text){
+ let el=document.getElementById('liveVodNotice');
+ if(!el){el=document.createElement('div');el.id='liveVodNotice';el.setAttribute('role','status');document.querySelector('.player-panel')?.append(el)}
+ el.textContent=text;
+ clearTimeout(liveOutageNotice.timer);
+ liveOutageNotice.timer=setTimeout(()=>el.remove(),11000);
+}
+function showLiveVodOutage(){
+ clearTimers();stopCrmPlayer();
+ if(state.hls){state.hls.destroy();state.hls=null;}
+ const video=$('#video');video.pause();video.removeAttribute('src');video.load();
+ $('#playerPlaceholder').style.display='none';
+ document.getElementById('externalFallback')?.remove();
+ document.getElementById('liveVodOutage')?.remove();
+ const el=document.createElement('div');el.id='liveVodOutage';el.className='nacaum-vod-outage';el.setAttribute('role','status');
+ el.innerHTML='<span class="nacaum-vod-outage-icon">⚠</span><strong>Transmissão temporariamente indisponível</strong><p>O Naçaum TV está passando por instabilidades neste canal.</p><small>Aguardando o restabelecimento do servidor…</small>';
+ document.querySelector('.video-wrap').append(el);
+ $('#playerMessage').textContent='Servidor VOD indisponível. Verificação automática a cada 60 segundos.';
+ $('#sourceSelectorBar').style.display='none';
+}
+function revokeLiveVod(){
+ const selected=state.channels.find(c=>c.id===state.selected);
+ const active=selected?.sources?.[state.sourceIndex];
+ const affected=!!active&&isVouVer(active);
+ let fallback=null;
+ if(affected)fallback=selected.sources.find(s=>!isVouVer(s))||null;
+ for(const c of state.channels)c.sources=(c.sources||[]).filter(s=>!isVouVer(s));
+ state.channels=state.channels.filter(c=>baseChannelIds.has(c.id)||c.sources.length>0);
+ additionalComplete=false;priorityDone.clear();priorityPending.clear();
+ const current=state.channels.find(c=>c.id===state.selected);
+ if(affected){
+  if(fallback&&current){state.sourceIndex=current.sources.indexOf(fallback);state.retrying=false;renderSourceButtons(current);playCurrentSource(current);liveOutageNotice('Instabilidade no servidor VOD. Alternamos automaticamente para outro servidor.');}
+  else{outageChannelId=state.selected;showLiveVodOutage();}
+ }else if(selected&&!current){outageChannelId=state.selected;showLiveVodOutage();}
+ else if(current){const chosen=active&&current.sources.indexOf(active);if(chosen>=0)state.sourceIndex=chosen;renderSourceButtons(current);}
+ $('#channelCount').textContent=`${state.channels.length} canal(is)`;
+ renderFilters();renderChannels();
+}
 function applyLiveRenewal(map){
- const current=state.channels.find(c=>c.id===state.selected), active=current?.sources[state.sourceIndex];let restart=false;
+ if(liveVodValid===false)return;
+ const current=state.channels.find(c=>c.id===state.selected),active=current?.sources[state.sourceIndex];let restart=false;
  for(const c of state.channels)for(const s of c.sources||[]){const id=vouverStreamId(s),next=id&&map[id];if(next&&next!==s.url){if(s===active)restart=true;s.url=next}}
  if(restart&&current){state.retrying=false;renderSourceButtons(current);playCurrentSource(current)}
 }
-async function refreshLiveCredentials(){if(liveRefreshBusy)return;liveRefreshBusy=true;try{const r=await fetch('/api/stream-generation?kind=live',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d.sources){liveLatestSources=d.sources;applyLiveRenewal(d.sources)}}catch{}finally{liveRefreshBusy=false}}
-setInterval(refreshLiveCredentials,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});
+async function refreshLiveCredentials(){
+ if(liveRefreshBusy)return;
+ liveRefreshBusy=true;
+ try{
+  const r=await fetch('/api/stream-generation?kind=live',{cache:'no-store'});
+  if(!r.ok)throw Error('Status indisponível');
+  const d=await r.json();
+  if(d.valid!==true){
+   if(liveVodValid!==false){liveVodValid=false;liveLatestSources=null;revokeLiveVod();}
+   return;
+  }
+  const previous=liveVodValid;
+  liveVodValid=true;liveLatestSources=d.sources||{};
+  if(previous===false){
+   liveOutageNotice('Servidor VOD restabelecido. Atualizando os canais disponíveis.');
+   await loadAdditionalChannels();
+  }
+  applyLiveRenewal(liveLatestSources);
+ }catch(e){
+  if(liveVodValid!==false){liveVodValid=false;liveLatestSources=null;revokeLiveVod();}
+ }finally{liveRefreshBusy=false;}
+}
+setInterval(refreshLiveCredentials,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});

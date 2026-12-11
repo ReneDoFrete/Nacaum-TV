@@ -1,4 +1,4 @@
-import { vodFetch } from './vod-extra.js';
+import { vodFetch, vodAvailable } from './vod-extra.js';
 import { onRequest as proxy } from './proxy2.js';
 export async function onRequest(context) {
   const {env,request}=context;
@@ -6,6 +6,7 @@ export async function onRequest(context) {
   const id=new URL(request.url).searchParams.get('id');
   if (!/^[a-f0-9]{32}$/.test(id||'')) return new Response('ID inválido',{status:400});
   try {
+    if(!await vodAvailable(env))return new Response('Naçaum TV: servidor VOD temporariamente indisponível',{status:503,headers:{'Cache-Control':'no-store'}});
     const r=await vodFetch(env,'/resolve',new URLSearchParams({id}).toString());
     if (!r?.ok) return new Response('Fonte indisponível',{status:r?.status===404?404:503});
     const {url}=await r.json();

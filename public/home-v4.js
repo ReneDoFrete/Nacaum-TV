@@ -6,6 +6,7 @@ const cover=p=>p?.startsWith('/')?'https://image.tmdb.org/t/p/w342'+p:'';
 const path=i=>`/movies.html?category=${encodeURIComponent(i.type==='movie'?'movie':i.type)}&letter=${encodeURIComponent(i.letter||i.title?.[0]||'A')}&title=${encodeURIComponent(i.title)}`;
 const openHere=async item=>{if(typeof window.nacaumOpenCatalogItem==='function')await window.nacaumOpenCatalogItem(item);else location.href=path(item)};
 let currentToken=0,hoverTimer=0,metaIndex=null;
+window.addEventListener('nacaum-catalog-invalidated',()=>{metaIndex=null;void init();});
 const detailCache=new Map();
 function setHero(item){if(!item)return;hero._currentItem=item;const token=++currentToken;const title=esc(item.title),year=esc(item.year||''),type=item.type==='movie'?'Filme':'Série';window.nacaumSetVodBackdrop?.(cover(item.poster_path).replace("/w342/","/w1280/"));
 hero.querySelector('.home-hero-content').innerHTML=`<div class="hero-tags"><span>${type}</span>${year?`<span>${year}</span>`:''}</div><h1>${title}</h1><p class="hero-summary">Passe o mouse sobre um título para ver os detalhes.</p><a class="hero-link" href="${path(item)}" data-hero-title="${esc(item.title)}" data-hero-type="${esc(item.type)}">Ver título ›</a>`;
