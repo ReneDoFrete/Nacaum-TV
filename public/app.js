@@ -303,11 +303,13 @@ function playCurrentSource(channel) {
 
   state.activeLiveSource=null;
   if(liveVodValid===false&&isVouVer(sources[state.sourceIndex])){
-    showLiveVodOutage();return;
+    const independent=sources.findIndex(s=>!isVouVer(s));
+    if(independent>=0){state.sourceIndex=independent;renderSourceButtons(channel);}
+    else{outageChannelId=channel.id;showLiveVodOutage();return;}
   }
   if (!sources.length) {
-    if(liveVodValid===false)showLiveVodOutage();
-    else{placeholder.style.display='flex';message.textContent='Este canal não possui fontes cadastradas.';}
+    if(outageChannelId===channel.id&&liveVodValid===false)showLiveVodOutage();
+    else{placeholder.style.display='flex';message.textContent='Este canal não possui fontes cadastradas.';renderSourceButtons(channel);}
     return;
   }
 
@@ -344,8 +346,14 @@ function playCurrentSource(channel) {
     } else {
       state.liveExhausted=true;
       state.retrying = false;
-      if(liveVodValid===false){outageChannelId=channel.id;showLiveVodOutage();}
-      else{placeholder.style.display='flex';message.textContent=`Todas as fontes falharam (${reason}). Selecione outro servidor manualmente abaixo.`;showExternalFallback(channel,reason);}
+      // Uma falha normal de HLS/JW não é uma revogação do VOD.
+      // A mensagem especial pertence ao fluxo de invalidação (revokeLiveVod).
+      outageChannelId=null;
+      stopLivePlayback();
+      renderSourceButtons(latest);
+      placeholder.style.display='flex';
+      message.textContent=`Todas as fontes falharam (${reason}). Selecione outro servidor manualmente abaixo.`;
+      showExternalFallback(latest,reason);
     }
   };
 
