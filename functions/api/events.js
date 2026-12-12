@@ -432,7 +432,9 @@ function liveEntries(data) {
 }
 async function monitor(events) {
   const now=Date.now();
-  const active=events.filter(e=>e.status!=='finished'&&Number.isFinite(Date.parse(e.utcTime))&&Date.parse(e.utcTime)<=now+60000);
+  // Só começa a monitorar quando o horário programado da partida é atingido.
+  // Depois disso, continua consultando até o evento ser marcado como finished.
+  const active=events.filter(e=>e.status!=='finished'&&Number.isFinite(Date.parse(e.utcTime))&&Date.parse(e.utcTime)<=now);
   if(!active.length)return events;
   let entries=[];
   try {const data=await futbolJson(`https://www.futbol24.com/api/in_play?_=${now}`);entries=liveEntries(data);}
@@ -442,10 +444,13 @@ async function monitor(events) {
     const matches=entries.map(([slug,m])=>({slug,m,quality:matchQuality(m,e,slug)})).filter(x=>x.quality>=.72).sort((a,b)=>b.quality-a.quality);
     const live=matches[0];
     if(live){const m={...live.m,slug:live.slug||live.m.slug};applyMatch(e,m,live.m);if(isLive(live.m)||isEnded(live.m))continue;}
-    if(now-Date.parse(e.utcTime)<=18*3600000 && now-(e._lastSearchAt||0)>=3*60000)unresolved.push(e);
+    // Todos os jogos já iniciados e ainda não encerrados entram na fila.
+    // Não há limite de quantidade de partidas; os workers apenas controlam
+    // quantas buscas externas acontecem simultaneamente.
+    if(now-(e._lastSearchAt||0)>=3*60000)unresolved.push(e);
   }
   unresolved.sort((a,b)=>(a._lastSearchAt||0)-(b._lastSearchAt||0));
-  unresolved.splice(4);
+  // Processa a fila inteira, sem descartar jogos por limite de quantidade.
   const workers=Array.from({length:Math.min(4,unresolved.length)},async()=>{
     while(unresolved.length){
       const e=unresolved.shift();
