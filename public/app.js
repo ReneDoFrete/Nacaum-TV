@@ -102,10 +102,15 @@ function matchesChannel(c) {
   const term = $("#channelSearch").value.trim().toLocaleLowerCase("pt-BR");
   return (state.category === "Todos" || (state.category === "Favoritos" && state.favorites.has(c.id)) || (c.category || "Outros") === state.category) && `${c.name} ${c.category || ""}`.toLocaleLowerCase("pt-BR").includes(term);
 }
+function programProgress(p, now=Date.now()) {
+  if (!p || !Number.isFinite(Number(p.start)) || !Number.isFinite(Number(p.end)) || p.end<=p.start || now<p.start || now>=p.end) return null;
+  return Math.max(0,Math.min(100,(now-p.start)/(p.end-p.start)*100));
+}
 function channelMarkup(c) {
+  const program=currentProgram(c), progress=programProgress(program);
   return `<div class="channel-item ${state.selected === c.id ? "selected" : ""}" data-id="${escapeHtml(c.id)}" style="content-visibility:auto;contain-intrinsic-size:auto 64px">
     <div class="channel-logo">${c.logo ? `<img src="${escapeHtml(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "NTV"}</div>
-    <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(currentProgram(c)?.title || c.category || "Outros")}</small></div>
+    <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(program?.title || c.category || "Outros")}</small><span class="channel-program-progress" ${progress===null?'hidden':''} role="progressbar" aria-label="Progresso do programa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress??0)}"><span style="width:${progress??0}%"></span></span></div>
     <button class="fav ${state.favorites.has(c.id) ? "on" : ""}" data-fav="${escapeHtml(c.id)}" aria-label="Favoritar">${state.favorites.has(c.id) ? "♥" : "♡"}</button></div>`;
 }
 async function renderChannels() {
