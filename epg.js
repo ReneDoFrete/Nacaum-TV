@@ -39,11 +39,11 @@ function parseGuia(html){
  return unique.filter(p=>p.end>Date.now()-3600000&&p.start<Date.now()+36*3600000);
 }
 function spDate(y,m,d,h,min){return Date.UTC(y,m-1,d,h+3,min)}
-function parseMeu(html){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);let [y,m,d]=today;const list=[];
+function parseMeu(html){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));const today=[+parts.year,+parts.month,+parts.day];let [y,m,d]=today;const list=[];
  for(const part of html.split(/<li\b/i).slice(1)){if(part.includes('subheader')){const match=/\b(\d{1,2})\s*\/\s*(\d{1,2})\b/.exec(part.slice(0,450));if(match){d=+match[1];m=+match[2];y=today[0]+(m<today[1]?1:0)}continue}
  const tm=/lileft time['"][^>]*>\s*(\d{1,2}):(\d{2})/i.exec(part);const title=/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(part)?.[1];if(!tm||!title)continue;list.push({title:decode(title),start:spDate(y,m,d,+tm[1],+tm[2]),description:'',end:0})}
  list.sort((a,b)=>a.start-b.start);list.forEach((p,i)=>p.end=list[i+1]?.start||p.start+3600000);return list.filter(p=>p.end>Date.now()-3600000&&p.start<Date.now()+36*3600000)}
-async function getText(url,timeout=7500){const c=new AbortController();const timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,headers:{'User-Agent':'Mozilla/5.0 (compatible; NacaumTV-EPG/1.0)'}});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timer)}}
+async function getText(url,timeout=7500){const c=new AbortController();const timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,headers:{'User-Agent':'Mozilla/5.0 (compatible; NacaumTV-EPG/1.0)'}});if(!r.ok)throw Error('HTTP '+r.status);const buf=await r.arrayBuffer();const bytes=new Uint8Array(buf);if(bytes[0]===31&&bytes[1]===139)return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return new TextDecoder().decode(buf)}finally{clearTimeout(timer)}}
 async function limited(items,limit,fn){let cursor=0;const results=[];await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(cursor<items.length){const i=cursor++;try{results[i]=await fn(items[i])}catch{results[i]=null}}}));return results}
 function parseXml(xml){const now=Date.now(),map=new Map();const channelNames=new Map();
  for(const m of xml.matchAll(/<channel\b([^>]*)>([\s\S]*?)<\/channel>/gi)){
@@ -70,23 +70,33 @@ async function tables(){
  tableCache=t;tableAt=Date.now();return t;
 }
 async function central(){if(centralCache&&Date.now()-centralAt<30*60000)return centralCache;try{const d=JSON.parse(await getText('https://canais-saimo.pages.dev/epg.json',11000));if(!d?.g||!d?.m)throw Error('central inválida');centralCache=d;centralAt=Date.now();return d;}catch(e){console.warn('[EPG] epg.json indisponível',String(e));return centralCache;}}
-function centralRows(items){return (items||[]).map(([start,end,title,description])=>({title,start:Number(start)*1000,end:Number(end)*1000,description:description||''})).filter(p=>p.title&&p.end>Date.now()-3600000&&p.start<Date.now()+36*3600000)}
+function centralRows(items){return (Array.isArray(items)?items:[]).filter(x=>Array.isArray(x)&&x.length>=3).map(([start,end,title,description])=>({title,start:Number(start)*1000,end:Number(end)*1000,description:description||''})).filter(p=>p.title&&!/^(no data|sem informação)$/i.test(p.title.trim())&&Number.isFinite(p.start)&&Number.isFinite(p.end)&&p.end>p.start&&p.end>Date.now()-3600000&&p.start<Date.now()+36*3600000).sort((a,b)=>a.start-b.start)}
 function cleanName(name){return String(name||'').replace(/\s*\((?:s\d+|ot|rk|b\d+|alt)\)\s*$/i,'').replace(/\b(?:hd|fhd|sd|uhd|4k)\b/gi,'').trim()}
 function candidates(name){const n=norm(cleanName(name));const a=[n];const v=n.replace(/(?:sp|rj|mg|go|am|ce|df|es|pb|pe|rs|ba|pr|rn|pa|pi|se)$/,'');if(v&&v!==n)a.push(v);return a;}
 async function build(channels){
- const t=await tables(), pre=await central(),byId={};const groups=new Map(),meuGroups=new Map();
+ const [t,pre]=await Promise.all([tables(),central()]),byId={};const groups=new Map(),meuGroups=new Map();
  for(const c of channels){const keys=candidates(c.name);const slug=keys.map(k=>t.guiadetv[k]).find(Boolean);const code=keys.map(k=>t.meuguia[k]).find(Boolean);
  if(slug){if(!groups.has(slug))groups.set(slug,[]);groups.get(slug).push(c)}
  if(code){if(!meuGroups.has(code))meuGroups.set(code,[]);meuGroups.get(code).push(c)}
  }
- await limited([...groups],6,async([s,cs])=>{let schedule=centralRows(pre?.g?.[s]);if(!schedule.length){try{schedule=parseGuia(await getText(/^https?:/.test(s)?s:`https://www.guiadetv.com/canal/${s}`,8500))}catch{}}
+ await limited([...groups],6,async([s,cs])=>{let schedule=centralRows(pre?.g?.[s]);
  if(schedule.length)for(const c of cs)byId[c.id]={schedule,source:'guiadetv'};
  });
- await limited([...meuGroups],4,async([code,cs])=>{const missing=cs.filter(c=>!byId[c.id]);if(!missing.length)return;let schedule=centralRows(pre?.m?.[code]);if(!schedule.length){try{schedule=parseMeu(await getText(`https://meuguia.tv/programacao/canal/${code}`,8000))}catch{}}
+ await limited([...meuGroups],4,async([code,cs])=>{const missing=cs.filter(c=>!byId[c.id]);if(!missing.length)return;let schedule=centralRows(pre?.m?.[code]);
  if(schedule.length)for(const c of missing)byId[c.id]={schedule,source:'meuguia'};
  });
+ // A grade central é prioritária. Não faça uma requisição por canal: uma
+ // única Function Pages tem limite de subrequisições e milhares de canais.
  const missing=channels.filter(c=>!byId[c.id]);
- if(missing.length){for(const url of t.feeds){if(!missing.some(c=>!byId[c.id]))break;try{const map=parseXml(await getText(url,20000));for(const c of missing){if(byId[c.id])continue;const keys=candidates(c.name);const alias=keys.map(k=>t.alias[k]).find(Boolean);const match=[alias,...keys].filter(Boolean).find(k=>map.has(k));if(match){const schedule=map.get(match).sort((a,b)=>a.start-b.start);if(schedule.length)byId[c.id]={schedule,source:url.includes('EPG-Scrapper-BR')?'epg-scrapper-br':'xmltv'};}}}catch(e){console.warn('[EPG] feed',url,String(e))}}}
+ const feeds=[...new Set([...t.feeds.filter(u=>!XMLTV_SOURCES.includes(u)),...XMLTV_SOURCES])].filter(u=>/^https:\/\//i.test(u)).slice(0,3);
+ if(missing.length){await Promise.all(feeds.map(async url=>{try{const map=parseXml(await getText(url,8000));for(const c of missing){if(byId[c.id])continue;const keys=candidates(c.name);const alias=keys.map(k=>t.alias[k]).find(Boolean);const match=[alias,...keys].filter(Boolean).find(k=>map.has(k));if(match){const schedule=map.get(match).sort((a,b)=>a.start-b.start);if(schedule.length)byId[c.id]={schedule,source:'xmltv'};}}}catch(e){console.warn('[EPG] feed',url,String(e))}}));}
+ // Se a central estiver fora, limite a consulta direta aos canais principais.
+ const priority=['globorj','globosp','sportv','sportv2','sportv3','record','sbt','band','espn','espn2','globonews','hbo'];
+ const fallback=missing.filter(c=>!byId[c.id]&&priority.includes(norm(c.name))).slice(0,12);
+ await limited(fallback,6,async c=>{const keys=candidates(c.name),slug=keys.map(k=>t.guiadetv[k]).find(Boolean),code=keys.map(k=>t.meuguia[k]).find(Boolean);let schedule=[];if(slug){try{schedule=parseGuia(await getText(/^https?:/.test(slug)?slug:`https://www.guiadetv.com/canal/${slug}`,5000))}catch{}}if(!schedule.length&&code){try{schedule=parseMeu(await getText(/^https?:/.test(code)?code:`https://meuguia.tv/programacao/canal/${code}`,5000))}catch{}}if(schedule.length)byId[c.id]={schedule,source:'direct'};});
+ // Permite casar o guia com IDs dinâmicos do catálogo VOD pelo nome.
+ for(const [key,slug] of Object.entries(t.guiadetv)){const schedule=centralRows(pre?.g?.[slug]);if(schedule.length)byId['name:'+key]={schedule,source:'guiadetv'};}
+ for(const [key,code] of Object.entries(t.meuguia)){if(byId['name:'+key])continue;const schedule=centralRows(pre?.m?.[code]);if(schedule.length)byId['name:'+key]={schedule,source:'meuguia'};}
  const now=Date.now();for(const entry of Object.values(byId)){entry.schedule=entry.schedule.filter(p=>p.end>now-3600000).slice(0,60);const current=entry.schedule.find(p=>p.start<=now&&p.end>now);entry.title=current?.title||'';entry.description=current?.description||'';entry.start=current?.start||0;entry.end=current?.end||0}
  console.log('[EPG] canais cobertos',Object.keys(byId).length,'de',channels.length);return byId;
 }

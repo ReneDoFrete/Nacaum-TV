@@ -440,7 +440,7 @@
     const guideData = getGuide();
 
     const rows = channels.map((channel, index) => {
-      const guide = guideData[channel.id] || {};
+      const guide = (typeof programGuideFor==='function'?programGuideFor(channel):guideData[channel.id]) || {};
 
       const programs =
         Array.isArray(guide.schedule) &&
@@ -597,7 +597,7 @@
 
     if (!channel) return;
 
-    const guide = getGuide()[channel.id];
+    const guide = typeof currentProgram==='function'?currentProgram(channel):getGuide()[channel.id];
 
     $('playingCategory').textContent =
       guide?.title || 'Programação indisponível';

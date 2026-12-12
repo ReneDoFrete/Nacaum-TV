@@ -9,7 +9,7 @@ export async function onRequestGet({ request, env }) {
     if (!channelsResponse.ok) throw new Error(`Catálogo HTTP ${channelsResponse.status}`);
     const channels = await channelsResponse.json();
     if (!Array.isArray(channels)) throw new Error('Catálogo de canais inválido');
-    const guide = await getGuide(await loadCatalog(channels));
+    const guide = await getGuide(await loadCatalog(channels, env));
     return Response.json(guide, { headers: { 'Cache-Control': 'public, max-age=300' } });
   } catch (error) {
     console.error('[API GUIDE]', error);

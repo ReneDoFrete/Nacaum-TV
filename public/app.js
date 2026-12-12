@@ -37,7 +37,7 @@ async function loadChannels() {
     if (!response.ok) throw new Error("Falha ao carregar canais");
     state.channels = (await response.json()).filter(c=>!hiddenLiveChannel(c));
     baseChannelIds = new Set(state.channels.map(c=>c.id));
-    fetch('/api/guide').then(r=>r.ok?r.json():{}).then(g=>{state.guide=g;renderChannels();if(state.selected){const c=state.channels.find(x=>x.id===state.selected);if(c)updateProgramGuide(c)}document.dispatchEvent(new Event('nacaum-guide-updated'))}).catch(()=>{});
+    void refreshProgramGuide();
     $("#channelCount").textContent = `${state.channels.length} canal(is)`;
     renderFilters();
     renderChannels();
@@ -105,7 +105,7 @@ function matchesChannel(c) {
 function channelMarkup(c) {
   return `<div class="channel-item ${state.selected === c.id ? "selected" : ""}" data-id="${escapeHtml(c.id)}" style="content-visibility:auto;contain-intrinsic-size:auto 64px">
     <div class="channel-logo">${c.logo ? `<img src="${escapeHtml(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "NTV"}</div>
-    <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(state.guide[c.id]?.title || c.category || "Outros")}</small></div>
+    <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(currentProgram(c)?.title || c.category || "Outros")}</small></div>
     <button class="fav ${state.favorites.has(c.id) ? "on" : ""}" data-fav="${escapeHtml(c.id)}" aria-label="Favoritar">${state.favorites.has(c.id) ? "♥" : "♡"}</button></div>`;
 }
 async function renderChannels() {
@@ -203,7 +203,7 @@ async function loadAdditionalChannels({noVod=false}={}){
   $('#channelCount').textContent=`${state.channels.length} canal(is)`;
   renderFilters();renderChannels();
   if(liveLatestSources)applyLiveRenewal(liveLatestSources);
-  if(current)renderSourceButtons(current);
+  if(current){renderSourceButtons(current);updateProgramGuide(current);const label=document.getElementById('playingCategory');if(label)label.textContent=currentProgram(current)?.title||'Programação indisponível';}
   // Em falha não aguarde um clique no player: volte à primeira fonte e rode a lista.
   if(current&&current.sources.length&&(outageChannelId===current.id||state.liveExhausted||(previousSource&&!current.sources.some(s=>sameLiveSource(s,previousSource))))){
    outageChannelId=null;state.liveExhausted=false;state.sourceIndex=0;state.retrying=false;
@@ -227,7 +227,7 @@ function selectChannel(id) {
   $("#channelList").querySelectorAll(".channel-item.selected").forEach(el=>el.classList.remove("selected"));
   $("#channelList").querySelectorAll(".channel-item").forEach(el=>{if(el.dataset.id===id)el.classList.add("selected")});
   $("#playingName").textContent = channel.name;
-  $("#playingCategory").textContent = state.guide[channel.id]?.title || "Programação indisponível";
+  $("#playingCategory").textContent = currentProgram(channel)?.title || "Programação indisponível";
   renderSourceButtons(channel);
   updateProgramGuide(channel);
   playCurrentSource(channel);
@@ -558,7 +558,7 @@ function showExternalFallback(channel, reason) {
 
 function updateProgramGuide(channel){
  const root=document.getElementById('programGuide');if(!root)return;
- const data=state.guide[channel.id];
+ const data=programGuideFor(channel);
  if(!data){root.textContent='Programação não disponível para este canal.';return}
  root.replaceChildren();
  const now=Date.now();
@@ -572,24 +572,30 @@ function updateProgramGuide(channel){
   row.append(time,label);root.append(row);
  }
  if(!relevant.length)root.textContent='Sem próximos programas disponíveis.';
- if(data.description){const p=document.createElement('p');p.textContent=data.description;root.append(p)}
+ const description=currentProgram(channel)?.description;if(description){const p=document.createElement('p');p.textContent=description;root.append(p)}
 }
 
-// Mantém o programa "Agora" sincronizado enquanto o visitante assiste.
-setInterval(()=>{
- const channel=state.channels.find(c=>c.id===state.selected);
- if(!channel)return;
- const entry=state.guide[channel.id];
- if(entry?.schedule?.length){
-  const now=Date.now(),current=entry.schedule.find(p=>p.start<=now&&p.end>now);
-  const label=current?.title||'Programação indisponível';
-  const playing=document.getElementById('playingCategory');if(playing)playing.textContent=label;
-  updateProgramGuide(channel);
- }
-},60000);
-setInterval(async()=>{
- try{const r=await fetch('/api/guide',{cache:'no-store'});if(!r.ok)return;const guide=await r.json();if(!guide||guide.error)return;state.guide=guide;renderChannels();const c=state.channels.find(x=>x.id===state.selected);if(c)updateProgramGuide(c);document.dispatchEvent(new Event('nacaum-guide-updated'))}catch{}
-},5*60000);
+// A programação é independente da validade das credenciais e do índice dos canais.
+function programGuideFor(channel){
+ if(!channel)return undefined;
+ const key=String(channel.name||'').replace(/\s*\((?:s\d+|ot|rk|b\d+|alt)\)\s*$/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(hd|sd|fhd|uhd|4k|br|tv|channel)\b/g,'').replace(/[^a-z0-9]/g,'');
+ return state.guide[channel.id]||state.guide['name:'+key];
+}
+function currentProgram(channel){const data=programGuideFor(channel),now=Date.now();return data?.schedule?.find(p=>p.start<=now&&p.end>now)||(data?.start<=now&&data?.end>now?data:undefined);}
+function updateGuideUI(){
+ renderChannels();
+ const c=state.channels.find(x=>x.id===state.selected);
+ if(c){const label=document.getElementById('playingCategory');if(label)label.textContent=currentProgram(c)?.title||'Programação indisponível';updateProgramGuide(c);}
+ document.dispatchEvent(new Event('nacaum-guide-updated'));
+}
+let guideRequest=null;
+async function refreshProgramGuide(){
+ if(guideRequest)return guideRequest;
+ guideRequest=(async()=>{try{const r=await fetch('/api/guide',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const g=await r.json();if(!g||g.error||!Object.keys(g).length)return;state.guide=g;updateGuideUI();}catch(e){console.warn('[EPG]',e.message)}})();
+ try{await guideRequest}finally{guideRequest=null;}
+}
+setInterval(updateGuideUI,60000);
+setInterval(refreshProgramGuide,5*60000);
 
 // Aviso discreto para streams esportivos com múltiplos canais numerados.
 let sportsNoticeTimer = null;
