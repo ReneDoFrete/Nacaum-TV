@@ -63,7 +63,7 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,Math.floor(s));const h=Math.floor(n/3600),m=Math.floor(n/60)%60;const tail=`${String(m).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;return h?`${h}:${tail}`:tail}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
-let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayRetryNextServer=1,doomsdayLastAttemptAt=0;
+let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayRetryNextServer=1,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
 const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
 const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
 const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
@@ -113,7 +113,7 @@ function skipMaintenanceClip(){
 function watchHealth(attempt){
  if(healthTimer!==null||sourceStarted||sourceChanging)return;
  const v=$('#movieVideo');let last=v.currentTime,elapsed=0,zeroSince=null;
- const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');if(isDoomsday())hideDoomsdayReconnect();playerMessage('');syncClock()};
+ const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;if(isDoomsday())doomsdayHasPlayed=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');if(isDoomsday())hideDoomsdayReconnect();playerMessage('');syncClock()};
  const check=()=>{
   if(attempt!==sourceAttempt||sourceChanging||$('#cinema').hidden)return;
   if(v.readyState>=2&&!v.seeking&&v.videoWidth>0&&v.videoHeight>0){if(!skipMaintenanceClip())confirm();return}
@@ -138,9 +138,22 @@ function clearSourceTimer(){if(sourceTimer){clearTimeout(sourceTimer);sourceTime
 function nextSource(reason){
  if($('#cinema').hidden||sourceChanging)return;
  if(isDoomsday()){
+  const v=$('#movieVideo');
+  const hadAlreadyPlayed=doomsdayHasPlayed;
   sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
-  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
-  sourceChanging=false;sourceStarted=false;v.pause();scheduleDoomsdayRetry();return;
+  if(hadAlreadyPlayed&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
+  sourceChanging=false;sourceStarted=false;v.pause();
+  if(hadAlreadyPlayed){
+   scheduleDoomsdayRetry();
+  }else if(sourceIndex===0&&st.sources.length>1){
+   // Falha durante a entrada: tenta o servidor 2 sem exibir a tela de reconexão.
+   playSource(1,true,0);
+  }else{
+   // Se nenhum servidor iniciou o filme, não entra em loop de reconexão.
+   hideDoomsdayReconnect();
+   playerMessage('Não foi possível iniciar o filme. Tente novamente em instantes.');
+  }
+  return;
  }
  sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
@@ -166,7 +179,7 @@ async function openPlayer(sources,label){
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
  const inputSources=isDoomsday()?[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
- if(isDoomsday()){doomsdayRetryNextServer=1;doomsdayRetryStage=0;}
+ if(isDoomsday()){doomsdayRetryNextServer=1;doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
   if(vodUnavailable===true){
    vodInterrupted=sources.some(isVodUrl);
@@ -195,7 +208,7 @@ function playSource(index,auto=false,stage=0){
  $('#cinema').classList.remove('player-exhausted');
  playerMessage(stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
- sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?1000:16000);
+ sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?15000:16000);
  if(/\.m3u8(?:\?|$)/i.test(url)&&window.Hls?.isSupported()){
   st.hls=new Hls();st.hls.on(Hls.Events.ERROR,(_,e)=>{if(attempt===sourceAttempt&&e.fatal)nextSource('hls')});
   st.hls.loadSource(url);st.hls.attachMedia(video);
