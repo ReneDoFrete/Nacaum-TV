@@ -75,6 +75,7 @@ async function renderDiscover(view='home'){
    bindVodArrows(home);requestAnimationFrame(()=>updateVodArrows(home));return;
   }
   const movies=all.filter(i=>i.type==='movie');
+  movies.sort((a,b)=>(String(a.tmdbId)==='1003596'?-1:0)-(String(b.tmdbId)==='1003596'?-1:0));
   const selected=[
    ['Em alta',rows.find(r=>norm(r.name)==='em alta')?.items||[]],
    ['Lançamentos de 2026',rows.find(r=>norm(r.name)==='lancamentos de 2026')?.items||[]]

@@ -71,7 +71,17 @@ export async function onRequestGet({ request, env }) {
     }
 
     const items=await readIndex(env,request);
-    return Response.json(groupRows(result,items), {
+    const grouped=groupRows(result,items);
+    if(letter==='V'){
+      grouped.unshift({
+        title:'Vingadores: Doomsday',
+        tmdbId:1003596,
+        aliases:['Avengers: Doomsday'],
+        dub:[],
+        leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']
+      });
+    }
+    return Response.json(grouped, {
       headers: {
         'Cache-Control': 'public, max-age=300'
       }

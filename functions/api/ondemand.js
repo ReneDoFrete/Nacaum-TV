@@ -144,7 +144,11 @@ export async function onRequestGet({request,env={}}){
     return json({category,count:items.length,items},200,900);
    }
    let raw,items=[];
-   if(category==='movie'){raw=await fetchTxt(`filmes-${letter==='#'?'%23':letter}.txt`);items=raw.split(/\r?\n/).map(movieLine).filter(Boolean)}
+   if(category==='movie'){
+    raw=await fetchTxt(`filmes-${letter==='#'?'%23':letter}.txt`);
+    items=raw.split(/\r?\n/).map(movieLine).filter(Boolean);
+    if(letter==='V')items.unshift({key:'movie-tmdb-1003596',title:'Vingadores: Doomsday',tmdbId:1003596,type:'movie',year:'2026',poster_path:'/cWXtJhrlruF8CeYuaBGE8vdj3Q9.jpg',genres:['Ficção científica','Ação','Aventura'],aliases:['Avengers: Doomsday'],hasDub:false,hasLeg:true,sources:{dub:[],leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']}});
+   }
    else if(category==='series'){
     raw=await fetchTxt(`series-${letter==='#'?'A':letter}.txt`);items=raw.split(/\r?\n/).map(seriesLine).filter(Boolean);
    }else{
