@@ -63,6 +63,26 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,Math.floor(s));const h=Math.floor(n/3600),m=Math.floor(n/60)%60;const tail=`${String(m).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;return h?`${h}:${tail}`:tail}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
+let doomsdayRetryTimer=null,doomsdayRetryStage=0;
+const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
+function showDoomsdayReconnect(){
+ let el=$('#doomsdayReconnect');
+ if(!el){el=document.createElement('div');el.id='doomsdayReconnect';el.className='doomsday-reconnect';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<span class="doomsday-spinner" aria-hidden="true"></span><strong>Reconectando...</strong><small>Estamos tentando restabelecer a transmissão.</small>';$('#cinema').append(el)}
+ el.hidden=false;
+}
+function hideDoomsdayReconnect(){const el=$('#doomsdayReconnect');if(el)el.hidden=true;if(doomsdayRetryTimer){clearTimeout(doomsdayRetryTimer);doomsdayRetryTimer=null}}
+function scheduleDoomsdayRetry(){
+ if(!isDoomsday()||$('#cinema').hidden||doomsdayRetryTimer)return;
+ showDoomsdayReconnect();
+ doomsdayRetryTimer=setTimeout(()=>{
+  doomsdayRetryTimer=null;
+  if($('#cinema').hidden||!isDoomsday())return;
+  const index=st.sources.findIndex(u=>!isVodUrl(u));
+  if(index<0){scheduleDoomsdayRetry();return}
+  doomsdayRetryStage=1-doomsdayRetryStage;
+  playSource(index,true,doomsdayRetryStage);
+ },1000);
+}
 let proxyStage=0, healthTimer=null, frameRequest=null, resumePosition=null;
 function loadingClock(){ $('#timeLabel').textContent="∞ / ∞"; $('#seek').disabled=true; $('#seek').value=0; }
 function syncClock(){const v=$('#movieVideo');if(!sourceStarted||sourceChanging||v.readyState<2){loadingClock();return} $('#seek').disabled=false; $('#timeLabel').textContent=`${formatTime(v.currentTime)} / ${formatTime(v.duration)}`;if(Number.isFinite(v.duration)&&v.duration>0)$('#seek').value=100*v.currentTime/v.duration;}
@@ -87,7 +107,7 @@ function skipMaintenanceClip(){
 function watchHealth(attempt){
  if(healthTimer!==null||sourceStarted||sourceChanging)return;
  const v=$('#movieVideo');let last=v.currentTime,elapsed=0,zeroSince=null;
- const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');playerMessage('');syncClock()};
+ const confirm=()=>{if(attempt!==sourceAttempt||sourceChanging)return;sourceStarted=true;clearSourceTimer();clearHealth();healthRecord(sourceIndex,proxyStage,'ok');if(isDoomsday())hideDoomsdayReconnect();playerMessage('');syncClock()};
  const check=()=>{
   if(attempt!==sourceAttempt||sourceChanging||$('#cinema').hidden)return;
   if(v.readyState>=2&&!v.seeking&&v.videoWidth>0&&v.videoHeight>0){if(!skipMaintenanceClip())confirm();return}
@@ -110,6 +130,11 @@ function playerMessage(message){$('#moviePlayerMsg').textContent=message||'';$('
 function clearSourceTimer(){if(sourceTimer){clearTimeout(sourceTimer);sourceTimer=null}}
 function nextSource(reason){
  if($('#cinema').hidden||sourceChanging)return;
+ if(isDoomsday()){
+  sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
+  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
+  sourceChanging=false;sourceStarted=false;v.pause();scheduleDoomsdayRetry();return;
+ }
  sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
  healthRecord(sourceIndex,proxyStage,reason);
@@ -161,7 +186,7 @@ function playSource(index,auto=false,stage=0){
  $('#cinema').classList.remove('player-exhausted');
  playerMessage(stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
- sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},16000);
+ sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?1000:16000);
  if(/\.m3u8(?:\?|$)/i.test(url)&&window.Hls?.isSupported()){
   st.hls=new Hls();st.hls.on(Hls.Events.ERROR,(_,e)=>{if(attempt===sourceAttempt&&e.fatal)nextSource('hls')});
   st.hls.loadSource(url);st.hls.attachMedia(video);
@@ -181,7 +206,7 @@ function playSource(index,auto=false,stage=0){
  });
 }
 function closeCinema(){
- document.getElementById('movieVodNotice')?.remove();
+ hideDoomsdayReconnect();document.getElementById('movieVodNotice')?.remove();
  hideMovieVodOutage();vodInterrupted=false;
  healthSession++;
  sourceAttempt++;clearSourceTimer();clearHealth();const v=$('#movieVideo');v.pause();v.removeAttribute('src');v.load();

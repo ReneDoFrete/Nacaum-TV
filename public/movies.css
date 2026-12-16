@@ -127,3 +127,12 @@ body.vod-movie-view #discoverHome .discover-rail::-webkit-scrollbar{display:none
 
 
 #movieVodNotice{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);z-index:34;max-width:min(540px,90vw);width:max-content;box-sizing:border-box;background:#251b10;border:1px solid #8e682c;border-radius:10px;padding:12px 17px;color:#ffdfb0;font:13px/1.5 system-ui;text-align:center;pointer-events:none}
+
+
+/* Reconexão automática exclusiva de Vingadores: Doomsday */
+.doomsday-reconnect{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.76);color:#fff;text-align:center;padding:24px;pointer-events:none}
+.doomsday-reconnect[hidden]{display:none!important}
+.doomsday-reconnect strong{font-size:clamp(18px,3vw,25px);font-weight:800}
+.doomsday-reconnect small{font-size:14px;color:#c6cbd4}
+.doomsday-spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.24);border-top-color:#e52d52;border-radius:50%;animation:doomsday-spin .75s linear infinite}
+@keyframes doomsday-spin{to{transform:rotate(360deg)}}
