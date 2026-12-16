@@ -63,7 +63,9 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,Math.floor(s));const h=Math.floor(n/3600),m=Math.floor(n/60)%60;const tail=`${String(m).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;return h?`${h}:${tail}`:tail}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
-let doomsdayRetryTimer=null,doomsdayRetryStage=0;
+let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayRetryNextServer=1,doomsdayLastAttemptAt=0;
+const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
+const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
 const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
 function showDoomsdayReconnect(){
  let el=$('#doomsdayReconnect');
@@ -74,14 +76,18 @@ function hideDoomsdayReconnect(){const el=$('#doomsdayReconnect');if(el)el.hidde
 function scheduleDoomsdayRetry(){
  if(!isDoomsday()||$('#cinema').hidden||doomsdayRetryTimer)return;
  showDoomsdayReconnect();
+ const wait=Math.max(0,1000-(Date.now()-doomsdayLastAttemptAt));
  doomsdayRetryTimer=setTimeout(()=>{
   doomsdayRetryTimer=null;
   if($('#cinema').hidden||!isDoomsday())return;
-  const index=st.sources.findIndex(u=>!isVodUrl(u));
-  if(index<0){scheduleDoomsdayRetry();return}
-  doomsdayRetryStage=1-doomsdayRetryStage;
-  playSource(index,true,doomsdayRetryStage);
- },1000);
+  if(!st.sources.length){scheduleDoomsdayRetry();return}
+  let index=doomsdayRetryNextServer;
+  if(index>=st.sources.length)index=0;
+  doomsdayRetryNextServer=index===0?1:0;
+  const stage=index===0?0:doomsdayRetryStage;
+  if(index!==0)doomsdayRetryStage=1-doomsdayRetryStage;
+  playSource(index,true,stage);
+ },wait);
 }
 let proxyStage=0, healthTimer=null, frameRequest=null, resumePosition=null;
 function loadingClock(){ $('#timeLabel').textContent="∞ / ∞"; $('#seek').disabled=true; $('#seek').value=0; }
@@ -122,6 +128,7 @@ function watchHealth(attempt){
  check();
 }
 function playbackUrl(original,stage){
+ if(original===DOOMSDAY_R2_URL)return original;
  if(original.startsWith('/api/vod-stream?'))return original;
  const endpoint=stage===0?'/api/proxy':'/api/proxy2';
  return `${endpoint}?${new URLSearchParams({url:original}).toString()}`;
@@ -157,7 +164,9 @@ function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$(
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- st.sources=[...new Set(sources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
+ const inputSources=isDoomsday()?[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL]:sources;
+ st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
+ if(isDoomsday()){doomsdayRetryNextServer=1;doomsdayRetryStage=0;}
  if(!st.sources.length){
   if(vodUnavailable===true){
    vodInterrupted=sources.some(isVodUrl);
@@ -171,18 +180,18 @@ async function openPlayer(sources,label){
  $('#movieModal').hidden=true;$('#cinema').hidden=false;document.body.classList.add('watching-movie');document.body.style.overflow='hidden';
  $('#cinemaTitle').textContent=label;
  window.NacaumContinue?.start({title:st.selected?.title||label,type:st.selected?.type||'movie',category:st.selected?.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected?.type==='movie'?'movie':'series'),tmdbId:st.selected?.tmdbId||st.detail?.id||null,poster_path:st.detail?.poster_path||st.selected?.poster_path||'',episodeLabel:label.includes(' · T')?label.split(' · ').slice(1).join(' · '):'',season:st.currentEpisode?.season,episode:st.currentEpisode?.episode});$('#cinemaSub').textContent=st.category==='movie'?'Filme':st.category==='anime'?'Anime':st.category==='dorama'?'Dorama':'Série';
- $('#sourceSelect').innerHTML=st.sources.map((_,j)=>`<option value="${j}">Fonte ${j+1}</option>`).join('');
- $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=null;health=new Set();healthIds=[];playerMessage('Consultando fontes…');const ids=await Promise.all(st.sources.map(healthHash)).catch(()=>[]);const result=await healthCall('lookup',ids);if(session!==healthSession||$('#cinema').hidden)return;healthIds=ids;health=new Set(result.blocked||[]);let first=st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
+ $('#sourceSelect').innerHTML=st.sources.map((_,j)=>`<option value="${j}">${isDoomsday()?'Servidor':'Fonte'} ${j+1}</option>`).join('');
+ $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=null;health=new Set();healthIds=[];playerMessage('Consultando fontes…');const ids=await Promise.all(st.sources.map(healthHash)).catch(()=>[]);const result=await healthCall('lookup',ids);if(session!==healthSession||$('#cinema').hidden)return;healthIds=ids;health=new Set(result.blocked||[]);let first=isDoomsday()?0:st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
 }
 function playSource(index,auto=false,stage=0){
  if(index<0||index>=st.sources.length)return;
  if(vodUnavailable===true&&isVodUrl(st.sources[index])){showMovieVodOutage();return;}
  hideMovieVodOutage();
- sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;loadingClock();clearSourceTimer();clearHealth();
+ sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;if(isDoomsday())doomsdayLastAttemptAt=Date.now();loadingClock();clearSourceTimer();clearHealth();
  const originalUrl=st.sources[index],url=playbackUrl(originalUrl,stage),video=$('#movieVideo');
  if(st.hls){st.hls.destroy();st.hls=null}
  video.pause();video.removeAttribute('src');video.load();
- $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`Fonte ${index+1}/${st.sources.length}`;
+ $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`${isDoomsday()?'Servidor':'Fonte'} ${index+1}/${st.sources.length}`;
  $('#cinema').classList.remove('player-exhausted');
  playerMessage(stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
