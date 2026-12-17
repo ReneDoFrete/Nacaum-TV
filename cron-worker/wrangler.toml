@@ -11,7 +11,7 @@ tag = "v1"
 new_sqlite_classes = ["EventsLock"]
 
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/15 * * * *", "0 */2 * * *"]
 
 [vars]
 EVENTS_SITE_URL = "https://nacaumtv.pages.dev"

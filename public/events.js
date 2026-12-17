@@ -180,7 +180,7 @@ async function refresh(){
   if(refreshing)return;
   refreshing=true;
   try{
-    const r=await fetch('/api/events',{cache:'no-store'});
+    const r=await fetch('/api/events');
     const d=await r.json();
 
     if(!r.ok)throw Error(d.detail||d.error||'Erro na API');

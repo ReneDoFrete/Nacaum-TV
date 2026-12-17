@@ -147,7 +147,7 @@ function prioritizeChannel(channel){
   if(additionalComplete||priorityPending.has(channel.id)||Date.now()-(priorityDone.get(channel.id)||0)<60000)return;
   const task=(async()=>{
     try{
-      const r=await fetch('/api/channel-sources?id='+encodeURIComponent(channel.id),{cache:'no-store'});
+      const r=await fetch('/api/channel-sources?id='+encodeURIComponent(channel.id));
       if(!r.ok)return;
       const data=await r.json();if(!Array.isArray(data.sources))return;
       const current=state.channels.find(c=>c.id===channel.id);if(!current)return;
@@ -161,7 +161,7 @@ let additionalFetchGeneration=0;
 async function loadAdditionalChannels({noVod=false}={}){
  const generation=++additionalFetchGeneration;
  try {
-  const r=await fetch('/api/channels'+(noVod?'?noVod=1':''),{cache:'no-store'});
+  const r=await fetch('/api/channels'+(noVod?'?noVod=1':''));
   if(!r.ok)throw Error('HTTP '+r.status);
   const all=await r.json();if(!Array.isArray(all))throw Error('Catálogo inválido');
   if(generation!==additionalFetchGeneration)return;
@@ -596,7 +596,7 @@ function updateGuideUI(){
 let guideRequest=null;
 async function refreshProgramGuide(){
  if(guideRequest)return guideRequest;
- guideRequest=(async()=>{try{const r=await fetch('/api/guide',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const g=await r.json();if(!g||g.error||!Object.keys(g).length)return;state.guide=g;updateGuideUI();}catch(e){console.warn('[EPG]',e.message)}})();
+ guideRequest=(async()=>{try{const r=await fetch('/api/guide',{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const g=await r.json();if(!g||g.error||!Object.keys(g).length)return;state.guide=g;updateGuideUI();}catch(e){console.warn('[EPG]',e.message)}})();
  try{await guideRequest}finally{guideRequest=null;}
 }
 setInterval(updateGuideUI,60000);
@@ -705,7 +705,7 @@ async function refreshLiveCredentials(){
  if(liveRefreshBusy)return;
  liveRefreshBusy=true;
  try{
-  const r=await fetch('/api/stream-generation?kind=live',{cache:'no-store'});
+  const r=await fetch('/api/stream-generation?kind=live');
   if(!r.ok)throw Error('Status indisponível');
   const d=await r.json();
   if(d.valid!==true){

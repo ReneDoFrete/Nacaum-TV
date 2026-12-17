@@ -1,4 +1,4 @@
-let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false,vodGenerationLastCheck=0;
+let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false;
 let vodUnavailable=null,vodInterrupted=false,vodOutageLastLabel='';
 let vodRecoveryBusy=false;
 const isVodUrl=url=>String(url||'').startsWith('/api/vod-stream?');
@@ -411,11 +411,10 @@ async function recoverMovieVod(){
  finally{vodRecoveryBusy=false}
 }
 async function refreshVodGeneration(){
- if(document.hidden||vodGenerationBusy||Date.now()-vodGenerationLastCheck<60000)return;
- vodGenerationLastCheck=Date.now();
+ if(vodGenerationBusy)return;
  vodGenerationBusy=true;
  try{
-  const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store'});
+  const r=await fetch('/api/stream-generation?kind=vod');
   if(!r.ok)throw Error('Status VOD indisponível');
   const d=await r.json();
   if(d.valid!==true){
@@ -443,5 +442,5 @@ async function refreshVodGeneration(){
  }finally{vodGenerationBusy=false;}
 }
 void refreshVodGeneration();
-setInterval(refreshVodGeneration,180000);
+setInterval(refreshVodGeneration,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVodGeneration()});
