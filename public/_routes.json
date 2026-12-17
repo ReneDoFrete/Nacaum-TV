@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index.html",
+    "/live.html",
+    "/eventos.html",
+    "/movies.html",
+    "/favorites.html",
+    "/radios.html",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/api/*"
+  ],
+  "exclude": []
+}
