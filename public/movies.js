@@ -170,7 +170,7 @@ function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$(
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- const inputSources=isDoomsday()?[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_DUBBED_HLS_URL]:sources;
+ const inputSources=isDoomsday()?[DOOMSDAY_DUBBED_HLS_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_R2_URL]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
  if(isDoomsday()){doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
