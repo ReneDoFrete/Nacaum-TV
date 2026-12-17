@@ -16,5 +16,5 @@
  }
  show(base,false);
  async function refresh(){try{const r=await fetch('/api/vod-summary');if(r.ok)show(await r.json(),true)}catch{}}
- refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
+ refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);
 })();

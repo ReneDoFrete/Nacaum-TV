@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
     if (Math.random() < 0.02) {
       await env.DB.prepare('DELETE FROM online_visitors WHERE last_seen < ?').bind(now - 3600).run();
     }
-    const result = await env.DB.prepare('SELECT COUNT(*) AS total FROM online_visitors WHERE last_seen >= ?').bind(now - 75).first();
+    const result = await env.DB.prepare('SELECT COUNT(*) AS total FROM online_visitors WHERE last_seen >= ?').bind(now - 150).first();
     return Response.json({ online: result?.total ?? 0 }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     console.error('Falha na presença:', error);

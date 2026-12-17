@@ -596,7 +596,7 @@ function updateGuideUI(){
 let guideRequest=null;
 async function refreshProgramGuide(){
  if(guideRequest)return guideRequest;
- guideRequest=(async()=>{try{const r=await fetch('/api/guide',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const g=await r.json();if(!g||g.error||!Object.keys(g).length)return;state.guide=g;updateGuideUI();}catch(e){console.warn('[EPG]',e.message)}})();
+ guideRequest=(async()=>{try{const r=await fetch('/api/guide',{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const g=await r.json();if(!g||g.error||!Object.keys(g).length)return;state.guide=g;updateGuideUI();}catch(e){console.warn('[EPG]',e.message)}})();
  try{await guideRequest}finally{guideRequest=null;}
 }
 setInterval(updateGuideUI,60000);
@@ -701,9 +701,10 @@ function applyLiveRenewal(map){
  for(const c of state.channels)for(const s of c.sources||[]){const id=vouverStreamId(s),next=id&&map[id];if(next&&next!==s.url){if(sameLiveSource(s,active))restart=true;s.url=next}}
  if(restart&&current){const idx=current.sources.findIndex(s=>sameLiveSource(s,active));if(idx>=0){state.sourceIndex=idx;state.retrying=false;renderSourceButtons(current);playCurrentSource(current)}}
 }
+let liveRefreshLastAt=0;
 async function refreshLiveCredentials(){
- if(liveRefreshBusy)return;
- liveRefreshBusy=true;
+ if(liveRefreshBusy||Date.now()-liveRefreshLastAt<150000)return;
+ liveRefreshBusy=true;liveRefreshLastAt=Date.now();
  try{
   const r=await fetch('/api/stream-generation?kind=live',{cache:'no-store'});
   if(!r.ok)throw Error('Status indisponível');
@@ -725,7 +726,7 @@ async function refreshLiveCredentials(){
   if(liveVodValid!==false){liveVodValid=false;liveLatestSources=null;revokeLiveVod();}
  }finally{liveRefreshBusy=false;}
 }
-setInterval(refreshLiveCredentials,60000);
+setInterval(()=>{if(!document.hidden)refreshLiveCredentials()},180000);
 // Atualizações da lista do Saimo nunca dependem da saúde do VOD.
-setInterval(()=>{if(!document.hidden&&liveVodValid!==null)void loadAdditionalChannels({noVod:true})},60000);
+setInterval(()=>{if(!document.hidden&&liveVodValid!==null)void loadAdditionalChannels({noVod:true})},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});
