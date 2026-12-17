@@ -65,8 +65,9 @@ function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
 let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
 const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
-const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
-const DOOMSDAY_DUBBED_HLS_URL='https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/index-v1-a1.m3u8?t=gyel2p9sXb-ATzZT_BbGJFBF58AQctQfA2aObMbaZac&s=1797515350&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0';
+const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4';
+const DOOMSDAY_FILME_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
+const DOOMSDAY_DUBBED_HLS_URL='https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/master.m3u8?t=fjvA0r9F2CJf9W1FF7F9e2YKCuo9FoqCMFgNtQF_X6Y&s=1797467276&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0';
 const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
 function showDoomsdayReconnect(){
  let el=$('#doomsdayReconnect');
@@ -128,7 +129,7 @@ function watchHealth(attempt){
 }
 function playbackUrl(original,stage){
  // O HLS dublado do Doomsday deve ser carregado diretamente pelo navegador, sem Pages Function/proxy.
- if(original===DOOMSDAY_R2_URL||original===DOOMSDAY_DUBBED_HLS_URL)return original;
+ if(original===DOOMSDAY_R2_URL||original===DOOMSDAY_SECONDARY_URL||original===DOOMSDAY_FILME_URL||original===DOOMSDAY_DUBBED_HLS_URL)return original;
  if(original.startsWith('/api/vod-stream?'))return original;
  const endpoint=stage===0?'/api/proxy':'/api/proxy2';
  return `${endpoint}?${new URLSearchParams({url:original}).toString()}`;
@@ -170,7 +171,7 @@ function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$(
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- const inputSources=isDoomsday()?[DOOMSDAY_DUBBED_HLS_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_R2_URL]:sources;
+ const inputSources=isDoomsday()?[DOOMSDAY_DUBBED_HLS_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_FILME_URL,DOOMSDAY_R2_URL]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
  if(isDoomsday()){doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
@@ -199,7 +200,7 @@ function playSource(index,auto=false,stage=0){
  video.pause();video.removeAttribute('src');video.load();
  $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`${isDoomsday()?'Servidor':'Fonte'} ${index+1}/${st.sources.length}`;
  $('#cinema').classList.remove('player-exhausted');
- const directDoomsdayDub=isDoomsday()&&originalUrl===DOOMSDAY_DUBBED_HLS_URL;
+ const directDoomsdayDub=isDoomsday()&&(originalUrl===DOOMSDAY_DUBBED_HLS_URL||originalUrl===DOOMSDAY_SECONDARY_URL||originalUrl===DOOMSDAY_FILME_URL||originalUrl===DOOMSDAY_R2_URL);
  playerMessage(directDoomsdayDub?`Acesso direto: servidor dublado ${index+1}/${st.sources.length}…`:stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
  sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?15000:16000);
