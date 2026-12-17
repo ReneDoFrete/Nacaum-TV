@@ -67,7 +67,7 @@ let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayLastAttemptAt=0,doomsda
 const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
 const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4';
 const DOOMSDAY_FILME_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
-const DOOMSDAY_DUBBED_HLS_URL='https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/master.m3u8?t=fjvA0r9F2CJf9W1FF7F9e2YKCuo9FoqCMFgNtQF_X6Y&s=1797467276&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0';
+const DOOMSDAY_DUBBED_HLS_URL='https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/index-v1-a1.m3u8?t=gyel2p9sXb-ATzZT_BbGJFBF58AQctQfA2aObMbaZac&s=1797515350&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0';
 const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
 function showDoomsdayReconnect(){
  let el=$('#doomsdayReconnect');
