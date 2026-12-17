@@ -63,9 +63,10 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,Math.floor(s));const h=Math.floor(n/3600),m=Math.floor(n/60)%60;const tail=`${String(m).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;return h?`${h}:${tail}`:tail}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
-let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayRetryNextServer=1,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
+let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
 const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
 const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
+const DOOMSDAY_DUBBED_HLS_URL='https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/master.m3u8?t=fjvA0r9F2CJf9W1FF7F9e2YKCuo9FoqCMFgNtQF_X6Y&s=1797467276&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0';
 const isDoomsday=()=>Number(st.selected?.tmdbId)===1003596||/vingadores\s*:\s*doomsday|avengers\s*:\s*doomsday/i.test(String(st.selected?.title||''));
 function showDoomsdayReconnect(){
  let el=$('#doomsdayReconnect');
@@ -81,11 +82,9 @@ function scheduleDoomsdayRetry(){
   doomsdayRetryTimer=null;
   if($('#cinema').hidden||!isDoomsday())return;
   if(!st.sources.length){scheduleDoomsdayRetry();return}
-  let index=doomsdayRetryNextServer;
-  if(index>=st.sources.length)index=0;
-  doomsdayRetryNextServer=index===0?1:0;
-  const stage=index===0?0:doomsdayRetryStage;
-  if(index!==0)doomsdayRetryStage=1-doomsdayRetryStage;
+  const index=(sourceIndex+1)%st.sources.length;
+  const stage=doomsdayRetryStage;
+  doomsdayRetryStage=1-doomsdayRetryStage;
   playSource(index,true,stage);
  },wait);
 }
@@ -143,16 +142,9 @@ function nextSource(reason){
   sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
   if(hadAlreadyPlayed&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
   sourceChanging=false;sourceStarted=false;v.pause();
-  if(hadAlreadyPlayed){
-   scheduleDoomsdayRetry();
-  }else if(sourceIndex===0&&st.sources.length>1){
-   // Falha durante a entrada: tenta o servidor 2 sem exibir a tela de reconexão.
-   playSource(1,true,0);
-  }else{
-   // Se nenhum servidor iniciou o filme, não entra em loop de reconexão.
-   hideDoomsdayReconnect();
-   playerMessage('Não foi possível iniciar o filme. Tente novamente em instantes.');
-  }
+  // Na entrada e durante a reprodução, percorre os servidores e tenta
+  // reconectar continuamente até uma fonte voltar.
+  scheduleDoomsdayRetry();
   return;
  }
  sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
@@ -177,9 +169,9 @@ function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$(
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- const inputSources=isDoomsday()?[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL]:sources;
+ const inputSources=isDoomsday()?[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_DUBBED_HLS_URL]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
- if(isDoomsday()){doomsdayRetryNextServer=1;doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
+ if(isDoomsday()){doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
   if(vodUnavailable===true){
    vodInterrupted=sources.some(isVodUrl);
