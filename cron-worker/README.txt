@@ -6,10 +6,9 @@ AGENDAMENTO INDEPENDENTE DO SITE (Cloudflare Worker)
 4. Execute: npx wrangler deploy
 5. Confira em Workers & Pages > nacaum-tv-events-cron > Triggers.
 
-O cron roda a cada hora cheia UTC. A meia-noite de Brasilia corresponde
-as 03:00 UTC atualmente; logo ele dispara exatamente a meia-noite.
-Se perder o horario, a proxima hora tenta novamente. O endpoint e idempotente
-para a mesma data, e o site tambem cria snapshot na primeira visita se necessario.
+O cron de atualização roda a cada 5 minutos. Cada execução atualiza o resumo VOD,
+o snapshot de eventos e as identidades do catálogo. Se uma execução falhar,
+a próxima tentativa ocorre em até 5 minutos.
 
 No npm start: inicializa snapshot ao subir, agenda meia-noite e revalida a cada 15 min.
 OBS: O site Pages nao executa npm start; para producao, publique o Worker cron.

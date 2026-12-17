@@ -3,12 +3,13 @@ import {extra,vodAvailable} from './vod-extra.js';
 import {mergeCatalog,categories} from '../../lib/vod-merge.js';
 const asset=(env,request,path)=>env.ASSETS?env.ASSETS.fetch(new URL(path,request.url)):fetch(new URL(path,request.url));
 const read=async(env,request,path)=>{const r=await asset(env,request,path);if(!r.ok)throw Error('Asset indisponível');return r.json()};
-const response=x=>Response.json(x,{headers:{'Cache-Control':'public, max-age=300, stale-while-revalidate=60'}});
+const response=x=>Response.json(x,{headers:{'Cache-Control':'no-store'}});
+const cachedResponse=x=>Response.json(x,{headers:{'Cache-Control':'public, max-age=300'}});
 async function saved(env){return env.DB.prepare('SELECT payload, version FROM vod_summary WHERE id=1').first()}
 export async function onRequestGet({env,request}){
- if(!await vodAvailable(env)){const base=await read(env,request,'/category-summary-base.json');return response({...base,added:Object.fromEntries(categories.map(c=>[c,0])),vodUnavailable:true});}
- try{const row=await saved(env);if(row){const data=JSON.parse(row.payload);if(data.updatedAt&&data.counts&&data.added)return response({...data,stale:!row.version.startsWith('original-counts-v4:')});}}catch(e){console.warn('VOD summary read',e.message)}
- return response({...await read(env,request,'/category-summary-base.json'),pending:true});
+ if(!await vodAvailable(env)){const base=await read(env,request,'/category-summary-base.json');return cachedResponse({...base,added:Object.fromEntries(categories.map(c=>[c,0])),vodUnavailable:true});}
+ try{const row=await saved(env);if(row){const data=JSON.parse(row.payload);if(data.updatedAt&&data.counts&&data.added)return cachedResponse({...data,stale:!row.version.startsWith('original-counts-v4:')});}}catch(e){console.warn('VOD summary read',e.message)}
+ return cachedResponse({...await read(env,request,'/category-summary-base.json'),pending:true});
 }
 export async function onRequestPost({env,request}){
  if(!env.EVENTS_CRON_SECRET||request.headers.get('Authorization')!==`Bearer ${env.EVENTS_CRON_SECRET}`)return new Response('Unauthorized',{status:401});

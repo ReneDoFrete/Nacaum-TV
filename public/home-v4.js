@@ -22,8 +22,8 @@ function updateHomeGuide(){
   bar.hidden=!valid;bar.style.width=progress+'%';bar.setAttribute('aria-valuenow',String(Math.round(progress)));
  });
 }
-async function refreshHomeGuide(){if(homeGuidePending)return;homeGuidePending=true;try{const r=await fetch('/api/guide',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(r.ok){const g=await r.json();if(g&&!g.error&&Object.keys(g).length){homeGuide=g;updateHomeGuide();}}}catch{}finally{homeGuidePending=false;}}
-setInterval(updateHomeGuide,30000);setInterval(refreshHomeGuide,300000);
+async function refreshHomeGuide(){if(homeGuidePending)return;homeGuidePending=true;try{const r=await fetch('/api/guide',{signal:AbortSignal.timeout(45000)});if(r.ok){const g=await r.json();if(g&&!g.error&&Object.keys(g).length){homeGuide=g;updateHomeGuide();}}}catch{}finally{homeGuidePending=false;}}
+setInterval(updateHomeGuide,60000);setInterval(refreshHomeGuide,600000);
 function setHero(item){if(!item)return;hero._currentItem=item;const token=++currentToken;const title=esc(item.title),year=esc(item.year||''),type=item.type==='movie'?'Filme':'Série';window.nacaumSetVodBackdrop?.(cover(item.poster_path).replace("/w342/","/w1280/"));
 hero.querySelector('.home-hero-content').innerHTML=`<div class="hero-tags"><span>${type}</span>${year?`<span>${year}</span>`:''}</div><h1>${title}</h1><p class="hero-summary">Passe o mouse sobre um título para ver os detalhes.</p><a class="hero-link" href="${path(item)}" data-hero-title="${esc(item.title)}" data-hero-type="${esc(item.type)}">Ver título ›</a>`;
 clearTimeout(hoverTimer);hoverTimer=setTimeout(async()=>{try{if(!metaIndex){metaIndex=await window.nacaumCatalog()}if(token!==currentToken)return;const match=metaIndex.find(x=>x.type===item.type&&normalize(x.title)===normalize(item.title));const id=match?.tmdbId;if(!id)return;const key=item.type+':'+id;let d=detailCache.get(key);if(!d){const r=await fetch('/api/ondemand?'+new URLSearchParams({id,type:item.type}));if(!r.ok)return;d=await r.json();detailCache.set(key,d)}if(token!==currentToken)return;const bg=d.backdrop_path?`https://image.tmdb.org/t/p/w1280${d.backdrop_path}`:null;if(bg)window.nacaumSetVodBackdrop?.(bg);

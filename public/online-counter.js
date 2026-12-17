@@ -1,4 +1,4 @@
-// Contador de visitantes simultâneos (presença nos últimos 150 segundos).
+// Contador de visitantes simultâneos (presença nos últimos 75 segundos).
 (() => {
   const badge = document.querySelector('#onlineVisitors');
   if (!badge) return;
@@ -29,7 +29,7 @@
       const data = await response.json();
       if (!Number.isInteger(data.online)) throw new Error('Contagem inválida');
       count.textContent = new Intl.NumberFormat('pt-BR').format(data.online);
-      badge.title = `${data.online} visitante(s) ativo(s) nos últimos 150 segundos`;
+      badge.title = `${data.online} visitante(s) ativo(s) nos últimos 75 segundos`;
       badge.classList.remove('unavailable');
     } catch {
       count.textContent = '—';
@@ -38,7 +38,7 @@
     } finally { busy = false; }
   }
   heartbeat();
-  setInterval(heartbeat, 60000);
+  setInterval(heartbeat, 25000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') heartbeat();
   });

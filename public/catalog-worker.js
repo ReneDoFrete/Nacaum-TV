@@ -2,7 +2,7 @@ importScripts('/vod-identity.js');
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let pending;
 function load(){return pending??=(async()=>{
- const r=await fetch('/api/vod-index',{cache:'no-store',signal:AbortSignal.timeout(25000)});
+ const r=await fetch('/api/vod-index',{signal:AbortSignal.timeout(25000)});
  if(!r.ok)throw Error('Catálogo indisponível');
  return VodIdentity.dedupe(await r.json());
 })().catch(e=>{pending=null;throw e});}

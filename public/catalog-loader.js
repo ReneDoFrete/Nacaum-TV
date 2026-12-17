@@ -1,7 +1,7 @@
 (()=>{
  let pending,worker,seq=0;
  const requests=new Map();
- const fetchAll=()=>fetch('/api/vod-index',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
+ const fetchAll=()=>fetch('/api/vod-index').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
  function call(op,q){
   return new Promise((resolve,reject)=>{
    if(!worker){
