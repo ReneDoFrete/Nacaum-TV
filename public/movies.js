@@ -127,7 +127,8 @@ function watchHealth(attempt){
  check();
 }
 function playbackUrl(original,stage){
- if(original===DOOMSDAY_R2_URL)return original;
+ // O HLS dublado do Doomsday deve ser carregado diretamente pelo navegador, sem Pages Function/proxy.
+ if(original===DOOMSDAY_R2_URL||original===DOOMSDAY_DUBBED_HLS_URL)return original;
  if(original.startsWith('/api/vod-stream?'))return original;
  const endpoint=stage===0?'/api/proxy':'/api/proxy2';
  return `${endpoint}?${new URLSearchParams({url:original}).toString()}`;
@@ -198,7 +199,8 @@ function playSource(index,auto=false,stage=0){
  video.pause();video.removeAttribute('src');video.load();
  $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`${isDoomsday()?'Servidor':'Fonte'} ${index+1}/${st.sources.length}`;
  $('#cinema').classList.remove('player-exhausted');
- playerMessage(stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
+ const directDoomsdayDub=isDoomsday()&&originalUrl===DOOMSDAY_DUBBED_HLS_URL;
+ playerMessage(directDoomsdayDub?`Acesso direto: servidor dublado ${index+1}/${st.sources.length}…`:stage>0?`Proxy2: tentando servidor ${index+1}/${st.sources.length}…`:auto?`Proxy principal: servidor ${index+1}/${st.sources.length}…`:'Carregando vídeo…');
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
  sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?15000:16000);
  if(/\.m3u8(?:\?|$)/i.test(url)&&window.Hls?.isSupported()){
