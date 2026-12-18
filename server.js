@@ -7,6 +7,15 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const app = express();
+
+// Endpoint de doações: fica desativado até a configuração segura da Efí.
+// As credenciais e o certificado nunca devem ser enviados ao front-end.
+app.get('/api/donations/pix', (_req, res) => {
+  res.set('Cache-Control', 'no-store').status(503).json({
+    configured: false,
+    message: 'A integração Pix Efí ainda não foi configurada.'
+  });
+});
 // Mesma API usada pela função do Cloudflare Pages, agora também no Express local.
 app.get('/api/ondemand', async (req, res) => {
   try {
