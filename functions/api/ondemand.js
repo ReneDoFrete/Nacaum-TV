@@ -1,3 +1,4 @@
+import {loadFichas,mergeIdentified} from '../../lib/saimo-fichas.js';
 import { loadBases, expandSources } from '../../lib/saimo-bases.js';
 import { fetchSaimo } from '../../lib/saimo-cofre.js';
 import {readIndex,lookup,names,sources} from '../../lib/vod-identities.js';
@@ -139,7 +140,7 @@ export async function onRequestGet({request,env={}}){
     raw=await fetchTxt(env,paths[category]);items=supplemental(raw,category);
     // Fallback to the general series index if the specialized list cannot be parsed.
    }
-   const more=await extra(env,'/catalog')||[];const seen=new Set(items.map(x=>normalize(x.title)));for(const x of more.filter(x=>x.category===category&&x.letter===letter)){if(!seen.has(normalize(x.title))){items.push({...x,type:category==='movie'?'movie':'tv',sources:{dub:[],leg:[]}});seen.add(normalize(x.title))}}return json({category,letter,count:items.length,items},200,60);
+   const more=await extra(env,'/catalog')||[];const seen=new Set(items.map(x=>normalize(x.title)));for(const x of more.filter(x=>x.category===category&&x.letter===letter)){if(!seen.has(normalize(x.title))){items.push({...x,type:category==='movie'?'movie':'tv',sources:{dub:[],leg:[]}});seen.add(normalize(x.title))}}items=mergeIdentified(items,category==='movie'?'movie':'tv',await loadFichas(env));return json({category,letter,count:items.length,items},200,7200);
   }
   if(!key&&!token)return json({error:'Configure TMDB_API_KEY ou TMDB_READ_TOKEN'},503);
   const type=p.get('type')==='tv'?'tv':'movie';let endpoint;

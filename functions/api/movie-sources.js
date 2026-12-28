@@ -1,3 +1,4 @@
+import {loadFichas} from '../../lib/saimo-fichas.js';
 import { loadBases, expandSources } from '../../lib/saimo-bases.js';
 import { fetchSaimo } from '../../lib/saimo-cofre.js';
 import {readIndex,groupRows} from '../../lib/vod-identities.js';
@@ -56,10 +57,9 @@ export async function onRequestGet({ request, env }) {
       result.push(entry);
     }
 
-    const items=await readIndex(env,request);
-    const grouped=groupRows(result,items);
+    const [items,fichas]=await Promise.all([readIndex(env,request).catch(()=>[]),loadFichas(env)]);
     if(letter==='V'){
-      grouped.unshift({
+      result.unshift({
         title:'Vingadores: Doomsday',
         tmdbId:1003596,
         aliases:['Avengers: Doomsday'],
@@ -67,9 +67,10 @@ export async function onRequestGet({ request, env }) {
         leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']
       });
     }
+    const grouped=groupRows(result,items,fichas);
     return Response.json(grouped, {
       headers: {
-        'Cache-Control': 'public, max-age=300'
+        'Cache-Control': 'public, max-age=7200'
       }
     });
 
