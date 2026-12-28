@@ -21,14 +21,12 @@ function escapeHtml(value = "") {
   }[c]));
 }
 
-function buildStreamUrl(source) {
-  // HLS publicado pelo servidor Azure: carregar diretamente para preservar os segmentos relativos.
-  if (source.url.startsWith('https://seal-editing-ballet-nations.trycloudflare.com/streams/') && source.url.endsWith('/live.m3u8')) return source.url;
-  if (/^\/local-hls\/ufc-[23]\/live\.m3u8$/.test(source.url) && ['localhost', '127.0.0.1'].includes(location.hostname)) return source.url;
-  const params = new URLSearchParams({ url: source.url });
-  if (source.referer) params.set("referer", source.referer);
-  if (source.userAgent) params.set("ua", source.userAgent);
-  return `/api/proxy?${params.toString()}`;
+function buildStreamUrl(source,stage=0) {
+  if(stage===0||!/^https?:\/\//i.test(source.url))return source.url;
+  const params=new URLSearchParams({url:source.url});
+  if(source.referer)params.set('referer',source.referer);
+  if(source.userAgent)params.set('ua',source.userAgent);
+  return `${stage===1?'/api/proxy':'/api/proxy2'}?${params}`;
 }
 
 async function loadChannels() {
@@ -286,7 +284,7 @@ function stopCrmPlayer() {
   $('#video').style.removeProperty('display');
 }
 
-function playCurrentSource(channel) {
+function playCurrentSource(channel,stage=0) {
   const epoch=state.playEpoch=(state.playEpoch||0)+1;
   state.liveExhausted=false;
   document.getElementById('liveVodOutage')?.remove();
@@ -301,6 +299,7 @@ function playCurrentSource(channel) {
     state.hls.destroy();
     state.hls = null;
   }
+  video.onerror=null;
   video.pause();
   video.removeAttribute("src");
   video.load();
@@ -322,7 +321,7 @@ function playCurrentSource(channel) {
   const source = sources[state.sourceIndex];
   state.activeLiveSource={channelId:channel.id,source:{...source}};
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
-  const proxiedUrl = isCrmLive(source) ? `/api/proxy2?${new URLSearchParams({url: source.url})}` : buildStreamUrl(source);
+  const proxiedUrl = buildStreamUrl(source,stage);
 
   placeholder.style.display = "none";
   document.getElementById("liveVodOutage")?.remove();
@@ -334,6 +333,11 @@ function playCurrentSource(channel) {
     state.retrying = true;
     clearTimers();
 
+    if(stage<2&&/^https?:\/\//i.test(source.url)){
+      state.retrying=false;
+      playCurrentSource(channel,stage+1);
+      return;
+    }
     const latest=state.channels.find(c=>c.id===channel.id)||channel;
     const idx=latest.sources.findIndex(s=>sameLiveSource(s,state.activeLiveSource?.source));
     if (idx + 1 < latest.sources.length) {
@@ -362,6 +366,7 @@ function playCurrentSource(channel) {
     }
   };
 
+  state.videoCheckTimer=setTimeout(()=>tryNextSource("Tempo limite de conexão."),16000);
   const startVideoValidation = () => {
     clearTimers();
     const initialTime=video.currentTime;
@@ -440,12 +445,13 @@ function playCurrentSource(channel) {
       }
       player.on('play', () => {
         if (!active()) return;
+        clearTimers();
         pausedByUser = false;
         lastMovement = performance.now();
         message.textContent = `Ao vivo • ${label}`;
       });
       player.on('pause', () => { if (active() && !recovering) pausedByUser = true; });
-      player.on('error', () => reconnect('Erro de reprodução'));
+      player.on('error', () => tryNextSource('Erro de reprodução'));
       timer = setInterval(() => {
         if (!active() || recovering || pausedByUser) return;
         const now = performance.now();
