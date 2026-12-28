@@ -37,7 +37,7 @@ const sourceLookupCache=new Map();
 function sourceLetter(title){const initial=String(title||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();return /^[A-Z]$/.test(initial)?initial:'#'}
 async function originalMovieSources(item){
  if(item.type!=='movie')return item.sources||{dub:[],leg:[]};
- const aliases=VodIdentity.names(item), wanted=new Set(aliases.map(normTitle));const letters=[...new Set(aliases.map(sourceLetter))];const lists=await Promise.all(letters.map(letter=>{if(!sourceLookupCache.has(letter))sourceLookupCache.set(letter,fetch('/api/movie-sources?letter='+encodeURIComponent(letter)).then(async r=>{if(!r.ok)throw Error('Fontes indisponíveis');return r.json()}).catch(e=>{sourceLookupCache.delete(letter);throw e}));return sourceLookupCache.get(letter).catch(()=>[])}));return VodIdentity.sources(item.sources,...lists.flat().filter(x=>(item.tmdbId&&String(x.tmdbId)===String(item.tmdbId))||VodIdentity.names(x).some(n=>wanted.has(normTitle(n)))));
+ const aliases=VodIdentity.names(item), wanted=new Set(aliases.map(normTitle));const letters=[...new Set(aliases.map(sourceLetter))];const lists=await Promise.all(letters.map(letter=>{if(!sourceLookupCache.has(letter))sourceLookupCache.set(letter,fetch('/api/movie-sources?letter='+encodeURIComponent(letter)+'&rev=player2').then(async r=>{if(!r.ok)throw Error('Fontes indisponíveis');return r.json()}).catch(e=>{sourceLookupCache.delete(letter);throw e}));return sourceLookupCache.get(letter).catch(()=>[])}));return VodIdentity.sources(item.sources,...lists.flat().filter(x=>item.tmdbId&&x.tmdbId?String(x.tmdbId)===String(item.tmdbId):VodIdentity.names(x).some(n=>wanted.has(normTitle(n)))).map(x=>x.sources||x));
 }
 async function movieSources(item){const [old,extra]=await Promise.all([originalMovieSources(item).catch(()=>({dub:[],leg:[]})),item.type==='movie'?fetch('/api/vod-extra?'+new URLSearchParams({kind:'movie',title:item.title,id:item.tmdbId||''})).then(r=>r.json()).catch(()=>({})):Promise.resolve({})]);return Object.fromEntries(['dub','leg'].map(k=>[k,[...new Set([...(old[k]||[]),...(extra.sources?.[k]||[])])]]))}
 function paintItem(i,d,pending,detailsPending){st.detail=d;const title=d.title||d.name||i.title,year=String(d.release_date||d.first_air_date||i.year||'').slice(0,4);const bg=pic(d.backdrop_path,'w1280');const genres=(d.genres||[]).map(g=>g.name||g).join(' · ');const cast=(d.credits?.cast||[]).slice(0,8).map(c=>c.name).join(', ');const runtime=d.runtime?`${d.runtime} min`:d.number_of_seasons?`${d.number_of_seasons} temporada(s)`:'';i.tmdbId ||= d.id;const fav=favorites.has(favKey(i));const directors=(d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).slice(0,3).join(', ');const writers=(d.credits?.crew||[]).filter(c=>['Writer','Screenplay'].includes(c.job)).map(c=>c.name).slice(0,3).join(', ');const classification=i.classification||d.release_dates?.results?.find(x=>x.iso_3166_1==='BR')?.release_dates?.find(x=>x.certification)?.certification||'—';
@@ -55,7 +55,7 @@ async function openItem(entry){
  metadataIndex ||=index;if(identity?.title)Object.assign(i,VodIdentity.merge(i,identity));const match=metadataIndex.find(x=>VodIdentity.same(x,i));if(match)Object.assign(i,VodIdentity.merge(i,match));
  d={...i,...getDetail(i),...d};paint();
  const details=detailFor(i).then(result=>{if(!active())return;d={...d,...result};detailsPending=false;paint()});
- const sources=i.type==='movie'?movieSources(i).catch(()=>({dub:[],leg:[]})).then(result=>{if(!active())return;i.sources=result;i.hasDub=!!result.dub.length;i.hasLeg=!!result.leg.length;pending=false;paint()}):Promise.resolve();
+ const sources=i.type==='movie'?movieSources(i).catch(()=>({dub:[],leg:[]})).then(result=>{if(!active())return;i.sources=VodIdentity.sources(i.sources,result);i.hasDub=!!i.sources.dub.length;i.hasLeg=!!i.sources.leg.length;pending=false;paint()}):Promise.resolve();
  await Promise.all([details,sources]);if(active()&&i.type!=='movie')await loadEpisodes(i,d);
 }
 async function loadEpisodes(i,d){const panel=$('#episodesPanel');panel.innerHTML='<section class="episode-section"><h3>Carregando episódios…</h3></section>';let episodes=[];const jobs=[api({category:i.category||'series',episodes:i.title,year:String(d.first_air_date||i.year||'').slice(0,4),tmdbId:i.tmdbId||''}).catch(()=>({}))];const map=new Map();for(const result of await Promise.all(jobs))for(const e of result.episodes||[]){const k=e.season+':'+e.episode;map.set(k,{...e,sources:VodIdentity.sources(map.get(k)?.sources,e.sources)});}episodes=[...map.values()].sort((a,b)=>a.season-b.season||a.episode-b.episode);if(st.selected!==i)return;st.episodes=episodes;const firstBtn=$('#watchFirst');if(firstBtn){firstBtn.disabled=!episodes.length;firstBtn.textContent=episodes.length?'▶ Assistir primeiro episódio':'Episódios indisponíveis'}const seasons=[...new Set(episodes.map(x=>x.season))].sort((a,b)=>a-b);if(!episodes.length){panel.innerHTML='<section class="episode-section"><h3>Episódios</h3><p>Não foram encontrados episódios vinculados a este título nas listas consultadas.</p></section>';return}panel.innerHTML=`<section class="episode-section"><div class="episode-controls"><h3>Episódios (${episodes.length})</h3><select id="seasonSelect">${seasons.map(s=>`<option value="${s}">Temporada ${s}</option>`).join('')}</select><select id="langSelect"><option value="dub">Dublado</option><option value="leg">Legendado</option></select></div><div id="episodeList" class="episode-list"></div></section>`;$('#seasonSelect').onchange=()=>renderEpisodes();$('#langSelect').onchange=()=>renderEpisodes();renderEpisodes();}
@@ -168,10 +168,21 @@ function startEpisode(ep){if(!ep)return;const currentVideo=$('#movieVideo');curr
 function moveEpisode(delta){const eps=sortedPlayableEpisodes(),i=eps.findIndex(ep=>ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode);if(i<0||!eps[i+delta])return;startEpisode(eps[i+delta])}
 function updateEpisodeControls(){const series=!!st.currentEpisode,cinema=$('#cinema');cinema.classList.toggle('is-series',series);const eps=sortedPlayableEpisodes(),i=eps.findIndex(ep=>ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode);$('#previousEpisode').disabled=!series||i<=0;$('#nextEpisode').disabled=!series||i<0||i===eps.length-1;$('#toggleEpisodeDrawer').disabled=!series;if(!series){cinema.classList.remove('drawer-open');$('#cinemaEpisodeDrawer').hidden=true;return}$('#drawerSeriesTitle').textContent=st.selected?.title||'Série';const seasons=[...new Set(eps.map(ep=>ep.season))];const select=$('#drawerSeason'),selected=Number(select.value);select.innerHTML=seasons.map(n=>`<option value="${n}">Temporada ${n}</option>`).join('');select.value=String(seasons.includes(selected)&&!$('#cinemaEpisodeDrawer').hidden?selected:st.currentEpisode.season);renderDrawerEpisodes()}
 function renderDrawerEpisodes(){const season=Number($('#drawerSeason').value);$('#drawerEpisodeList').innerHTML=sortedPlayableEpisodes().filter(ep=>ep.season===season).map(ep=>`<button class="drawer-episode-item ${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'active':''}" data-drawer-season="${ep.season}" data-drawer-episode="${ep.episode}"><span class="ep-number">${ep.episode}</span><span><strong>Episódio ${ep.episode}</strong><small>${ep.season===st.currentEpisode?.season&&ep.episode===st.currentEpisode?.episode?'Reproduzindo':`${(ep.sources?.dub?.length||0)+(ep.sources?.leg?.length||0)} fontes`}</small></span></button>`).join('')}
+function sourceOption(url,j){
+ const name=isDoomsday()?'Servidor':'Fonte';
+ const dub=st.selected?.sources?.dub?.includes(url),leg=st.selected?.sources?.leg?.includes(url);
+ const language=isDoomsday()?(dub&&leg?' · DUB/LEG':dub?' · DUB':leg?' · LEG':' · Extra'):'';
+ return `<option value="${j}">${name} ${j+1}${language}</option>`;
+}
 async function openPlayer(sources,label){
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
- const inputSources=sources;
+ // Doomsday: conserva as fontes antigas e inclui as novas de ambos os idiomas.
+ const inputSources=isDoomsday()?[
+   ...sources,
+   ...(st.selected?.sources?.[st.playLanguage==='leg'?'dub':'leg']||[]),
+   DOOMSDAY_R2_URL
+ ]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
  if(isDoomsday()){doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
@@ -187,7 +198,7 @@ async function openPlayer(sources,label){
  $('#movieModal').hidden=true;$('#cinema').hidden=false;document.body.classList.add('watching-movie');document.body.style.overflow='hidden';
  $('#cinemaTitle').textContent=label;
  window.NacaumContinue?.start({title:st.selected?.title||label,type:st.selected?.type||'movie',category:st.selected?.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected?.type==='movie'?'movie':'series'),tmdbId:st.selected?.tmdbId||st.detail?.id||null,poster_path:st.detail?.poster_path||st.selected?.poster_path||'',episodeLabel:label.includes(' · T')?label.split(' · ').slice(1).join(' · '):'',season:st.currentEpisode?.season,episode:st.currentEpisode?.episode});$('#cinemaSub').textContent=st.category==='movie'?'Filme':st.category==='anime'?'Anime':st.category==='dorama'?'Dorama':'Série';
- $('#sourceSelect').innerHTML=st.sources.map((_,j)=>`<option value="${j}">${isDoomsday()?'Servidor':'Fonte'} ${j+1}</option>`).join('');
+ $('#sourceSelect').innerHTML=st.sources.map(sourceOption).join('');
  $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=null;health=new Set();healthIds=[];playerMessage('Consultando fontes…');const ids=await Promise.all(st.sources.map(healthHash)).catch(()=>[]);const result=await healthCall('lookup',ids);if(session!==healthSession||$('#cinema').hidden)return;healthIds=ids;health=new Set(result.blocked||[]);let first=isDoomsday()?0:st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,1);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
 }
 function playSource(index,auto=false,stage=0){
@@ -338,7 +349,7 @@ function removeInvalidVod(){
  st.sources=st.sources.filter(url=>!isVodUrl(url));
  if(wasPlaying&&!active){
   sourceIndex=Math.max(0,st.sources.indexOf(selectedSource));
-  $('#sourceSelect').innerHTML=st.sources.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  $('#sourceSelect').innerHTML=st.sources.map(sourceOption).join('');
   $('#sourceSelect').value=String(sourceIndex);
  }
  if(st.selected){st.selected.sources=stripVodSources(st.selected.sources);}
@@ -351,7 +362,7 @@ function removeInvalidVod(){
   healthSession++;sourceAttempt++;clearSourceTimer();clearHealth();
   if(st.hls){st.hls.destroy();st.hls=null;}
   video.pause();video.removeAttribute('src');video.load();
-  $('#sourceSelect').innerHTML=st.sources.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  $('#sourceSelect').innerHTML=st.sources.map(sourceOption).join('');
   if(st.sources.length){
    vodInterrupted=false;
    movieVodNotice('O Naçaum TV está passando por instabilidades neste servidor. Alternando para outra fonte.');
@@ -392,7 +403,7 @@ async function recoverMovieVod(){
   const all=[...new Set([...external,...refreshed.filter(url=>/^(https?:\/\/|\/api\/vod-stream\?)/i.test(url))])];
   if(!all.length)return;
   st.sources=all;
-  $('#sourceSelect').innerHTML=all.map((_,i)=>`<option value="${i}">Fonte ${i+1}</option>`).join('');
+  $('#sourceSelect').innerHTML=all.map(sourceOption).join('');
   const index=oldSource?all.indexOf(oldSource):-1;
   healthIds=await Promise.all(all.map(healthHash));health=new Set();
   if(!needsRestart&&index>=0){
