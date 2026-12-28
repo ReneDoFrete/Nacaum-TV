@@ -63,7 +63,7 @@ async function renderEpisodes(){const season=Number($('#seasonSelect').value),ep
 function closeModal(){st.selected=null;$('#movieModal').hidden=true;document.body.style.overflow=''}
 function formatTime(s){if(!Number.isFinite(s))return '--:--';const n=Math.max(0,Math.floor(s));const h=Math.floor(n/3600),m=Math.floor(n/60)%60;const tail=`${String(m).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;return h?`${h}:${tail}`:tail}
 let sourceTimer=null,sourceAttempt=0,sourceIndex=0,sourceStarted=false,sourceChanging=false;
-let doomsdayRetryTimer=null,doomsdayRetryStage=0,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
+let doomsdayRetryTimer=null,doomsdayLastAttemptAt=0,doomsdayHasPlayed=false;
 const DOOMSDAY_R2_URL='https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4';
 const DOOMSDAY_SECONDARY_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4';
 const DOOMSDAY_FILME_URL='https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4';
@@ -84,9 +84,7 @@ function scheduleDoomsdayRetry(){
   if($('#cinema').hidden||!isDoomsday())return;
   if(!st.sources.length){scheduleDoomsdayRetry();return}
   const index=(sourceIndex+1)%st.sources.length;
-  const stage=doomsdayRetryStage;
-  doomsdayRetryStage=1-doomsdayRetryStage;
-  playSource(index,true,stage);
+  playSource(index,true,0);
  },wait);
 }
 let proxyStage=0, healthTimer=null, frameRequest=null, resumePosition=null;
@@ -140,7 +138,9 @@ function nextSource(reason){
   const hadAlreadyPlayed=doomsdayHasPlayed;
   sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
   if(hadAlreadyPlayed&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
-  sourceChanging=false;sourceStarted=false;v.pause();
+  sourceStarted=false;v.pause();
+  // Esgota os modos do mesmo servidor antes de reconectar em outro.
+  if(proxyStage<2&&!isVodUrl(st.sources[sourceIndex])){playSource(sourceIndex,true,proxyStage+1);return;}
   // Na entrada e durante a reprodução, percorre os servidores e tenta
   // reconectar continuamente até uma fonte voltar.
   scheduleDoomsdayRetry();
@@ -182,7 +182,7 @@ async function openPlayer(sources,label){
    DOOMSDAY_R2_URL
  ]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
- if(isDoomsday()){doomsdayRetryStage=0;doomsdayHasPlayed=false;hideDoomsdayReconnect();}
+ if(isDoomsday()){doomsdayHasPlayed=false;hideDoomsdayReconnect();}
  if(!st.sources.length){
   if(vodUnavailable===true){
    vodInterrupted=sources.some(isVodUrl);
@@ -205,6 +205,7 @@ function playSource(index,auto=false,stage=0){
  hideMovieVodOutage();
  sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;if(isDoomsday())doomsdayLastAttemptAt=Date.now();loadingClock();clearSourceTimer();clearHealth();
  const originalUrl=st.sources[index],url=playbackUrl(originalUrl,stage),video=$('#movieVideo');
+ video.onerror=null;
  if(st.hls){st.hls.destroy();st.hls=null}
  video.pause();video.removeAttribute('src');video.load();
  $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`${isDoomsday()?'Servidor':'Fonte'} ${index+1}/${st.sources.length}`;
@@ -212,10 +213,11 @@ function playSource(index,auto=false,stage=0){
  playerMessage(`${['Acesso direto','Proxy principal','Proxy2'][stage]}: servidor ${index+1}/${st.sources.length}…`);
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
  sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?15000:16000);
- if(/\.m3u8(?:\?|$)/i.test(url)&&window.Hls?.isSupported()){
+ if(/\.m3u8(?:\?|$)/i.test(originalUrl)&&window.Hls?.isSupported()){
   st.hls=new Hls();st.hls.on(Hls.Events.ERROR,(_,e)=>{if(attempt===sourceAttempt&&e.fatal)nextSource('hls')});
   st.hls.loadSource(url);st.hls.attachMedia(video);
  }else video.src=url;
+ video.onerror=()=>{if(attempt===sourceAttempt&&!$('#cinema').hidden&&video.error)nextSource('media')};
  const keepPaused=vodKeepPaused;vodKeepPaused=false;
  if(keepPaused)clearSourceTimer();
  const started=keepPaused?undefined:video.play();
@@ -268,7 +270,7 @@ $('#pip').onclick=()=>$('#movieVideo').requestPictureInPicture?.().catch(()=>{})
 $('#movieVideo').onloadedmetadata=()=>{if(sourceChanging||$('#cinema').hidden||skipMaintenanceClip())return;const v=$('#movieVideo');const entry=window.NacaumContinue?.read().find(x=>x.title===st.selected?.title&&x.type===(st.selected?.type||'movie')&&(st.currentEpisode==null?(x.episode==null):(Number(x.episode)===Number(st.currentEpisode.episode)&&Number(x.season)===Number(st.currentEpisode.season))));const pos=resumePosition??entry?.position??0;resumePosition=pos;if(pos>0&&Number.isFinite(v.duration)&&pos<v.duration){try{v.currentTime=pos}catch{}}};
 $('#movieVideo').onloadeddata=()=>{if(!$('#cinema').hidden&&!skipMaintenanceClip())watchHealth(sourceAttempt)};
 $('#movieVideo').onplaying=()=>{if(!$('#cinema').hidden)watchHealth(sourceAttempt)};
-$('#movieVideo').onerror=()=>{if(!$('#cinema').hidden)nextSource('media')};
+
 let lastContinueSave=0;$('#movieVideo').ontimeupdate=()=>{const v=$('#movieVideo');if(sourceStarted&&Date.now()-lastContinueSave>5000&&st.selected&&v.currentTime>0){lastContinueSave=Date.now();window.NacaumContinue?.save({title:st.selected.title,type:st.selected.type||'movie',category:st.selected.category||(['anime','dorama','kids','novela'].includes(st.category)?st.category:st.selected.type==='movie'?'movie':'series'),tmdbId:st.selected.tmdbId||st.detail?.id||null,season:st.currentEpisode?.season,episode:st.currentEpisode?.episode,poster_path:st.detail?.poster_path||st.selected.poster_path||'',position:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:0,episodeLabel:$('#cinemaTitle').textContent.split(' · ').slice(1).join(' · ')})}syncClock()};
 $('#movieVideo').onended=()=>{if(!skipMaintenanceClip()&&st.selected)window.NacaumContinue?.remove(st.selected.title,st.selected.type||'movie')};
 $('#movieVideo').ondurationchange=()=>{if(!$('#cinema').hidden)skipMaintenanceClip()};$('#movieVideo').onplay=()=>{$('#playPause').innerHTML='<i data-lucide="pause"></i>';window.lucide?.createIcons()};

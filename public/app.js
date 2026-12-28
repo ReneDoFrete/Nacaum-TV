@@ -326,7 +326,7 @@ function playCurrentSource(channel,stage=0) {
   placeholder.style.display = "none";
   document.getElementById("liveVodOutage")?.remove();
   document.getElementById("externalFallback")?.remove();
-  message.textContent = `Conectando ao ${label} (${state.sourceIndex + 1}/${sources.length})…`;
+  message.textContent = `${["Acesso direto","Proxy principal","Proxy2"][stage]}: ${label} (${state.sourceIndex + 1}/${sources.length})…`;
 
   const tryNextSource = (reason) => {
     if (epoch!==state.playEpoch || state.retrying || state.selected !== channel.id) return;
