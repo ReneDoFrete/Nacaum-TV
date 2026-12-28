@@ -1,25 +1,10 @@
+import { loadBases, expandSources } from '../../lib/saimo-bases.js';
+import { fetchSaimo } from '../../lib/saimo-cofre.js';
 import {readIndex,groupRows} from '../../lib/vod-identities.js';
 
-const BASE_URL = 'https://filmes-saimo.pages.dev';
+
 // Converte identificadores compactos do catálogo em URLs reproduzíveis.
-function expandSources(raw,kind){
- const base=kind==='series'?'https://nixplay.lat/series/saimo-vods/221097/':'https://nixplay.lat/movie/saimo-vods/221097/';
- // Cada entrada separada por vírgula é uma fonte independente.
- // Mantém .mp4 e ?lang=leg, inclusive quando não há vírgula final.
- const parts=String(raw||'').split(',').map(s=>s.trim()).filter(Boolean);
- const direct=[],compact=[];
- for(const part of parts){
-  if(/^https?:\/\//i.test(part)){
-   direct.push(part);
-   continue;
-  }
-  const m=part.match(kind==='series'?/^19:(\d+\/\d+\/\d+(?:\.mp4)?(?:\?[^,\s]*)?)$/:/^18:(\d+(?:\.mp4)?(?:\?[^,\s]*)?)$/);
-  if(m)compact.push(base+m[1]);
- }
- // Servidores HTTP diretos primeiro, identificadores Nixplay depois.
- // O player já aplica fallback de proxies para CADA URL.
- return [...new Set([...direct,...compact])];
-}
+
 
 
 export async function onRequestGet({ request, env }) {
@@ -34,10 +19,11 @@ export async function onRequestGet({ request, env }) {
   }
 
   try {
+    const bases = await loadBases('filmes', env);
     const file = letter === '#' ? '%23' : letter;
-    const sourceUrl = `${BASE_URL}/filmes-${file}.txt`;
+    
 
-    const response = await fetch(sourceUrl, {
+    const response = await fetchSaimo('filmes', `filmes-${file}.txt`, env, {
       signal: AbortSignal.timeout(15000)
     });
 
@@ -64,7 +50,7 @@ export async function onRequestGet({ request, env }) {
 
         if (!match) continue;
 
-        entry[match[1].toLowerCase()] = expandSources(match[2], 'movie');
+        entry[match[1].toLowerCase()] = expandSources(match[2], bases);
       }
 
       result.push(entry);

@@ -1,3 +1,4 @@
+import { fetchSaimo } from './lib/saimo-cofre.js';
 // Grade Ao Vivo: Guia de TV -> Meu Guia -> XMLTV. Dados de programação, não streams.
 const XMLTV_SOURCES=[
  'https://raw.githubusercontent.com/marcoshimselfxd/EPG-Scrapper-BR/main/epg.xml',
@@ -58,10 +59,10 @@ const GUIDE_SLUGS=`a e:ae|agro:agro|amc:amc|animal planet:animal-planet|arte 1:a
 function pairs(text){return Object.fromEntries(text.split('|').map(x=>x.split(':')).filter(x=>x.length===2).map(([a,b])=>[norm(a),b]));}
 const BASE_CODES=pairs(MEU_CODES),BASE_SLUGS=pairs(GUIDE_SLUGS);
 let tableCache=null,tableAt=0,centralCache=null,centralAt=0;
-async function tables(){
+async function tables(env){
  if(tableCache&&Date.now()-tableAt<6*3600000)return tableCache;
  const t={meuguia:{...BASE_CODES},guiadetv:{...BASE_SLUGS},alias:{},feeds:[...XMLTV_SOURCES],pluto:''};
- try{const raw=await getText('https://canais-saimo.pages.dev/guia.txt',8000);if(!raw.includes('guiadetv\t'))throw Error('guia.txt inválido');
+ try{const raw=await (await fetchSaimo('canais','guia.txt',env,{signal:AbortSignal.timeout(8000)})).text() ;if(!raw.includes('guiadetv\t'))throw Error('guia.txt inválido');
  for(const line of raw.split(/\r?\n/)){if(!line||line.startsWith('#'))continue;const [type,key,value]=line.split('\t').map(x=>x?.trim());if(!value)continue;
  if(type==='meuguia'||type==='guiadetv'||type==='alias')t[type][norm(key)]=type==='alias'?norm(value):value;
  if(type==='feed'&&/^https:\/\//.test(value)&&!t.feeds.includes(value))t.feeds.push(value);
@@ -69,12 +70,12 @@ async function tables(){
  }}catch(e){console.warn('[EPG] guia.txt: usando mapeamento embutido',String(e));}
  tableCache=t;tableAt=Date.now();return t;
 }
-async function central(){if(centralCache&&Date.now()-centralAt<30*60000)return centralCache;try{const d=JSON.parse(await getText('https://canais-saimo.pages.dev/epg.json',11000));if(!d?.g||!d?.m)throw Error('central inválida');centralCache=d;centralAt=Date.now();return d;}catch(e){console.warn('[EPG] epg.json indisponível',String(e));return centralCache;}}
+async function central(env){if(centralCache&&Date.now()-centralAt<30*60000)return centralCache;try{const d=JSON.parse(await (await fetchSaimo('canais','epg.json',env,{signal:AbortSignal.timeout(11000)})).text());if(!d?.g||!d?.m)throw Error('central inválida');centralCache=d;centralAt=Date.now();return d;}catch(e){console.warn('[EPG] epg.json indisponível',String(e));return centralCache;}}
 function centralRows(items){return (Array.isArray(items)?items:[]).filter(x=>Array.isArray(x)&&x.length>=3).map(([start,end,title,description])=>({title,start:Number(start)*1000,end:Number(end)*1000,description:description||''})).filter(p=>p.title&&!/^(no data|sem informação)$/i.test(p.title.trim())&&Number.isFinite(p.start)&&Number.isFinite(p.end)&&p.end>p.start&&p.end>Date.now()-3600000&&p.start<Date.now()+36*3600000).sort((a,b)=>a.start-b.start)}
 function cleanName(name){return String(name||'').replace(/\s*\((?:s\d+|ot|rk|b\d+|alt)\)\s*$/i,'').replace(/\b(?:hd|fhd|sd|uhd|4k)\b/gi,'').trim()}
 function candidates(name){const n=norm(cleanName(name));const a=[n];const v=n.replace(/(?:sp|rj|mg|go|am|ce|df|es|pb|pe|rs|ba|pr|rn|pa|pi|se)$/,'');if(v&&v!==n)a.push(v);return a;}
-async function build(channels){
- const [t,pre]=await Promise.all([tables(),central()]),byId={};const groups=new Map(),meuGroups=new Map();
+async function build(channels,env){
+ const [t,pre]=await Promise.all([tables(env),central(env)]),byId={};const groups=new Map(),meuGroups=new Map();
  for(const c of channels){const keys=candidates(c.name);const slug=keys.map(k=>t.guiadetv[k]).find(Boolean);const code=keys.map(k=>t.meuguia[k]).find(Boolean);
  if(slug){if(!groups.has(slug))groups.set(slug,[]);groups.get(slug).push(c)}
  if(code){if(!meuGroups.has(code))meuGroups.set(code,[]);meuGroups.get(code).push(c)}
@@ -100,4 +101,4 @@ async function build(channels){
  const now=Date.now();for(const entry of Object.values(byId)){entry.schedule=entry.schedule.filter(p=>p.end>now-3600000).slice(0,60);const current=entry.schedule.find(p=>p.start<=now&&p.end>now);entry.title=current?.title||'';entry.description=current?.description||'';entry.start=current?.start||0;entry.end=current?.end||0}
  console.log('[EPG] canais cobertos',Object.keys(byId).length,'de',channels.length);return byId;
 }
-export async function getGuide(channels){const now=Date.now();if(cache.at&&now-cache.at<CACHE_MS)return cache.guide;if(!cache.loading){cache.loading=build(channels).then(guide=>{if(Object.keys(guide).length)cache={at:Date.now(),guide,loading:null};return guide}).catch(e=>{console.error('[EPG]',e);return cache.guide}).finally(()=>{cache.loading=null})}return cache.loading}
+export async function getGuide(channels,env){const now=Date.now();if(cache.at&&now-cache.at<CACHE_MS)return cache.guide;if(!cache.loading){cache.loading=build(channels,env).then(guide=>{if(Object.keys(guide).length)cache={at:Date.now(),guide,loading:null};return guide}).catch(e=>{console.error('[EPG]',e);return cache.guide}).finally(()=>{cache.loading=null})}return cache.loading}

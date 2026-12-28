@@ -1,3 +1,5 @@
+import { loadBases, expandSources } from './lib/saimo-bases.js';
+import { fetchSaimo } from './lib/saimo-cofre.js';
 import { loadCatalog } from './lib/channel-catalog.js';
 import { getGuide } from './epg.js';
 import { onRequestGet as ondemandHandler } from './functions/api/ondemand.js';
@@ -38,7 +40,8 @@ app.get('/api/movie-sources', async (req, res) => {
   if (!/^(?:[A-Z]|#)$/.test(letter)) return res.status(400).json({ error: 'Inicial inválida' });
   try {
     const file = letter === '#' ? '%23' : letter;
-    const response = await fetch(`https://filmes-saimo.pages.dev/filmes-${file}.txt`, { signal: AbortSignal.timeout(15000) });
+    const bases = await loadBases('filmes', process.env);
+    const response = await fetchSaimo('filmes',`filmes-${file}.txt`,process.env, { signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(`Fonte HTTP ${response.status}`);
     const lines = (await response.text()).split(/\r?\n/);
     const result = [];
@@ -49,7 +52,7 @@ app.get('/api/movie-sources', async (req, res) => {
       for (const field of fields) {
         const match = field.match(/^\s*(dub|leg)=(.*)$/i);
         if (!match) continue;
-        entry[match[1].toLowerCase()] = match[2].split(',').map(url => url.trim()).filter(url => /^https?:\/\//i.test(url));
+        entry[match[1].toLowerCase()] = expandSources(match[2], bases);
       }
       result.push(entry);
     }
@@ -64,7 +67,7 @@ app.get('/api/movie-sources', async (req, res) => {
 // Mesmo endpoint de metadados do Cloudflare Pages no ambiente local.
 app.get('/api/catalog-details', async (_req, res) => {
   try {
-    const upstream = await fetch('https://filmes-saimo.pages.dev/detalhes.txt', { signal: AbortSignal.timeout(20000) });
+    const upstream = await fetchSaimo('filmes','detalhes.txt',process.env, { signal: AbortSignal.timeout(20000) });
     if (!upstream.ok) throw new Error(`HTTP ${upstream.status}`);
     res.setHeader('Cache-Control', 'public, max-age=1800');
     res.type('text/plain; charset=utf-8').send(await upstream.text());
@@ -120,7 +123,7 @@ app.get(['/', '/index.html', '/live.html', '/eventos.html', '/movies.html', '/fa
 });
 
 app.use(express.static('public',{maxAge:'1h'}));
-app.get('/api/guide',async(req,res)=>{try{const channels=JSON.parse(fs.readFileSync(path.resolve('public/channels.json'),'utf8'));res.json(await getGuide(await loadCatalog(channels)))}catch(e){res.status(503).json({error:'Guia temporariamente indisponível'})}});
+app.get('/api/guide',async(req,res)=>{try{const channels=JSON.parse(fs.readFileSync(path.resolve('public/channels.json'),'utf8'));res.json(await getGuide(await loadCatalog(channels,process.env),process.env))}catch(e){res.status(503).json({error:'Guia temporariamente indisponível'})}});
 
 
 // Fontes MPEG-TS locais do UFC Fight Pass: conversão para HLS no Windows.
@@ -206,7 +209,7 @@ app.use('/local-hls',express.static(localHlsDir,{
 }));
 
 app.get('/api/channels',async (_req,res)=>{
-  const channels=await loadCatalog(JSON.parse(fs.readFileSync(path.resolve('data/channels.json'),'utf8')));
+  const channels=await loadCatalog(JSON.parse(fs.readFileSync(path.resolve('data/channels.json'),'utf8')),process.env);
   const ufc=channels.find(c=>c.id==='ufc-fight-pass-249'||c.name==='UFC Fight Pass');
   if(ufc){
     for(const {id} of configuredLocalStreams){
