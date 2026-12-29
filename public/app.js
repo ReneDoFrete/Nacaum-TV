@@ -22,6 +22,7 @@ function escapeHtml(value = "") {
 }
 
 function buildStreamUrl(source,stage=0) {
+  if(isVouVer(source))stage=1;
   if(stage===0||!/^https?:\/\//i.test(source.url))return source.url;
   const params=new URLSearchParams({url:source.url});
   if(source.referer)params.set('referer',source.referer);
@@ -258,7 +259,7 @@ function renderSourceButtons(channel) {
       state.sourceIndex = Number(btn.dataset.index);
       state.retrying = false;
       renderSourceButtons(channel);
-      playCurrentSource(state.channels.find(c=>c.id===channel.id)||channel);
+      playCurrentSource(state.channels.find(c=>c.id===channel.id)||channel,isVouVer(sources[state.sourceIndex])?1:0);
     });
   });
 }
@@ -284,6 +285,10 @@ function stopCrmPlayer() {
   $('#video').style.removeProperty('display');
 }
 
+function liveSourceEligible(s,stage){
+  if(isVouVer(s))return liveVodValid!==false&&stage===1;
+  return stage===0||/^https?:\/\//i.test(s.url);
+}
 function liveLoading(show){const el=document.getElementById("liveLoading");if(el)el.hidden=!show;}
 function playCurrentSource(channel,stage=0) {
   liveLoading(false);
@@ -320,6 +325,13 @@ function playCurrentSource(channel,stage=0) {
   }
 
   if(!sources[state.sourceIndex])state.sourceIndex=0;
+  while(stage<3){
+    while(state.sourceIndex<sources.length&&!liveSourceEligible(sources[state.sourceIndex],stage))state.sourceIndex++;
+    if(state.sourceIndex<sources.length)break;
+    stage++;state.sourceIndex=0;
+  }
+  if(stage===3){state.liveExhausted=true;state.retrying=false;placeholder.style.display='flex';message.textContent='Todas as fontes falharam.';return;}
+  renderSourceButtons(channel);
   const source = sources[state.sourceIndex];
   state.activeLiveSource={channelId:channel.id,source:{...source}};
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
@@ -339,7 +351,7 @@ function playCurrentSource(channel,stage=0) {
     const latest=state.channels.find(c=>c.id===channel.id)||channel;
     const idx=latest.sources.findIndex(s=>sameLiveSource(s,state.activeLiveSource?.source));
     let nextStage=stage, nextIndex=idx+1;
-    const eligible=s=> (liveVodValid!==false||!isVouVer(s)) && (nextStage===0||/^https?:\/\//i.test(s.url));
+    const eligible=s=>liveSourceEligible(s,nextStage);
     while(nextStage<3){
       while(nextIndex<latest.sources.length&&!eligible(latest.sources[nextIndex]))nextIndex++;
       if(nextIndex<latest.sources.length)break;
@@ -557,7 +569,8 @@ loadChannels();
 function showExternalFallback(channel, reason) {
   const wrap = document.querySelector('.video-wrap');
   document.getElementById('externalFallback')?.remove();
-  const url = (channel.sources || [])[state.sourceIndex]?.url;
+  const source = (channel.sources || [])[state.sourceIndex];
+  const url = source && !isVouVer(source) ? source.url : null;
   const box = document.createElement('div');
   box.id = 'externalFallback';
   box.className = 'external-fallback';
@@ -709,7 +722,7 @@ function applyLiveRenewal(map){
  if(liveVodValid===false)return;
  const current=state.channels.find(c=>c.id===state.selected),active=state.activeLiveSource?.source;let restart=false;
  for(const c of state.channels)for(const s of c.sources||[]){const id=vouverStreamId(s),next=id&&map[id];if(next&&next!==s.url){if(sameLiveSource(s,active))restart=true;s.url=next}}
- if(restart&&current){const idx=current.sources.findIndex(s=>sameLiveSource(s,active));if(idx>=0){state.sourceIndex=idx;state.retrying=false;renderSourceButtons(current);playCurrentSource(current)}}
+ if(restart&&current){const idx=current.sources.findIndex(s=>sameLiveSource(s,active));if(idx>=0){state.sourceIndex=idx;state.retrying=false;renderSourceButtons(current);playCurrentSource(current,isVouVer(current.sources[idx])?1:0)}}
 }
 async function refreshLiveCredentials(){
  if(liveRefreshBusy)return;
