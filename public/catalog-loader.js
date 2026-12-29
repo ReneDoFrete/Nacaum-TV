@@ -1,6 +1,5 @@
 (()=>{
- let pending,worker,seq=0,loadedAt=0;
- const TTL=7200000;
+ let pending,worker,seq=0;
  const requests=new Map();
  const fetchAll=()=>fetch('/api/vod-index').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});
  function call(op,q){
@@ -14,13 +13,13 @@
   });
  }
  window.nacaumInvalidateCatalog=()=>{
-  pending=null;loadedAt=0;
+  pending=null;
   if(worker){worker.terminate();worker=null;}
   for(const r of requests.values())r.reject(new Error('Catálogo atualizado'));
   requests.clear();
   window.dispatchEvent(new Event('nacaum-catalog-invalidated'));
  };
- window.nacaumCatalog=()=>{if(loadedAt&&Date.now()-loadedAt>=TTL){pending=null;loadedAt=0;}return pending??=(typeof Worker==='undefined'?fetchAll():call('all')).then(items=>{loadedAt=Date.now();return items}).catch(e=>{pending=null;throw e});};
+ window.nacaumCatalog=()=>pending??=(typeof Worker==='undefined'?fetchAll():call('all')).catch(e=>{pending=null;throw e});
  window.nacaumSearchCatalog=async q=>typeof Worker!=='undefined'?call('search',q):(await window.nacaumCatalog()).filter(i=>String(i.title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)).slice(0,65);
  window.nacaumYield=()=>new Promise(r=>setTimeout(r,0));
 })();
