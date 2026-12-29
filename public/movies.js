@@ -83,7 +83,8 @@ function scheduleDoomsdayRetry(){
   doomsdayRetryTimer=null;
   if($('#cinema').hidden||!isDoomsday())return;
   if(!st.sources.length){scheduleDoomsdayRetry();return}
-  const index=(sourceIndex+1)%st.sources.length;
+  const index=Array.from({length:st.sources.length},(_,i)=>(sourceIndex+1+i)%st.sources.length).find(i=>!blocked(i,0));
+  if(index===undefined){playerMessage("Nenhuma fonte com vídeo disponível.");return;}
   playSource(index,true,0);
  },wait);
 }
@@ -127,7 +128,7 @@ function watchHealth(attempt){
 }
 function playbackUrl(original,stage){
  if(stage===0||isVodUrl(original))return original;
- return `${stage===1?'/api/proxy':'/api/proxy2'}?${new URLSearchParams({url:original})}`;
+ return `${stage===1?'/api/proxy2':'/api/proxy'}?${new URLSearchParams({url:original})}`;
 }
 function playerMessage(message){$('#moviePlayerMsg').textContent=message||'';$('#cinema').classList.toggle('has-player-message',!!message)}
 function clearSourceTimer(){if(sourceTimer){clearTimeout(sourceTimer);sourceTimer=null}}
@@ -140,16 +141,17 @@ function nextSource(reason){
   if(hadAlreadyPlayed&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
   sourceStarted=false;v.pause();
   // Esgota os modos do mesmo servidor antes de reconectar em outro.
-  if(proxyStage<2&&!isVodUrl(st.sources[sourceIndex])){playSource(sourceIndex,true,proxyStage+1);return;}
+  if(reason!=='audio-only'&&proxyStage<2&&!isVodUrl(st.sources[sourceIndex])){playSource(sourceIndex,true,proxyStage+1);return;}
   // Na entrada e durante a reprodução, percorre os servidores e tenta
   // reconectar continuamente até uma fonte voltar.
+  if(reason==='audio-only'){healthRecord(sourceIndex,proxyStage,reason);const next=st.sources.findIndex((_,i)=>i>sourceIndex&&!blocked(i,0));if(next>=0){playSource(next,true,0);return;}}
   scheduleDoomsdayRetry();
   return;
  }
  sourceChanging=true;loadingClock();clearHealth();clearSourceTimer();
  const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
  // Tenta os três modos da mesma fonte antes de avançar.
- if(proxyStage<2&&!isVodUrl(st.sources[sourceIndex])){playSource(sourceIndex,true,proxyStage+1);return;}
+ if(reason!=='audio-only'&&proxyStage<2&&!isVodUrl(st.sources[sourceIndex])){playSource(sourceIndex,true,proxyStage+1);return;}
  healthRecord(sourceIndex,proxyStage,reason);
  for(let i=sourceIndex+1;i<st.sources.length;i++){
   if(blocked(i,0))continue;
@@ -210,7 +212,7 @@ function playSource(index,auto=false,stage=0){
  video.pause();video.removeAttribute('src');video.load();
  $('#sourceSelect').value=String(index);$('#sourceLabel').textContent=`${isDoomsday()?'Servidor':'Fonte'} ${index+1}/${st.sources.length}`;
  $('#cinema').classList.remove('player-exhausted');
- playerMessage(`${['Acesso direto','Proxy principal','Proxy2'][stage]}: servidor ${index+1}/${st.sources.length}…`);
+ playerMessage(`${['Acesso direto','Proxy2','Proxy principal'][stage]}: servidor ${index+1}/${st.sources.length}…`);
  // O tempo limite só detecta falhas iniciais; buffering posterior é tratado pelo próprio player.
  sourceTimer=setTimeout(()=>{if(attempt===sourceAttempt&&!sourceStarted)nextSource('timeout')},isDoomsday()?15000:16000);
  if(/\.m3u8(?:\?|$)/i.test(originalUrl)&&window.Hls?.isSupported()){

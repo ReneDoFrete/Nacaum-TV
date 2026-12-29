@@ -26,7 +26,7 @@ function buildStreamUrl(source,stage=0) {
   const params=new URLSearchParams({url:source.url});
   if(source.referer)params.set('referer',source.referer);
   if(source.userAgent)params.set('ua',source.userAgent);
-  return `${stage===1?'/api/proxy':'/api/proxy2'}?${params}`;
+  return `${stage===1?'/api/proxy2':'/api/proxy'}?${params}`;
 }
 
 async function loadChannels() {
@@ -284,7 +284,9 @@ function stopCrmPlayer() {
   $('#video').style.removeProperty('display');
 }
 
+function liveLoading(show){const el=document.getElementById("liveLoading");if(el)el.hidden=!show;}
 function playCurrentSource(channel,stage=0) {
+  liveLoading(false);
   const epoch=state.playEpoch=(state.playEpoch||0)+1;
   state.liveExhausted=false;
   document.getElementById('liveVodOutage')?.remove();
@@ -323,35 +325,30 @@ function playCurrentSource(channel,stage=0) {
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
   const proxiedUrl = buildStreamUrl(source,stage);
 
+  liveLoading(true);
   placeholder.style.display = "none";
   document.getElementById("liveVodOutage")?.remove();
   document.getElementById("externalFallback")?.remove();
-  message.textContent = `${["Acesso direto","Proxy principal","Proxy2"][stage]}: ${label} (${state.sourceIndex + 1}/${sources.length})…`;
+  message.textContent = `${["Acesso direto","Proxy2","Proxy principal"][stage]}: ${label} (${state.sourceIndex + 1}/${sources.length})…`;
 
   const tryNextSource = (reason) => {
     if (epoch!==state.playEpoch || state.retrying || state.selected !== channel.id) return;
     state.retrying = true;
     clearTimers();
 
-    if(stage<2&&/^https?:\/\//i.test(source.url)){
-      state.retrying=false;
-      playCurrentSource(channel,stage+1);
-      return;
-    }
     const latest=state.channels.find(c=>c.id===channel.id)||channel;
     const idx=latest.sources.findIndex(s=>sameLiveSource(s,state.activeLiveSource?.source));
-    if (idx + 1 < latest.sources.length) {
-      state.sourceIndex=idx+1;
+    let nextStage=stage, nextIndex=idx+1;
+    const eligible=s=> (liveVodValid!==false||!isVouVer(s)) && (nextStage===0||/^https?:\/\//i.test(s.url));
+    while(nextStage<3){
+      while(nextIndex<latest.sources.length&&!eligible(latest.sources[nextIndex]))nextIndex++;
+      if(nextIndex<latest.sources.length)break;
+      nextStage++;nextIndex=0;
+    }
+    if(nextStage<3){
+      state.sourceIndex=nextIndex;state.retrying=false;
       renderSourceButtons(latest);
-      message.textContent = `${reason} Alternando para o próximo servidor...`;
-      setTimeout(() => {
-        if(epoch!==state.playEpoch||state.selected!==channel.id)return;
-        const current=state.channels.find(c=>c.id===channel.id)||latest;
-        const nextIndex=current.sources.findIndex(s=>sameLiveSource(s,latest.sources[idx+1]));
-        state.sourceIndex=nextIndex>=0?nextIndex:0;
-        state.retrying = false;
-        playCurrentSource(current);
-      }, 300);
+      playCurrentSource(latest,nextStage);
     } else {
       state.liveExhausted=true;
       state.retrying = false;
@@ -457,6 +454,8 @@ function playCurrentSource(channel,stage=0) {
         const now = performance.now();
         const media = document.querySelector('#crmPlayerHost video');
         const status = player.getState();
+        if(status==='playing'&&media?.videoWidth>0&&media.readyState>=2)liveLoading(false);
+        else if(status==='buffering')liveLoading(true);
         if (media && Number.isFinite(media.currentTime)) {
           const pos = media.currentTime;
           if (lastPosition === null || Math.abs(pos - lastPosition) > 0.1) {
@@ -494,6 +493,9 @@ function playCurrentSource(channel,stage=0) {
     return;
   }
 
+  video.onplaying=()=>{if(epoch===state.playEpoch)liveLoading(false);};
+  video.onwaiting=()=>{if(epoch===state.playEpoch&&!video.paused)liveLoading(true);};
+  video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   if (window.Hls && Hls.isSupported()) {
     state.hls = new Hls({
       enableWorker: true,
@@ -533,6 +535,7 @@ function playCurrentSource(channel,stage=0) {
     startVideoValidation();
     video.onerror = () => {if(epoch===state.playEpoch)tryNextSource('Erro nativo.');};
   } else {
+    liveLoading(false);
     message.textContent = "Navegador sem suporte a HLS.";
     placeholder.style.display = "flex";
   }
@@ -664,6 +667,7 @@ function liveOutageNotice(text){
  liveOutageNotice.timer=setTimeout(()=>el.remove(),11000);
 }
 function stopLivePlayback(){
+ liveLoading(false);
  state.playEpoch=(state.playEpoch||0)+1;
  state.activeLiveSource=null;state.retrying=false;
  clearTimers();stopCrmPlayer();
