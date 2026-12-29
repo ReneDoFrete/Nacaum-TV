@@ -1,0 +1,13 @@
+CATÁLOGO VOD — instalação obrigatória antes do deploy Pages
+O serviço Python atual na porta 3102 permanece intacto. Não execute o server.mjs antigo.
+Copie vod-sync/catalog-service.mjs, lib/vod-merge.js e public/{catalog-index.json,vod-category-snapshot.json,category-summary-base.json} para as respectivas pastas do projeto na VPS (preserve a estrutura). Node 20+.
+Na raiz do projeto na VPS:
+  read -rs -p 'VOUVER_TOKEN: ' VOUVER_TOKEN; echo; export VOUVER_TOKEN
+  pm2 start vod-sync/catalog-service.mjs --name nacaum-catalog --update-env
+  pm2 save
+  pm2 logs nacaum-catalog --lines 20
+Em outro terminal, crie um túnel separado (preferencialmente nomeado):
+  cloudflared tunnel --url http://127.0.0.1:3103
+Configure VOD_CATALOG_URL no Cloudflare Pages com a URL HTTPS desse túnel, sem /catalog. Preserve VOD_SYNC_URL e VOUVER_TOKEN existentes. Faça novo deploy.
+Teste na VPS: curl -fsS -H "Authorization: Bearer $VOUVER_TOKEN" http://127.0.0.1:3103/version
+O serviço verifica a versão a cada minuto, mescla na VPS, mantém o último resultado em RAM durante falhas e entrega JSON pronto. Cache HTTP e memória do navegador: 2 horas. Se reiniciar e a origem estiver indisponível, retorna 503 até a primeira sincronização; não entrega catálogo parcial. As contagens usam o snapshot original do projeto, não a consulta remota ao catálogo original. O cron antigo passa a verificar a disponibilidade do serviço, sem mesclagem no Worker. Endpoints legados de fontes/episódios ainda podem interpretar o índice completo; não foram reestruturados nesta versão.
