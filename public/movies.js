@@ -1,4 +1,4 @@
-let vodFailures=0,vodLastCheck=0;
+let vodConfirmedAt=0;
 let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false;
 let vodUnavailable=true,vodInterrupted=false,vodOutageLastLabel='';
 let vodRecoveryBusy=false;
@@ -283,7 +283,9 @@ $('#movieVideo').onclick=()=>{$('#cinema').classList.toggle('show-controls')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#cinema').hidden){if(!document.fullscreenElement)closeCinema()}else closeModal()}});
 const letters=$('#letters');if(letters)for(const l of ['#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']){const b=document.createElement('button');b.textContent=l;b.dataset.letter=l;b.onclick=()=>loadCategory(st.category,l);letters.appendChild(b)}
 const params=new URLSearchParams(location.search);const initialCategory=params.get('category');const initialLetter=params.get('letter')||'A';const initialTitle=params.get('title');
+async function startInitialCatalog(){await refreshVodGeneration();
 if($('#movieSearch')&&initialCategory&&['movie','series','anime','dorama','kids','novela'].includes(initialCategory)){loadCategory(initialCategory,initialLetter).then(async()=>{if(initialTitle){let item=st.items.find(x=>VodIdentity.names(x).some(n=>normTitle(n)===normTitle(initialTitle)));if(!item){metadataIndex ||=await window.nacaumCatalog();const m=metadataIndex.find(x=>(['anime','dorama','kids','novela'].includes(initialCategory)||x.type===(initialCategory==='series'?'series':initialCategory))&&VodIdentity.names(x).some(n=>normTitle(n)===normTitle(initialTitle)));if(m){item={...m,key:'direct',sources:{dub:[],leg:[]}};st.items.push(item)}}if(item)openItem(item)}})}else if($('#movieSearch')) loadCategory('home');
+}
 
 // Permite que os carrosséis abram o perfil sem recarregar a página.
 window.nacaumOpenCatalogItem=async function(entry){const i={...entry,type:entry.type==='movie'?'movie':'tv',category:entry.category||entry.type,key:'shelf-'+Math.random().toString(36).slice(2),sources:entry.sources||{dub:[],leg:[]}};st.category=i.category||'home';await openItem(i)};
@@ -339,6 +341,7 @@ function hideMovieVodOutage(){
  $('#cinema').classList.remove('vod-outage');
 }
 function removeInvalidVod(){
+ window.nacaumVodValid=false;
  const video=$('#movieVideo'),wasPlaying=!$('#cinema').hidden;
  const selectedSource=st.sources[sourceIndex];
  const active=wasPlaying&&isVodUrl(selectedSource);
@@ -424,27 +427,18 @@ async function recoverMovieVod(){
  finally{vodRecoveryBusy=false}
 }
 async function refreshVodGeneration(){
- if(vodGenerationBusy||Date.now()-vodLastCheck<60000)return;
- vodLastCheck=Date.now();vodGenerationBusy=true;
+ if(vodGenerationBusy)return;
+ vodGenerationBusy=true;
  try{
-  let d;
-  try{
-   const r=await fetch('https://specified-farming-incorporated-limits.trycloudflare.com/vod/version',{headers:{Authorization:'Bearer 3da7122f994df6e398118dceb58b9be59e843fae458bbab8fb91fc6307272fd5'},cache:'no-store',signal:AbortSignal.timeout(20000)});
-   if(!r.ok)throw Error('HTTP '+r.status);d=await r.json();
-  }catch{
-   // Compatibilidade quando o túnel não permite CORS.
-   const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store',signal:AbortSignal.timeout(25000)});
-   if(!r.ok)throw Error('Status VOD indisponível');d=await r.json();
-   if(d.uncertain)throw Error('Consulta à VPS indisponível');
-  }
-  if(d.valid!==false&&!(d.valid===true&&d.version))throw Error('Resposta inválida');
-  vodFailures=0;
+  const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store'});
+  if(!r.ok)throw Error('Status VOD indisponível');
+  const d=await r.json();
   if(d.valid!==true){
    if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
    return;
   }
   const wasUnavailable=vodUnavailable===true,previous=vodGeneration;
-  vodUnavailable=false;vodGeneration=d.version||null;
+  window.nacaumVodValid=true;vodUnavailable=false;vodGeneration=d.version||null;vodConfirmedAt=Number(d.confirmedAt)||Date.now();
   if(wasUnavailable){
    metadataIndex=null;window.nacaumInvalidateCatalog?.();
    if(!$('#movieModal').hidden&&$('#cinema').hidden&&st.selected){void openItem(st.selected);}
@@ -460,11 +454,10 @@ async function refreshVodGeneration(){
   const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
   vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
  }catch(e){
-  vodFailures++;
-  console.warn('[VOD] Falha '+vodFailures+'/11:',e.message);
-  if(vodFailures>=11&&vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
+  console.warn('[VOD] Verificação temporariamente indisponível:',e.message);
+  if(vodUnavailable!==true && Date.now()-vodConfirmedAt>=600000){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
  }finally{vodGenerationBusy=false;}
 }
-void refreshVodGeneration();
+void startInitialCatalog();
 setInterval(refreshVodGeneration,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVodGeneration()});

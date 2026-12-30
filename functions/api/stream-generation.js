@@ -6,7 +6,9 @@ export async function onRequestGet({env,request}){
  try{
   if(kind==='vod'){
    const v=await vodStatus(env);
-   return Response.json(v,{headers});
+   if(!v)return Response.json({valid:null,version:null,error:'verificação indisponível'},{status:503,headers});
+   const valid=!!(v.version&&v.valid===true);
+   return Response.json({valid,version:valid?String(v.version||''):null,confirmedAt:v.confirmedAt||null},{headers});
   }
   if(!env.VOUVER_SYNC_URL||!env.VOUVER_TOKEN)throw Error('Sync não configurado');
   const r=await fetch(env.VOUVER_SYNC_URL,{headers:{Authorization:'Bearer '+env.VOUVER_TOKEN},signal:AbortSignal.timeout(12000),cache:'no-store'});

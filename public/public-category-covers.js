@@ -15,7 +15,8 @@
   }
  }
  show(base,false);
- async function refresh(){try{const r=await fetch('/api/vod-summary');if(r.ok)show(await r.json(),true)}catch{}}
- window.addEventListener('nacaum-vod-status',e=>{if(e.detail?.valid===false)show(base,false);else void refresh();});
- refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
+ let revision=0, allowed=false;
+ async function refresh(){if(!allowed)return;const n=++revision;try{const r=await fetch('/api/vod-summary',{cache:'no-store'});if(r.ok){const data=await r.json();if(allowed&&n===revision)show(data,true)}}catch{}}
+ window.addEventListener('nacaum-vod-status',e=>{allowed=e.detail?.valid===true;revision++;if(!allowed)show(base,false);else void refresh();});
+ allowed=window.nacaumVodValid===true;refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
 })();

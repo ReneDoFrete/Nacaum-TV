@@ -44,6 +44,10 @@ export class EventsLock {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
+      if(event.cron==='* * * * *'){
+        const r=await fetch(`${env.EVENTS_SITE_URL}/api/stream-generation?kind=vod`,{cache:'no-store'});
+        await r.text();return;
+      }
       const path = event.cron === '*/15 * * * *' ? '/refresh/events' : '/refresh/vod';
       const response = await env.EVENTS_LOCK.get(env.EVENTS_LOCK.idFromName(path))
         .fetch(`https://internal${path}`);
