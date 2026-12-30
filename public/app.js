@@ -511,6 +511,7 @@ function playCurrentSource(channel,stage=0) {
   video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   if (window.Hls && Hls.isSupported()) {
     state.hls = new Hls({
+      ...(window.NacaumDVR ? {fLoader:window.NacaumDVR.fragmentLoader()} : {}),
       enableWorker: true,
       lowLatencyMode: true,
       manifestLoadingTimeOut: 8000,
