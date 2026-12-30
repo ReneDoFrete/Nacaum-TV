@@ -8,6 +8,10 @@ export class EventsLock {
       const path = new URL(request.url).pathname;
       const headers = { Authorization: `Bearer ${this.env.EVENTS_CRON_SECRET}` };
 
+      if(path === '/refresh/channels'){
+        const r=await fetch(`${this.env.EVENTS_SITE_URL}/api/channels`,{method:'POST',headers});
+        const body=await r.text();console.log('[CHANNELS]',r.status,body);return new Response(body,{status:r.status});
+      }
       if (path === '/refresh/events') {
         const response = await fetch(`${this.env.EVENTS_SITE_URL}/api/events-snapshot`, {
           method: 'POST', headers
@@ -46,7 +50,9 @@ export default {
     ctx.waitUntil((async () => {
       if(event.cron==='* * * * *'){
         const r=await fetch(`${env.EVENTS_SITE_URL}/api/stream-generation?kind=vod`,{cache:'no-store'});
-        await r.text();return;
+        await r.text();
+        const c=await env.EVENTS_LOCK.get(env.EVENTS_LOCK.idFromName('/refresh/channels')).fetch('https://internal/refresh/channels');
+        await c.text();return;
       }
       const path = event.cron === '*/15 * * * *' ? '/refresh/events' : '/refresh/vod';
       const response = await env.EVENTS_LOCK.get(env.EVENTS_LOCK.idFromName(path))

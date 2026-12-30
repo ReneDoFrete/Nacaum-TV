@@ -32,7 +32,7 @@ function buildStreamUrl(source,stage=0) {
 
 async function loadChannels() {
   try {
-    const response = await fetch("/channels.json", {cache:"no-store"});
+    const response = await fetch("/api/channels?noVod=1", {cache:"no-store"});
     if (!response.ok) throw new Error("Falha ao carregar canais");
     state.channels = (await response.json()).filter(c=>!hiddenLiveChannel(c));
     baseChannelIds = new Set(state.channels.map(c=>c.id));
@@ -48,7 +48,6 @@ async function loadChannels() {
       if (initial) selectChannel(initial.id);
     }
     // Saimo fica disponível mesmo que o VOD esteja fora; não aguarda 8 mil fontes.
-    void loadAdditionalChannels({noVod:true});
     void refreshLiveCredentials();
   } catch (error) {
     $("#channelList").innerHTML = `<div class="empty">${escapeHtml(error.message)}.</div>`;

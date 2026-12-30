@@ -1,21 +1,17 @@
-import { vodAvailable } from './vod-extra.js';
-import { loadVouVer } from '../../lib/vouver-catalog.js';
-import { loadCatalog } from '../../lib/channel-catalog.js';
+import {getChannels,refreshChannels} from '../../lib/channel-snapshot.js';
 export async function onRequest(context) {
   const urlObj = new URL(context.request.url);
   
   // Rota: /api/channels
   if (urlObj.pathname.endsWith('/channels')) {
-    const response = await context.env.ASSETS.fetch(new URL('/channels.json', urlObj.origin));
-    if (!response.ok) return response;
-    const base = await loadCatalog(await response.json(), context.env);
-    // O Saimo é independente do VOD: disponibiliza a lista mesmo nas quedas do VouVer.
-    let channels=base;
-    let partial=false;
-    if(urlObj.searchParams.get('noVod')!=='1' && await vodAvailable(context.env)){
-      try{channels=await loadVouVer(base,context.env,{strict:true});}catch(e){partial=true;console.warn('[channels] VouVer:',e.message);}
-    }
-    return Response.json(channels, {headers:{'Cache-Control':'no-store, no-cache, must-revalidate','X-Catalog-Partial':partial?'1':'0'}});
+    try {
+      if(context.request.method==='POST'){
+        if(!context.env.EVENTS_CRON_SECRET||context.request.headers.get('Authorization')!==`Bearer ${context.env.EVENTS_CRON_SECRET}`)return new Response('Unauthorized',{status:401});
+        return Response.json(await refreshChannels(context.env,context.request));
+      }
+      const {channels,partial}=await getChannels(context.env,context.request,urlObj.searchParams.get('noVod')==='1');
+      return Response.json(channels,{headers:{'Cache-Control':'no-store','X-Catalog-Partial':partial?'1':'0'}});
+    }catch(e){console.warn('[channels]',e.message);return Response.json({error:'Catálogo temporariamente indisponível'},{status:503});}
   }
 
   // Rota: /api/proxy
