@@ -337,7 +337,7 @@ function playCurrentSource(channel,stage=0) {
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
   const proxiedUrl = buildStreamUrl(source,stage);
   const dvrKey=channel.id+":"+source.url;
-  if(window.NacaumDVR?.key()!==dvrKey)window.NacaumDVR?.reset();
+  if(window.NacaumDVR?.key()!==dvrKey){window.NacaumDVR?.reset();state.dvrRetriedKey=null;}
 
   liveLoading(true);
   placeholder.style.display = "none";
@@ -349,6 +349,9 @@ function playCurrentSource(channel,stage=0) {
     if (epoch!==state.playEpoch || state.retrying || state.selected !== channel.id) return;
     state.retrying = true;
     clearTimers();
+    if(window.NacaumDVR?.key()===dvrKey && !/Codec|H.265/.test(reason) && state.dvrRetriedKey!==dvrKey){
+      state.dvrRetriedKey=dvrKey;window.NacaumDVR.markStall();state.retrying=false;playCurrentSource(channel,stage);return;
+    }
 
     const latest=state.channels.find(c=>c.id===channel.id)||channel;
     const idx=latest.sources.findIndex(s=>sameLiveSource(s,state.activeLiveSource?.source));
@@ -390,7 +393,7 @@ function playCurrentSource(channel,stage=0) {
       if(epoch!==state.playEpoch||state.selected!==channel.id)return;
       if(video.paused){lastMovement=Date.now();return;}
       if(Number.isFinite(video.currentTime)&&Math.abs(video.currentTime-lastPosition)>.15){
-       lastPosition=video.currentTime;lastMovement=Date.now();return;
+       lastPosition=video.currentTime;lastMovement=Date.now();if(video.currentTime>30)state.dvrRetriedKey=null;return;
       }
       if(Date.now()-lastMovement>=18000)tryNextSource('Transmissão travada.');
     },4000);
