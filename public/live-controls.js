@@ -639,8 +639,10 @@
   };
   updateMuteIcon(video.muted);
   $('liveVolume').oninput = event => {
-    video.volume = Number(event.target.value) / 100;
-    video.muted = false;
+    const target=activeVideo();
+    target.volume = Number(event.target.value) / 100;
+    target.muted = false;
+    video.volume=target.volume;
     crm()?.setVolume(Math.round(video.volume * 100));
     crm()?.setMute(false);
 
@@ -650,13 +652,15 @@
   };
 
   $('toggleMute').onclick = () => {
-    video.muted = !video.muted;
-    crm()?.setMute(video.muted);
-
-    updateMuteIcon(video.muted);
+    if(matchMedia('(hover: none), (pointer: coarse)').matches){$('volumeControl').classList.toggle('volume-open');showUI();return;}
+    const target=activeVideo();target.muted=!target.muted;
+    crm()?.setMute(target.muted);
+    updateMuteIcon(target.muted);
 
     showUI();
   };
+
+  document.addEventListener('pointerdown',e=>{if(!$('volumeControl').contains(e.target))$('volumeControl').classList.remove('volume-open');});
 
   /* ==========================================
      PLAY / PAUSE
