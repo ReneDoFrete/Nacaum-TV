@@ -291,6 +291,7 @@ function liveSourceEligible(s,stage){
 }
 function liveLoading(show){const el=document.getElementById("liveLoading");if(el)el.hidden=!show;}
 function playCurrentSource(channel,stage=0) {
+  window.NacaumDVR?.reset();
   liveLoading(false);
   const epoch=state.playEpoch=(state.playEpoch||0)+1;
   state.liveExhausted=false;
@@ -510,6 +511,7 @@ function playCurrentSource(channel,stage=0) {
   video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   if (window.Hls && Hls.isSupported()) {
     state.hls = new Hls({
+      ...(window.NacaumDVR ? {fLoader:window.NacaumDVR.fragmentLoader()} : {}),
       enableWorker: true,
       lowLatencyMode: true,
       manifestLoadingTimeOut: 8000,
@@ -539,6 +541,7 @@ function playCurrentSource(channel,stage=0) {
       }
     });
 
+    window.NacaumDVR?.start(state.hls);
     state.hls.loadSource(proxiedUrl);
     state.hls.attachMedia(video);
   } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
@@ -680,6 +683,7 @@ function liveOutageNotice(text){
  liveOutageNotice.timer=setTimeout(()=>el.remove(),11000);
 }
 function stopLivePlayback(){
+ window.NacaumDVR?.reset();
  liveLoading(false);
  state.playEpoch=(state.playEpoch||0)+1;
  state.activeLiveSource=null;state.retrying=false;
