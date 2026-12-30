@@ -355,6 +355,8 @@ function removeInvalidVod(){
  }
  if(st.selected){st.selected.sources=stripVodSources(st.selected.sources);}
  for(const ep of st.episodes)ep.sources=stripVodSources(ep.sources);
+ if(st.items.length){st.items=st.items.filter(x=>!x.vodNew);if($('#catalogSection')&&!$('#catalogSection').hidden)render(true);}
+ metadataIndex=null;window.nacaumInvalidateCatalog?.();
  window.dispatchEvent(new CustomEvent('nacaum-vod-status',{detail:{valid:false}}));
  if(active){
   healthSession++;sourceAttempt++;clearSourceTimer();clearHealth();
@@ -428,17 +430,19 @@ async function refreshVodGeneration(){
   if(!r.ok)throw Error('Status VOD indisponível');
   const d=await r.json();
   if(d.valid!==true){
-   if(d.valid!==false)return;
-   if(vodUnavailable!==true){vodUnavailable=true;removeInvalidVod();}
+   if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
    return;
   }
   const wasUnavailable=vodUnavailable===true,previous=vodGeneration;
   vodUnavailable=false;vodGeneration=d.version||null;
   if(wasUnavailable){
+   metadataIndex=null;window.nacaumInvalidateCatalog?.();
    if(!$('#movieModal').hidden&&$('#cinema').hidden&&st.selected){void openItem(st.selected);}
 
    window.dispatchEvent(new CustomEvent('nacaum-vod-status',{detail:{valid:true}}));
    await recoverMovieVod();
+   if(st.category!=='home'&&$('#cinema').hidden)void loadCategory(st.category,st.letter);
+   else if(st.category==='home')window.nacaumRenderDiscover?.('home');
    return;
   }
   if(!$('#cinema').hidden&&(vodInterrupted||$('#cinema').classList.contains('player-exhausted'))){await recoverMovieVod();return;}
@@ -447,6 +451,7 @@ async function refreshVodGeneration(){
   vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
  }catch(e){
   console.warn('[VOD] Verificação temporariamente indisponível:',e.message);
+  if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
  }finally{vodGenerationBusy=false;}
 }
 void refreshVodGeneration();

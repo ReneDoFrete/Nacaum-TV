@@ -7,7 +7,7 @@ export async function onRequestGet({env,request}){
   if(kind==='vod'){
    const v=await extra(env,'/version');
    if(!v)return Response.json({valid:null,version:null,error:'verificação indisponível'},{status:503,headers});
-   const valid=!!(v.version&&v.valid!==false);
+   const valid=!!(v.version&&v.valid===true);
    return Response.json({valid,version:valid?String(v.version||''):null},{headers});
   }
   if(!env.VOUVER_SYNC_URL||!env.VOUVER_TOKEN)throw Error('Sync não configurado');

@@ -16,5 +16,6 @@
  }
  show(base,false);
  async function refresh(){try{const r=await fetch('/api/vod-summary');if(r.ok)show(await r.json(),true)}catch{}}
+ window.addEventListener('nacaum-vod-status',e=>{if(e.detail?.valid===false)show(base,false);else void refresh();});
  refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
 })();

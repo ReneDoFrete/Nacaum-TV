@@ -6,6 +6,7 @@ const read=async(env,request,path)=>{const r=await asset(env,request,path);if(!r
 const response=x=>Response.json(x,{headers:{'Cache-Control':'no-store'}});
 async function saved(env){return env.DB.prepare('SELECT payload, version FROM vod_summary WHERE id=1').first()}
 export async function onRequestGet({env,request}){
+ if(!await vodAvailable(env))return response({...await read(env,request,'/category-summary-base.json'),vodUnavailable:true});
  try{const row=await saved(env);if(row){const data=JSON.parse(row.payload);if(data.updatedAt&&data.counts&&data.added)return response({...data,stale:!row.version.startsWith('original-counts-v4:')});}}catch(e){console.warn('VOD summary read',e.message)}
  return response({...await read(env,request,'/category-summary-base.json'),pending:true});
 }

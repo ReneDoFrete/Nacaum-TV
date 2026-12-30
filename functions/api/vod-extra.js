@@ -15,7 +15,7 @@ export async function extra(env,path,params=''){
 }
 export async function vodAvailable(env){
  const v=await extra(env,'/version');
- return !!(v?.version&&v.valid!==false);
+ return !!(v?.version&&v.valid===true);
 }
 export async function onRequestGet({env,request}){
  const p=new URL(request.url).searchParams,details=p.has('title')||p.has('id');
