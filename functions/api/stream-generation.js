@@ -1,11 +1,13 @@
-import {extra,vodAvailable} from './vod-extra.js';
+import {extra} from './vod-extra.js';
 export async function onRequestGet({env,request}){
  const kind=new URL(request.url).searchParams.get('kind');
  if(!['live','vod'].includes(kind))return new Response(null,{status:400});
  const headers={'Cache-Control':'no-store'};
  try{
   if(kind==='vod'){
-   const [v,valid]=await Promise.all([extra(env,'/version'),vodAvailable(env)]);
+   const v=await extra(env,'/version');
+   if(!v)return Response.json({valid:null,version:null,error:'verificação indisponível'},{status:503,headers});
+   const valid=!!(v.version&&v.valid!==false);
    return Response.json({valid,version:valid?String(v.version||''):null},{headers});
   }
   if(!env.VOUVER_SYNC_URL||!env.VOUVER_TOKEN)throw Error('Sync não configurado');

@@ -1,5 +1,4 @@
-// Validação centralizada do VOD: usa o status real do serviço de credenciais
-// via sincronizador VouVer, além do estado do sincronizador de filmes/séries.
+// O serviço VOD valida suas próprias credenciais e geração.
 export async function vodFetch(env,path,params='',headers={},method='GET'){
  if(!env.VOD_SYNC_URL||!env.VOUVER_TOKEN)return null;
  return fetch(env.VOD_SYNC_URL.replace(/\/$/,'')+path+(params?'?'+params:''),{
@@ -15,18 +14,8 @@ export async function extra(env,path,params=''){
  }catch{return null;}
 }
 export async function vodAvailable(env){
- if(!env.VOUVER_SYNC_URL||!env.VOUVER_TOKEN)return false;
- try{
-  // Leitura somente do cabeçalho: não baixa os milhares de canais na API do VOD.
-  const [v,live]=await Promise.all([
-   extra(env,'/version'),
-   fetch(env.VOUVER_SYNC_URL,{headers:{Authorization:'Bearer '+env.VOUVER_TOKEN},signal:AbortSignal.timeout(10000),cache:'no-store'})
-  ]);
-  const active=live.ok&&live.headers.get('X-VOD-Valid')==='true';
-  await live.body?.cancel();
-  // Compatível também com /version Python legado ({version}), após atualizar o vouver-sync.
-  return !!(active&&v?.version&&v.valid!==false);
- }catch{return false;}
+ const v=await extra(env,'/version');
+ return !!(v?.version&&v.valid!==false);
 }
 export async function onRequestGet({env,request}){
  const p=new URL(request.url).searchParams,details=p.has('title')||p.has('id');
