@@ -11,8 +11,9 @@ export async function extra(env,path,params=''){
  try{
   if(path!=='/version'&&!await vodAvailable(env))return null;
   const r=await vodFetch(env,path,params);
-  return r?.ok?await r.json():null;
- }catch{return null;}
+  if(!r?.ok){if(path==='/version')console.warn('[VOD probe] HTTP',r?.status||'sem configuração');return null;}
+  return await r.json();
+ }catch(e){if(path==='/version')console.warn('[VOD probe]',e.message);return null;}
 }
 export async function vodStatus(env){
  try{return await cachedVodStatus(env,()=>extra(env,'/version'));}catch(e){console.warn('[VOD status]',e.message);return null;}
