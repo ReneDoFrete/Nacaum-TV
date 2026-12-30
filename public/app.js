@@ -159,7 +159,7 @@ let additionalFetchGeneration=0;
 async function loadAdditionalChannels({noVod=false}={}){
  const generation=++additionalFetchGeneration;
  try {
-  const r=await fetch('/api/channels'+(noVod?'?noVod=1':''));
+  const r=await fetch('/api/channels'+(noVod?'?noVod=1':''),{cache:'no-store'});
   if(!r.ok)throw Error('HTTP '+r.status);
   const all=await r.json();if(!Array.isArray(all))throw Error('Catálogo inválido');
   const partial=r.headers.get('X-Catalog-Partial')==='1';
@@ -764,5 +764,5 @@ async function refreshLiveCredentials(){
 }
 setInterval(refreshLiveCredentials,60000);
 // Atualizações da lista do Saimo nunca dependem da saúde do VOD.
-setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid===false)void loadAdditionalChannels({noVod:true})},60000);
+setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid!==true)void loadAdditionalChannels({noVod:true})},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});

@@ -10,7 +10,7 @@ function ttlFor(request) {
 
   // Lista normal inclui fontes VouVer renováveis; 5 min reduz chamadas sem
   // deixar os endereços de transmissão desatualizados por muito tempo.
-  if (path === '/api/channels') return params.get('noVod') === '1' ? 7200 : 300;
+  if (['/api/channels','/api/channel-sources','/api/stream-generation'].includes(path)) return 0;
   if (path === '/api/guide') return 600;
   if (path === '/api/vod-index') return params.has('counts') ? 300 : 7200;
   if (path === '/api/vod-summary') return 300;
@@ -60,7 +60,7 @@ export async function onRequest(context) {
   // Cada requisição executa seu próprio context.next(). A Cache API continua
   // compartilhando respostas já armazenadas entre visitantes no mesmo PoP.
   const response = await context.next();
-  if (response.status !== 200 || response.headers.has('Set-Cookie')) return response;
+  if (response.status !== 200 || response.headers.has('Set-Cookie') || /no-store|private/i.test(response.headers.get('Cache-Control') || '')) return response;
 
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', `public, max-age=${ttl}, s-maxage=${ttl}, stale-while-revalidate=60`);
