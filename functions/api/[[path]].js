@@ -11,10 +11,11 @@ export async function onRequest(context) {
     const base = await loadCatalog(await response.json(), context.env);
     // O Saimo é independente do VOD: disponibiliza a lista mesmo nas quedas do VouVer.
     let channels=base;
+    let partial=false;
     if(urlObj.searchParams.get('noVod')!=='1' && await vodAvailable(context.env)){
-      try{channels=await loadVouVer(base,context.env,{strict:true});}catch{return Response.json({error:'Catálogo temporariamente indisponível'},{status:503,headers:{'Cache-Control':'no-store'}});}
+      try{channels=await loadVouVer(base,context.env,{strict:true});}catch(e){partial=true;console.warn('[channels] VouVer:',e.message);}
     }
-    return Response.json(channels, {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
+    return Response.json(channels, {headers:{'Cache-Control':'no-store, no-cache, must-revalidate','X-Catalog-Partial':partial?'1':'0'}});
   }
 
   // Rota: /api/proxy

@@ -163,6 +163,8 @@ async function loadAdditionalChannels({noVod=false}={}){
   const r=await fetch('/api/channels'+(noVod?'?noVod=1':''));
   if(!r.ok)throw Error('HTTP '+r.status);
   const all=await r.json();if(!Array.isArray(all))throw Error('Catálogo inválido');
+  const partial=r.headers.get('X-Catalog-Partial')==='1';
+  if(partial){noVod=true;additionalComplete=false;}
   if(generation!==additionalFetchGeneration)return;
   const old=new Map(state.channels.map(c=>[c.id,c]));
   
@@ -754,8 +756,8 @@ async function refreshLiveCredentials(){
   if(previous===false){
    liveOutageNotice('Servidor VOD restabelecido. Atualizando os canais disponíveis.');
    await loadAdditionalChannels();
-  }else if(!additionalComplete||changed){
-   void loadAdditionalChannels();
+  }else{
+   await loadAdditionalChannels();
   }
  }catch(e){
   if(liveVodValid!==false&&Date.now()-liveConfirmedAt>=600000){liveVodValid=false;liveLatestSources=null;revokeLiveVod();}
@@ -763,5 +765,5 @@ async function refreshLiveCredentials(){
 }
 setInterval(refreshLiveCredentials,60000);
 // Atualizações da lista do Saimo nunca dependem da saúde do VOD.
-setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid!==null)void loadAdditionalChannels({noVod:true})},60000);
+setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid===false)void loadAdditionalChannels({noVod:true})},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});
