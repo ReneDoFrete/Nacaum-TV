@@ -1,5 +1,6 @@
+let vodFailures=0,vodLastCheck=0;
 let vodGeneration=null,vodGenerationBusy=false,vodKeepPaused=false;
-let vodUnavailable=null,vodInterrupted=false,vodOutageLastLabel='';
+let vodUnavailable=true,vodInterrupted=false,vodOutageLastLabel='';
 let vodRecoveryBusy=false;
 const isVodUrl=url=>String(url||'').startsWith('/api/vod-stream?');
 const stripVodSources=s=>Object.fromEntries(['dub','leg'].map(k=>[k,(s?.[k]||[]).filter(url=>!isVodUrl(url))]));
@@ -423,12 +424,21 @@ async function recoverMovieVod(){
  finally{vodRecoveryBusy=false}
 }
 async function refreshVodGeneration(){
- if(vodGenerationBusy)return;
- vodGenerationBusy=true;
+ if(vodGenerationBusy||Date.now()-vodLastCheck<60000)return;
+ vodLastCheck=Date.now();vodGenerationBusy=true;
  try{
-  const r=await fetch('/api/stream-generation?kind=vod');
-  if(!r.ok)throw Error('Status VOD indisponível');
-  const d=await r.json();
+  let d;
+  try{
+   const r=await fetch('https://specified-farming-incorporated-limits.trycloudflare.com/vod/version',{headers:{Authorization:'Bearer 3da7122f994df6e398118dceb58b9be59e843fae458bbab8fb91fc6307272fd5'},cache:'no-store',signal:AbortSignal.timeout(20000)});
+   if(!r.ok)throw Error('HTTP '+r.status);d=await r.json();
+  }catch{
+   // Compatibilidade quando o túnel não permite CORS.
+   const r=await fetch('/api/stream-generation?kind=vod',{cache:'no-store',signal:AbortSignal.timeout(25000)});
+   if(!r.ok)throw Error('Status VOD indisponível');d=await r.json();
+   if(d.uncertain)throw Error('Consulta à VPS indisponível');
+  }
+  if(d.valid!==false&&!(d.valid===true&&d.version))throw Error('Resposta inválida');
+  vodFailures=0;
   if(d.valid!==true){
    if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
    return;
@@ -450,8 +460,9 @@ async function refreshVodGeneration(){
   const v=$('#movieVideo');if(sourceStarted&&Number.isFinite(v.currentTime))resumePosition=v.currentTime;
   vodKeepPaused=v.paused&&sourceStarted;health=new Set();playSource(sourceIndex,true,0);
  }catch(e){
-  console.warn('[VOD] Verificação temporariamente indisponível:',e.message);
-  if(vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
+  vodFailures++;
+  console.warn('[VOD] Falha '+vodFailures+'/11:',e.message);
+  if(vodFailures>=11&&vodUnavailable!==true){vodUnavailable=true;vodGeneration=null;removeInvalidVod();}
  }finally{vodGenerationBusy=false;}
 }
 void refreshVodGeneration();
