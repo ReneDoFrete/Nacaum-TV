@@ -1,3 +1,4 @@
+import { vodAvailable } from './vod-extra.js';
 import { loadVouVer } from '../../lib/vouver-catalog.js';
 import { loadCatalog } from '../../lib/channel-catalog.js';
 export async function onRequest(context) {
@@ -9,7 +10,10 @@ export async function onRequest(context) {
     if (!response.ok) return response;
     const base = await loadCatalog(await response.json(), context.env);
     // O Saimo é independente do VOD: disponibiliza a lista mesmo nas quedas do VouVer.
-    const channels = urlObj.searchParams.get('noVod') === '1' ? base : await loadVouVer(base, context.env);
+    let channels=base;
+    if(urlObj.searchParams.get('noVod')!=='1' && await vodAvailable(context.env)){
+      try{channels=await loadVouVer(base,context.env,{strict:true});}catch{return Response.json({error:'Catálogo temporariamente indisponível'},{status:503,headers:{'Cache-Control':'no-store'}});}
+    }
     return Response.json(channels, {headers:{'Cache-Control':'no-store, no-cache, must-revalidate'}});
   }
 
