@@ -38,8 +38,8 @@
   };
 
   const crm = () => appState().crmPlayer || null;
-  const activeVideo = () => document.querySelector('#crmPlayerHost video') || video;
-  const isPaused = () => { try { const player = crm(); if (player) return !['playing', 'buffering'].includes(player.getState()); } catch (_) {} return video.paused || video.ended; };
+  const activeVideo = () => window.NacaumDVR?.video() || document.querySelector('#crmPlayerHost video') || video;
+  const isPaused = () => { const replay=window.NacaumDVR?.video(); if(replay)return replay.paused; try { const player = crm(); if (player) return !['playing', 'buffering'].includes(player.getState()); } catch (_) {} return video.paused || video.ended; };
 
   const getChannels = () => {
     return appState().channels || [];
@@ -745,6 +745,7 @@
   syncPlaybackIcon();
 
   $('togglePlayback').onclick = async () => {
+    if(window.NacaumDVR?.toggle()){syncPlaybackIcon();showUI();return;}
     const player = crm();
     if (player) {
       if (isPaused()) player.play(true);
