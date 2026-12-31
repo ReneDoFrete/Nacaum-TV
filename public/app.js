@@ -81,7 +81,8 @@ function checkUrlChannel() {
 }
 
 function renderFilters() {
-  const cats = ["Todos", "Favoritos", ...new Set(state.channels.map((c) => c.category || "Outros"))];
+  const categories = [...new Set(state.channels.map((c) => c.category || "Outros"))];
+  const cats = ["Todos", "Favoritos", ...categories.filter(c => c === "+18"), ...categories.filter(c => c !== "+18")];
   $("#categoryFilters").innerHTML = cats
     .map((c) => `<button class="filter ${c === state.category ? "active" : ""}" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`)
     .join("");
