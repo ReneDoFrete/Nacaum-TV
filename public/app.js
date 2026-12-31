@@ -282,6 +282,7 @@ function isCrmLive(source) {
 }
 
 function stopCrmPlayer() {
+  window.NacaumDVR?.closeCrmReplay();
   state.crmCleanup?.();
   state.crmCleanup = null;
   if (state.crmPlayer) { try { state.crmPlayer.remove(); } catch {} state.crmPlayer = null; }
@@ -418,11 +419,13 @@ function playCurrentSource(channel,stage=0) {
     const player = window.jwplayer(host.id);
     state.crmPlayer = player;
     try {
+      const dvr = window.Hls?.isSupported() ? window.NacaumDVR : null;
+      dvr?.start(null,dvrKey);
       player.setup({
         file: proxiedUrl, type: 'hls', width: '100%', height: '100%',
         autostart: true, mute: video.muted, volume: Math.round(video.volume * 100),
         primary: 'html5', stretching: 'uniform', preload: 'auto',
-        hlsjsdefault: true, hlsjsConfig: { progressive: true, liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 6, maxLiveSyncPlaybackRate: 1.05, backBufferLength: 30 }
+        hlsjsdefault: true, hlsjsConfig: { ...(dvr ? { fLoader: dvr.fragmentLoader() } : {}), progressive: !dvr, liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 6, maxLiveSyncPlaybackRate: 1.05, backBufferLength: 30 }
       });
       let timer, pending, disposed = false, recovering = false;
       let lastPosition = null, lastMovement = performance.now();
