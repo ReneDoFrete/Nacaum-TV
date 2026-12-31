@@ -38,3 +38,12 @@
  @media(max-height:680px){#mobileQuickChannels{min-height:39px;}#mobileQuickChannels img{width:19px;height:19px;}body:has(#ao-vivo-page):not(.multi-active) .player-panel .video-wrap:not(:fullscreen){max-height:30dvh!important;}}
 }
 @media (min-width:801px), (orientation:landscape) {#mobileQuickChannels{display:none!important;}}
+#mobileQuickWrap{display:none;}
+@media (max-width:800px) and (orientation:portrait){
+ #mobileQuickWrap{display:flex;align-items:stretch;gap:4px;order:5!important;min-width:0;width:100%;}
+ #mobileQuickChannels{flex:1 1 0;min-width:0;scrollbar-width:none;overscroll-behavior-x:contain;}
+ #mobileQuickChannels::-webkit-scrollbar{display:none;}
+ #mobileQuickWrap .quick-arrow{flex:0 0 25px;min-width:0;padding:0;border:1px solid #254047;border-radius:8px;background:#102027;color:#2bdac3;font-size:25px;line-height:1;cursor:pointer;}
+ #mobileQuickWrap .quick-arrow:disabled{opacity:.3;cursor:default;}
+ body.multi-active #mobileQuickWrap{display:none!important;}
+}
