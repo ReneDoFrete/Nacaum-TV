@@ -13,30 +13,3 @@ body.dvr-behind #playerMessage,body.dvr-behind #liveLoading{visibility:hidden!im
 #dvrReplay{inset:auto;max-width:none;max-height:none;object-fit:contain}#dvrEditor{background:rgba(15,25,25,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}#dvrEditor::backdrop{background:#0005}#dvrEditor button{background:#ffffff18}#dvrPreview{aspect-ratio:16/9;object-fit:contain} .dvr-dot{display:inline-block!important;flex:0 0 8px;width:8px!important;height:8px!important;border-radius:50%;background:#ff394e;vertical-align:middle}#dvrLive.behind .dvr-dot{background:#fff}body:has(#ao-vivo-page) #liveControls #dvrLive{width:auto!important;min-width:76px!important;gap:6px!important}#dvrHistory .dvr-dot{margin-right:3px}
 /* V6: identidade visual Naçaum */
 .dvr-dot,#dvrLive i{background:#2bdac3;box-shadow:0 0 7px #2bdac399}#dvrLive.behind .dvr-dot,#dvrLive.behind i{background:#fff;box-shadow:none}#dvrEditor{background:rgba(15,25,25,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#dvrEditor::backdrop{background:#0003}#dvrClip:disabled{opacity:.4;cursor:not-allowed}
-/* Compact single-row toolbar on phones, including fullscreen. */
-@media(max-width:800px){
- body:has(#ao-vivo-page) #liveControls,body:has(#ao-vivo-page) .player-panel .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:1px!important;padding:4px!important;box-sizing:border-box!important;min-width:0!important;max-width:calc(100% - 12px)!important;}
- body:has(#ao-vivo-page) #liveControls > button,body:has(#ao-vivo-page) #liveControls #volumeControl{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;padding:0!important;margin:0!important;height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
- body:has(#ao-vivo-page) #liveControls #toggleMute{width:100%!important;min-width:0!important;padding:0!important;}
- body:has(#ao-vivo-page) #liveControls #dvrLive{flex:0 0 53px!important;width:53px!important;min-width:0!important;font-size:9px!important;gap:3px!important;white-space:nowrap!important;}
- body:has(#ao-vivo-page) #liveControls .live-divider,body:has(#ao-vivo-page) #liveControls .live-spacer,body:has(#ao-vivo-page) #toggleGuide span{display:none!important;}
- body:has(#ao-vivo-page) #liveControls svg{width:clamp(12px,4vw,19px)!important;height:clamp(12px,4vw,19px)!important;flex-shrink:0;}
- body:has(#ao-vivo-page) #liveControls [hidden]{display:none!important;}
- #dvrPanel{box-sizing:border-box!important;max-width:100%!important;}#dvrSeek{flex:1 1 0!important;width:0!important;min-width:0!important;}
- body:has(#ao-vivo-page) .player-panel,body:has(#ao-vivo-page) .channel-panel,body:has(#ao-vivo-page) .video-wrap{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
- body:has(#ao-vivo-page){overflow-x:hidden!important;}
-}
-/* Final mobile override: 12 controls, one row, including DVR. */
-@media(max-width:800px){
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls {
- display:flex!important;flex-flow:row nowrap!important;gap:1px!important;padding:3px!important;align-items:center!important;justify-content:space-between!important;grid-template-columns:none!important;
- }
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > button,
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > #volumeControl {
- flex:1 1 0px!important;width:0!important;min-width:0!important;max-width:none!important;min-height:30px!important;height:30px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;gap:0!important;
- }
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > #dvrLive {flex:0 0 48px!important;width:48px!important;min-width:0!important;font-size:9px!important;gap:2px!important;}
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls #toggleMute {width:100%!important;min-width:0!important;min-height:30px!important;padding:0!important;margin:0!important;}
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls svg {width:clamp(11px,3.6vw,17px)!important;height:clamp(11px,3.6vw,17px)!important;}
- body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > [hidden] {display:none!important;}
-}

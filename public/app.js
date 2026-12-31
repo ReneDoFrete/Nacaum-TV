@@ -111,24 +111,19 @@ function channelMarkup(c) {
     <div class="channel-info"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(program?.title || c.category || "Outros")}</small><span class="channel-program-progress" ${progress===null?'hidden':''} role="progressbar" aria-label="Progresso do programa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress??0)}"><span style="width:${progress??0}%"></span></span></div>
     <button class="fav ${state.favorites.has(c.id) ? "on" : ""}" data-fav="${escapeHtml(c.id)}" aria-label="Favoritar">${state.favorites.has(c.id) ? "♥" : "♡"}</button></div>`;
 }
-let visibleChannels=[], renderedCount=0;
-function appendVisibleChannels(){
- const host=$('#channelList');
- if(renderedCount>=visibleChannels.length)return;
- const end=Math.min(renderedCount+60,visibleChannels.length);
- host.insertAdjacentHTML('beforeend',visibleChannels.slice(renderedCount,end).map(channelMarkup).join(''));
- renderedCount=end;
+async function renderChannels() {
+  const generation = ++renderGeneration;
+  const host = $("#channelList"), top = host.scrollTop;
+  const list = state.channels.filter(matchesChannel);
+  $("#visibleCount").textContent = list.length;
+  host.innerHTML = list.length ? "" : '<div class="empty">Nenhum canal encontrado.</div>';
+  for (let i=0;i<list.length;i+=40) {
+    if (generation !== renderGeneration) return;
+    host.insertAdjacentHTML('beforeend', list.slice(i,i+40).map(channelMarkup).join(''));
+    if (top > host.scrollTop) host.scrollTop = top;
+    await yieldUI();
+  }
 }
-function renderChannels(){
- const host=$('#channelList'),top=host.scrollTop;
- const term=$('#channelSearch').value.trim().toLocaleLowerCase('pt-BR');
- visibleChannels=state.channels.filter(c=>(state.category==='Todos'||(state.category==='Favoritos'&&state.favorites.has(c.id))||(c.category||'Outros')===state.category)&&`${c.name} ${c.category||''}`.toLocaleLowerCase('pt-BR').includes(term));
- $('#visibleCount').textContent=visibleChannels.length;
- const keep=Math.min(visibleChannels.length,Math.max(60,Math.ceil(top/50)+60));
- host.innerHTML=visibleChannels.length?'':'<div class="empty">Nenhum canal encontrado.</div>';
- renderedCount=0;while(renderedCount<keep)appendVisibleChannels();host.scrollTop=top;
-}
-$('#channelList').addEventListener('scroll',()=>{const h=$('#channelList');if(h.scrollHeight-h.scrollTop-h.clientHeight<400)appendVisibleChannels();},{passive:true});
 $("#channelList").addEventListener('click', e => {
   const btn=e.target.closest('[data-fav]');
   if(btn){const id=btn.dataset.fav;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);localStorage.setItem('nacaum-favs',JSON.stringify([...state.favorites]));btn.classList.toggle('on',state.favorites.has(id));btn.textContent=state.favorites.has(id)?'♥':'♡';if(state.category==='Favoritos')renderChannels();return;}
@@ -353,7 +348,7 @@ function playCurrentSource(channel,stage=0) {
   placeholder.style.display = "none";
   document.getElementById("liveVodOutage")?.remove();
   document.getElementById("externalFallback")?.remove();
-  message.textContent = `${["Acesso direto","Proxy2","Proxy principal"][stage]}: ${label} (${state.sourceIndex + 1}/${(state.channels.find(c=>c.id===channel.id)?.sources||sources).length})…`;
+  message.textContent = `${["Acesso direto","Proxy2","Proxy principal"][stage]}: ${label} (${state.sourceIndex + 1}/${sources.length})…`;
 
   const tryNextSource = (reason) => {
     if (epoch!==state.playEpoch || state.retrying || state.selected !== channel.id) return;
@@ -521,7 +516,6 @@ function playCurrentSource(channel,stage=0) {
   }
 
   video.onplaying=()=>{if(epoch===state.playEpoch)liveLoading(false);};
-  video.ontimeupdate=()=>{if(epoch===state.playEpoch&&!video.paused&&video.readyState>=2&&video.videoWidth>0)liveLoading(false);};
   video.onwaiting=()=>{if(epoch===state.playEpoch&&!video.paused)liveLoading(true);};
   video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   if (window.Hls && Hls.isSupported()) {
@@ -542,7 +536,7 @@ function playCurrentSource(channel,stage=0) {
       }
 
       video.play().then(() => {
-        message.textContent = `Ao vivo • ${label} (${state.sourceIndex + 1}/${(state.channels.find(c=>c.id===channel.id)?.sources||sources).length})`;
+        message.textContent = `Ao vivo • ${label} (${state.sourceIndex + 1}/${sources.length})`;
       }).catch(() => {
         message.textContent = `${label}: clique em play para iniciar.`;
       });
@@ -726,7 +720,7 @@ function revokeLiveVod(){
  if(affected){stopLivePlayback();liveOutageNotice('Instabilidade no servidor VOD. Buscando outro servidor deste canal…');}
  for(const c of state.channels)c.sources=(c.sources||[]).filter(s=>!isVouVer(s));
  state.channels=state.channels.filter(c=>!hiddenLiveChannel(c)&&c.sources.length>0);
- vodLoadedVersion=null;additionalComplete=false;priorityDone.clear();priorityPending.clear();
+ additionalComplete=false;priorityDone.clear();priorityPending.clear();
  const current=state.channels.find(c=>c.id===state.selected);
  if(affected){
   if(current?.sources.length){outageChannelId=null;state.sourceIndex=0;state.retrying=false;playCurrentSource(current);renderSourceButtons(current);}
@@ -742,25 +736,6 @@ function applyLiveRenewal(map){
  const current=state.channels.find(c=>c.id===state.selected),active=state.activeLiveSource?.source;let restart=false;
  for(const c of state.channels)for(const s of c.sources||[]){const id=vouverStreamId(s),next=id&&map[id];if(next&&next!==s.url){if(sameLiveSource(s,active))restart=true;s.url=next}}
  if(restart&&current){const idx=current.sources.findIndex(s=>sameLiveSource(s,active));if(idx>=0){state.sourceIndex=idx;state.retrying=false;renderSourceButtons(current);playCurrentSource(current,isVouVer(current.sources[idx])?1:0)}}
-}
-let vodPageBusy=false,vodLoadedVersion=null;
-async function loadVodPages(){
- if(vodPageBusy||liveVodValid!==true||vodLoadedVersion===liveVersion)return;
- vodPageBusy=true;const generation=liveVersion;let snapshot=null,part=0;
- try{
-  const map=new Map(state.channels.map(c=>[c.id,c]));
-  while(liveVodValid===true&&liveVersion===generation){
-   const q=new URLSearchParams({part:String(part)});if(snapshot)q.set('version',snapshot);
-   const r=await fetch('/api/channels-vod?'+q,{cache:'no-store',signal:AbortSignal.timeout(45000)});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const d=await r.json();if(liveVodValid!==true||liveVersion!==generation)return;
-   if(d.valid!==true||d.pending)throw Error('VOD pendente');snapshot=d.version;
-   for(const incoming of d.channels){if(hiddenLiveChannel(incoming))continue;let c=map.get(incoming.id);if(!c){c={...incoming,sources:[]};map.set(c.id,c);state.channels.push(c);}appendLiveSources(c,incoming.sources);}
-   const current=map.get(state.selected);if(current){renderSourceButtons(current);if(state.liveExhausted&&current.sources.length){state.liveExhausted=false;state.sourceIndex=0;playCurrentSource(current);}}
-   $('#channelCount').textContent=`${state.channels.length} canal(is)`;renderFilters();renderChannels();
-   if(d.done){vodLoadedVersion=generation;additionalComplete=true;break;}part=d.next;await yieldUI();
-  }
- }catch(e){console.warn('[VOD lotes]',e.message);setTimeout(()=>{if(liveVodValid===true)void loadVodPages()},15000)}finally{vodPageBusy=false;}
 }
 async function refreshLiveCredentials(){
  if(liveRefreshBusy)return;
@@ -779,9 +754,9 @@ async function refreshLiveCredentials(){
   liveVodValid=true;liveConfirmedAt=Number(d.confirmedAt)||Date.now();liveVersion=d.version;
   if(previous===false){
    liveOutageNotice('Servidor VOD restabelecido. Atualizando os canais disponíveis.');
-   void loadVodPages();
+   await loadAdditionalChannels();
   }else{
-   void loadVodPages();
+   await loadAdditionalChannels();
   }
  }catch(e){
   if(liveVodValid!==false&&Date.now()-liveConfirmedAt>=600000){liveVodValid=false;liveLatestSources=null;revokeLiveVod();}
@@ -789,5 +764,5 @@ async function refreshLiveCredentials(){
 }
 setInterval(refreshLiveCredentials,60000);
 // Atualizações da lista do Saimo nunca dependem da saúde do VOD.
-setInterval(()=>{if(!document.hidden&&!vodPageBusy)void loadAdditionalChannels({noVod:true})},60000);
+setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid!==true)void loadAdditionalChannels({noVod:true})},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});
