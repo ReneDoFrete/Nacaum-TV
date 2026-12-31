@@ -342,6 +342,7 @@ function playCurrentSource(channel,stage=0) {
   state.activeLiveSource={channelId:channel.id,source:{...source}};
   const label = source.quality || `Servidor ${state.sourceIndex + 1}`;
   const proxiedUrl = buildStreamUrl(source,stage);
+  state.activeLiveSource.castUrl = proxiedUrl;
   const dvrKey=channel.id+":"+source.url;
   if(window.NacaumDVR?.key()!==dvrKey){window.NacaumDVR?.reset();state.dvrRetriedKey=null;}
 
@@ -769,3 +770,11 @@ setInterval(refreshLiveCredentials,60000);
 // Atualizações da lista do Saimo nunca dependem da saúde do VOD.
 setInterval(()=>{if(!document.hidden&&!liveRefreshBusy&&liveVodValid!==true)void loadAdditionalChannels({noVod:true})},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCredentials()});
+
+// Chromecast: expose only the currently selected playback URL.
+window.nacaumCastMedia = () => {
+  const active = state.activeLiveSource;
+  if (!active?.castUrl || active.channelId !== state.selected || state.liveExhausted) return null;
+  const channel = state.channels.find(c => c.id === active.channelId);
+  return {url: new URL(active.castUrl, location.href).href, title: channel?.name || "Ao vivo", live: true};
+};
