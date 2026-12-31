@@ -208,6 +208,8 @@ app.use('/local-hls',express.static(localHlsDir,{
   }
 }));
 
+import { onRequestGet as restritosHandler } from './functions/api/restritos.js';
+app.get('/api/restritos',async(_req,res)=>{const r=await restritosHandler({env:process.env});res.status(r.status).set('Cache-Control','no-store').json(await r.json())});
 app.get('/api/channels',async (_req,res)=>{
   const channels=await loadCatalog(JSON.parse(fs.readFileSync(path.resolve('data/channels.json'),'utf8')),process.env);
   const ufc=channels.find(c=>c.id==='ufc-fight-pass-249'||c.name==='UFC Fight Pass');

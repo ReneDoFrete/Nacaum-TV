@@ -522,6 +522,20 @@ function playCurrentSource(channel,stage=0) {
   video.onplaying=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   video.onwaiting=()=>{if(epoch===state.playEpoch&&!video.paused)liveLoading(true);};
   video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
+  // MP4 não é HLS: toca direto no <video>.
+  if (/\.mp4(\?|$)/i.test(source.url)) {
+    video.onerror=()=>tryNextSource('Erro no MP4.');
+    video.onloadedmetadata=()=>{
+      video.onloadedmetadata=null;
+      if(epoch!==state.playEpoch)return;
+      clearTimers();
+      video.play().then(()=>{message.textContent=label;}).catch(()=>{message.textContent=`${label}: clique em play para iniciar.`;});
+      startVideoValidation();
+    };
+    video.src=proxiedUrl;
+    return;
+  }
+
   if (window.Hls && Hls.isSupported()) {
     state.hls = new Hls({
       ...(window.NacaumDVR ? {fLoader:window.NacaumDVR.fragmentLoader()} : {}),
