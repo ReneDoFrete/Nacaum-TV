@@ -26,3 +26,17 @@ body.dvr-behind #playerMessage,body.dvr-behind #liveLoading{visibility:hidden!im
  body:has(#ao-vivo-page) .player-panel,body:has(#ao-vivo-page) .channel-panel,body:has(#ao-vivo-page) .video-wrap{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
  body:has(#ao-vivo-page){overflow-x:hidden!important;}
 }
+/* Final mobile override: 12 controls, one row, including DVR. */
+@media(max-width:800px){
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls {
+ display:flex!important;flex-flow:row nowrap!important;gap:1px!important;padding:3px!important;align-items:center!important;justify-content:space-between!important;grid-template-columns:none!important;
+ }
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > button,
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > #volumeControl {
+ flex:1 1 0px!important;width:0!important;min-width:0!important;max-width:none!important;min-height:30px!important;height:30px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;gap:0!important;
+ }
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > #dvrLive {flex:0 0 48px!important;width:48px!important;min-width:0!important;font-size:9px!important;gap:2px!important;}
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls #toggleMute {width:100%!important;min-width:0!important;min-height:30px!important;padding:0!important;margin:0!important;}
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls svg {width:clamp(11px,3.6vw,17px)!important;height:clamp(11px,3.6vw,17px)!important;}
+ body:has(#ao-vivo-page) #ao-vivo-page .player-panel .video-wrap #liveControls > [hidden] {display:none!important;}
+}

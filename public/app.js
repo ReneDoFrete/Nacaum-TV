@@ -754,13 +754,13 @@ async function loadVodPages(){
    const r=await fetch('/api/channels-vod?'+q,{cache:'no-store',signal:AbortSignal.timeout(45000)});
    if(!r.ok)throw Error('HTTP '+r.status);
    const d=await r.json();if(liveVodValid!==true||liveVersion!==generation)return;
-   if(d.valid!==true)throw Error('VOD pendente');snapshot=d.version;
+   if(d.valid!==true||d.pending)throw Error('VOD pendente');snapshot=d.version;
    for(const incoming of d.channels){if(hiddenLiveChannel(incoming))continue;let c=map.get(incoming.id);if(!c){c={...incoming,sources:[]};map.set(c.id,c);state.channels.push(c);}appendLiveSources(c,incoming.sources);}
    const current=map.get(state.selected);if(current){renderSourceButtons(current);if(state.liveExhausted&&current.sources.length){state.liveExhausted=false;state.sourceIndex=0;playCurrentSource(current);}}
    $('#channelCount').textContent=`${state.channels.length} canal(is)`;renderFilters();renderChannels();
    if(d.done){vodLoadedVersion=generation;additionalComplete=true;break;}part=d.next;await yieldUI();
   }
- }catch(e){console.warn('[VOD lotes]',e.message)}finally{vodPageBusy=false;}
+ }catch(e){console.warn('[VOD lotes]',e.message);setTimeout(()=>{if(liveVodValid===true)void loadVodPages()},15000)}finally{vodPageBusy=false;}
 }
 async function refreshLiveCredentials(){
  if(liveRefreshBusy)return;
