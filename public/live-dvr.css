@@ -13,3 +13,38 @@ body.dvr-behind #playerMessage,body.dvr-behind #liveLoading{visibility:hidden!im
 #dvrReplay{inset:auto;max-width:none;max-height:none;object-fit:contain}#dvrEditor{background:rgba(15,25,25,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}#dvrEditor::backdrop{background:#0005}#dvrEditor button{background:#ffffff18}#dvrPreview{aspect-ratio:16/9;object-fit:contain} .dvr-dot{display:inline-block!important;flex:0 0 8px;width:8px!important;height:8px!important;border-radius:50%;background:#ff394e;vertical-align:middle}#dvrLive.behind .dvr-dot{background:#fff}body:has(#ao-vivo-page) #liveControls #dvrLive{width:auto!important;min-width:76px!important;gap:6px!important}#dvrHistory .dvr-dot{margin-right:3px}
 /* V6: identidade visual Naçaum */
 .dvr-dot,#dvrLive i{background:#2bdac3;box-shadow:0 0 7px #2bdac399}#dvrLive.behind .dvr-dot,#dvrLive.behind i{background:#fff;box-shadow:none}#dvrEditor{background:rgba(15,25,25,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#dvrEditor::backdrop{background:#0003}#dvrClip:disabled{opacity:.4;cursor:not-allowed}
+
+/* Mobile: one flexible row, including the two dynamically inserted DVR controls. */
+@media (max-width: 800px), (pointer: coarse) and (max-height: 600px) {
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls,
+ body:has(#ao-vivo-page) .player-panel .video-wrap:is(:fullscreen, :-webkit-full-screen) #liveControls {
+  display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+  align-items:center!important; justify-content:space-between!important;
+  gap:2px!important; padding:4px!important; box-sizing:border-box!important;
+  overflow:visible!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls > .live-icon,
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls > #volumeControl {
+  flex:1 1 0!important; width:0!important; min-width:0!important; max-width:none!important;
+  min-height:28px!important; height:32px!important; padding:0!important; margin:0!important;
+  box-sizing:border-box!important; gap:2px!important; border-radius:6px!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls > #dvrLive {
+  flex:0 0 auto!important; width:auto!important; min-width:0!important; padding:0 3px!important;
+  font-size:clamp(8px,2.3vw,11px)!important; gap:3px!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #dvrLive .dvr-dot {
+  flex:0 0 5px!important; width:5px!important; height:5px!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #toggleMute {
+  width:100%!important; min-width:0!important; padding:0!important; margin:0!important; height:32px!important; min-height:28px!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls .live-icon svg {
+  width:clamp(11px,3.5vw,19px)!important; height:clamp(11px,3.5vw,19px)!important; flex-shrink:0!important;
+ }
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #toggleGuide span,
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls > .live-divider,
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls > .live-spacer {display:none!important;}
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #dvrPanel {box-sizing:border-box!important; width:100%!important; min-width:0!important;}
+ body:has(#ao-vivo-page) .player-panel .video-wrap #liveControls #dvrSeek {flex:1 1 0!important; width:0!important; min-width:0!important;}
+}
