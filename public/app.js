@@ -399,7 +399,7 @@ function playCurrentSource(channel,stage=0) {
     },4500);
     state.videoWatchInterval=setInterval(()=>{
       if(epoch!==state.playEpoch||state.selected!==channel.id)return;
-      if(video.paused){lastMovement=Date.now();return;}
+      if(video.paused||video.ended||video.seeking){lastMovement=Date.now();return;}
       if(Number.isFinite(video.currentTime)&&Math.abs(video.currentTime-lastPosition)>.15){
        lastPosition=video.currentTime;lastMovement=Date.now();if(video.currentTime>30)state.dvrRetriedKey=null;return;
       }
@@ -407,7 +407,7 @@ function playCurrentSource(channel,stage=0) {
     },4000);
   };
 
-  if (isCrmLive(source)) {
+  if (isCrmLive(source) && !/\.mp4(?:[?#]|$)/i.test(source.url)) {
     if (typeof window.jwplayer !== 'function') {
       tryNextSource('JW Player indisponível.');
       return;
@@ -524,7 +524,8 @@ function playCurrentSource(channel,stage=0) {
   video.onwaiting=()=>{if(epoch===state.playEpoch&&!video.paused)liveLoading(true);};
   video.onpause=()=>{if(epoch===state.playEpoch)liveLoading(false);};
   // MP4 não é HLS: toca direto no <video>.
-  if (/\.mp4(\?|$)/i.test(source.url)) {
+  if (/\.mp4(?:[?#]|$)/i.test(source.url)) {
+    window.NacaumDVR?.startMP4(proxiedUrl,source,channel.name);
     video.onerror=()=>tryNextSource('Erro no MP4.');
     video.onloadedmetadata=()=>{
       video.onloadedmetadata=null;

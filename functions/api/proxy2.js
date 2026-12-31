@@ -255,6 +255,8 @@ export async function onRequest(context) {
             );
         }
 
+        if (incoming.searchParams.get('download') === '1' && (contentType.includes('video/mp4') || target.pathname.toLowerCase().endsWith('.mp4'))) outputHeaders.set('Content-Disposition', 'attachment; filename="video.mp4"');
+
         return new Response(
             request.method === 'HEAD' ? null : response.body,
             {

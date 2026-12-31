@@ -77,6 +77,7 @@ export async function onRequest(context) {
         return new Response(rewritten, { headers: resHeaders });
       }
 
+      if (urlObj.searchParams.get('download') === '1' && (contentType.includes('video/mp4') || new URL(finalUrl).pathname.toLowerCase().endsWith('.mp4'))) resHeaders.set('Content-Disposition', 'attachment; filename="video.mp4"');
       // Faz stream direto do vídeo sem carregar tudo na RAM antes
       return new Response(response.body, { status: response.status, headers: resHeaders });
     } catch (e) {
