@@ -7,3 +7,10 @@ body:not(.live-ui-visible) .video-wrap #nacaumCastButton:not(:focus-visible){opa
 @media(max-width:600px){#nacaumCastButton{width:42px;height:42px;top:8px;right:8px}.nacaum-cast-dialog{padding:18px}}
 
 #nacaumCastButton svg{width:30px!important;height:30px!important;flex:none}#nacaumCastButton:hover{background:#245e40;border-color:#42df86}#nacaumCastButton.cast-connected{background:#163e30;border-color:#42df86}#cinema #nacaumCastButton{top:76px;right:16px;z-index:12}#cinema.controls-hidden #nacaumCastButton:not(:focus-visible){opacity:0;pointer-events:none}@media(max-width:600px){#nacaumCastButton svg{width:27px!important;height:27px!important}#cinema #nacaumCastButton{top:64px;right:10px}}
+
+/* Botao Cast compacto e translucido */
+#nacaumCastButton{width:40px;height:40px;background:rgba(16,27,25,.25);border-color:rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+#nacaumCastButton svg{width:24px!important;height:24px!important}
+#nacaumCastButton:hover{background:rgba(16,27,25,.48);border-color:rgba(255,255,255,.35)}
+#nacaumCastButton.cast-connected{background:rgba(22,62,48,.35);border-color:rgba(66,223,134,.55)}
+@media(max-width:600px){#nacaumCastButton{width:36px;height:36px}#nacaumCastButton svg{width:22px!important;height:22px!important}}
