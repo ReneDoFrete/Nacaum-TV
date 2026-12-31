@@ -176,6 +176,7 @@ function sourceOption(url,j){
  return `<option value="${j}">${name} ${j+1}${language}</option>`;
 }
 async function openPlayer(sources,label){
+ castMovieMedia = null;
  void refreshVodGeneration();
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
  // Doomsday: conserva as fontes antigas e inclui as novas de ambos os idiomas.
@@ -202,12 +203,15 @@ async function openPlayer(sources,label){
  $('#sourceSelect').innerHTML=st.sources.map(sourceOption).join('');
  $('#cinema').classList.remove('player-exhausted');updateEpisodeControls();resumePosition=null;health=new Set();healthIds=[];playerMessage('Consultando fontes…');const ids=await Promise.all(st.sources.map(healthHash)).catch(()=>[]);const result=await healthCall('lookup',ids);if(session!==healthSession||$('#cinema').hidden)return;healthIds=ids;health=new Set(result.blocked||[]);let first=isDoomsday()?0:st.sources.findIndex((_,i)=>!blocked(i,0));if(first>=0)playSource(first);else{const fallback=st.sources.findIndex((u,i)=>!u.startsWith('/api/vod-stream?')&&!blocked(i,1));if(fallback>=0)playSource(fallback,true,0);else{sourceAttempt++;clearHealth();clearSourceTimer();$('#movieVideo').pause();$('#sourceSelect').selectedIndex=-1;playerMessage('Fontes em cache de falhas. Selecione uma fonte para tentar novamente.');$('#cinema').classList.add('player-exhausted')}}
 }
+let castMovieMedia = null;
+window.nacaumCastMedia = () => $('#cinema').hidden || sourceChanging || vodInterrupted || !castMovieMedia ? null : {...castMovieMedia, position: $('#movieVideo').currentTime || 0};
 function playSource(index,auto=false,stage=0){
  if(index<0||index>=st.sources.length)return;
  if(vodUnavailable===true&&isVodUrl(st.sources[index])){showMovieVodOutage();return;}
  hideMovieVodOutage();
  sourceAttempt++;const attempt=sourceAttempt;sourceChanging=false;sourceStarted=false;sourceIndex=index;proxyStage=stage;if(isDoomsday())doomsdayLastAttemptAt=Date.now();loadingClock();clearSourceTimer();clearHealth();
  const originalUrl=st.sources[index],url=playbackUrl(originalUrl,stage),video=$('#movieVideo');
+ castMovieMedia = {url:new URL(url,location.href).href,title:$('#cinemaTitle').textContent,live:false,contentType:/\.m3u8(?:[?#]|$)/i.test(originalUrl)?'application/x-mpegURL':/\.webm(?:[?#]|$)/i.test(originalUrl)?'video/webm':'video/mp4'};
  video.onerror=null;
  if(st.hls){st.hls.destroy();st.hls=null}
  video.pause();video.removeAttribute('src');video.load();
@@ -236,6 +240,7 @@ function playSource(index,auto=false,stage=0){
  });
 }
 function closeCinema(){
+ castMovieMedia = null;
  hideDoomsdayReconnect();document.getElementById('movieVodNotice')?.remove();
  hideMovieVodOutage();vodInterrupted=false;
  healthSession++;
@@ -280,7 +285,7 @@ $('#movieVideo').ondurationchange=()=>{if(!$('#cinema').hidden)skipMaintenanceCl
 $('#movieVideo').onpause=()=>{$('#playPause').innerHTML='<i data-lucide="play"></i>';window.lucide?.createIcons()};
 $('#seek').oninput=e=>{if(!sourceStarted)return;const v=$('#movieVideo');if(Number.isFinite(v.duration))v.currentTime=Number(e.target.value)*v.duration/100};
 $('#movieVideo').onclick=()=>{$('#cinema').classList.toggle('show-controls')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#cinema').hidden){if(!document.fullscreenElement)closeCinema()}else closeModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.nacaum-cast-dialog[open]'))return;if(!$('#cinema').hidden){if(!document.fullscreenElement)closeCinema()}else closeModal()}});
 const letters=$('#letters');if(letters)for(const l of ['#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']){const b=document.createElement('button');b.textContent=l;b.dataset.letter=l;b.onclick=()=>loadCategory(st.category,l);letters.appendChild(b)}
 const params=new URLSearchParams(location.search);const initialCategory=params.get('category');const initialLetter=params.get('letter')||'A';const initialTitle=params.get('title');
 async function startInitialCatalog(){await refreshVodGeneration();
