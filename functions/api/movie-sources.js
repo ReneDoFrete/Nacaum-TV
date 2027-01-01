@@ -63,7 +63,7 @@ export async function onRequestGet({ request, env }) {
         title:'Vingadores: Doomsday',
         tmdbId:1003596,
         aliases:['Avengers: Doomsday'],
-        dub:['https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4', 'https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4'],
+        dub:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4', 'https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4'],
         leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']
       });
     }
