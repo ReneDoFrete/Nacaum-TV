@@ -132,7 +132,7 @@ export async function onRequestGet({request,env={}}){
     const bases=await loadBases('filmes',env);
     raw=await fetchTxt(env,`filmes-${letter==='#'?'%23':letter}.txt`);
     items=raw.split(/\r?\n/).map((line,i)=>movieLine(line,i,bases)).filter(Boolean);
-    if(letter==='V')items.unshift({key:'movie-tmdb-1003596',title:'Vingadores: Doomsday',tmdbId:1003596,type:'movie',year:'2026',poster_path:'/cWXtJhrlruF8CeYuaBGE8vdj3Q9.jpg',genres:['Ficção científica','Ação','Aventura'],aliases:['Avengers: Doomsday'],hasDub:true,hasLeg:true,sources:{dub:['https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/12719/fs7wtwrrkzdy_x/master.m3u8?t=fjvA0r9F2CJf9W1FF7F9e2YKCuo9FoqCMFgNtQF_X6Y&s=1797467276&e=10800&f=63595052&srv=1075&asn=&sp=5500&p=0', 'https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4'],leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']}});
+    if(letter==='V')items.unshift({key:'movie-tmdb-1003596',title:'Vingadores: Doomsday',tmdbId:1003596,type:'movie',year:'2026',poster_path:'/cWXtJhrlruF8CeYuaBGE8vdj3Q9.jpg',genres:['Ficção científica','Ação','Aventura'],aliases:['Avengers: Doomsday'],hasDub:true,hasLeg:true,sources:{dub:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4', 'https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4'],leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']}});
    }
    else if(category==='series'){
     raw=await fetchTxt(env,`series-${letter==='#'?'A':letter}.txt`);items=raw.split(/\r?\n/).map(seriesLine).filter(Boolean);
