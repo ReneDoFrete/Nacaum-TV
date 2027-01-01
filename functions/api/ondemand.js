@@ -132,7 +132,7 @@ export async function onRequestGet({request,env={}}){
     const bases=await loadBases('filmes',env);
     raw=await fetchTxt(env,`filmes-${letter==='#'?'%23':letter}.txt`);
     items=raw.split(/\r?\n/).map((line,i)=>movieLine(line,i,bases)).filter(Boolean);
-    if(letter==='V')items.unshift({key:'movie-tmdb-1003596',title:'Vingadores: Doomsday',tmdbId:1003596,type:'movie',year:'2026',poster_path:'/cWXtJhrlruF8CeYuaBGE8vdj3Q9.jpg',genres:['Ficção científica','Ação','Aventura'],aliases:['Avengers: Doomsday'],hasDub:true,hasLeg:true,sources:{dub:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4', 'https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4'],leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']}});
+    if(letter==='V')items.unshift({key:'movie-tmdb-1003596',title:'Vingadores: Doomsday',tmdbId:1003596,type:'movie',year:'2026',poster_path:'/cWXtJhrlruF8CeYuaBGE8vdj3Q9.jpg',genres:['Ficção científica','Ação','Aventura'],aliases:['Avengers: Doomsday'],hasDub:true,hasLeg:true,sources:{dub:['https://nacaum-r2-stream.reneenzo333.workers.dev/filme.mp4', 'https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filmedub.mp4'],leg:['https://specified-farming-incorporated-limits.trycloudflare.com/filmes/filme.mp4']}});
    }
    else if(category==='series'){
     raw=await fetchTxt(env,`series-${letter==='#'?'A':letter}.txt`);items=raw.split(/\r?\n/).map(seriesLine).filter(Boolean);

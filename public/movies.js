@@ -180,7 +180,7 @@ async function openPlayer(sources,label){
  const session=++healthSession;sourceAttempt++;clearHealth();clearSourceTimer();sourceChanging=true;sourceStarted=false;loadingClock();$('#movieVideo').pause();
  // Doomsday: prioriza as fontes manuais e mantém apenas o idioma escolhido.
  const inputSources=isDoomsday()?[
-   ...(st.playLanguage==='leg'?[DOOMSDAY_FILME_URL]:[DOOMSDAY_SECONDARY_URL,DOOMSDAY_R2_URL]),
+   ...(st.playLanguage==='leg'?[DOOMSDAY_FILME_URL]:[DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL]),
    ...sources.filter(u=>!u.includes('fs7wtwrrkzdy_x')&&![DOOMSDAY_R2_URL,DOOMSDAY_SECONDARY_URL,DOOMSDAY_FILME_URL].includes(u))
  ]:sources;
  st.sources=[...new Set(inputSources.filter(u=>(/^https?:\/\//.test(u)||isVodUrl(u))&&(vodUnavailable!==true||!isVodUrl(u))))];
